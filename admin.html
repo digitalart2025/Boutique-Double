@@ -1,0 +1,587 @@
+-- ============================================================================
+-- Painel da Loja — Doublê Aluguel de Trajes Finos (Boutique Doublê, Belém)
+-- Script de criação do banco de dados no Supabase
+-- ----------------------------------------------------------------------------
+-- Como usar:
+--   1. Abra o projeto no Supabase.
+--   2. Vá em SQL Editor > New query.
+--   3. Cole este script inteiro e clique em Run.
+--
+-- Este script é IDEMPOTENTE: pode ser executado mais de uma vez sem apagar
+-- dados existentes e sem gerar erro por objetos já criados.
+--   - Tabelas: "create table if not exists"
+--   - Funções: "create or replace function"
+--   - Políticas e trigger: "drop ... if exists" antes de recriar
+--   - Seed de preços: só insere se ainda não existir item com o mesmo nome
+--
+-- Observação sobre valores monetários:
+--   Todos os valores são guardados em CENTAVOS (bigint), sem casas decimais.
+--   Exemplo: R$ 100,00 = 10000. Isso evita erros de arredondamento.
+-- ============================================================================
+
+
+-- ----------------------------------------------------------------------------
+-- Extensão necessária para gerar UUIDs com gen_random_uuid()
+-- ----------------------------------------------------------------------------
+create extension if not exists pgcrypto;
+
+
+-- ============================================================================
+-- TABELAS
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- profiles: perfil de cada usuário do painel (ligado ao login do Supabase Auth)
+--   role = 'admin'       -> acesso total ao painel
+--   role = 'funcionario' -> acesso limitado (ver políticas mais abaixo)
+-- Ao apagar o usuário no Auth, o perfil é apagado junto (on delete cascade).
+-- ----------------------------------------------------------------------------
+create table if not exists public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  nome text,
+  email text,
+  role text not null default 'funcionario'
+    check (role in ('admin', 'funcionario')),
+  created_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- clients: cadastro de clientes da loja
+-- ----------------------------------------------------------------------------
+create table if not exists public.clients (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null,
+  whatsapp text,
+  email text,
+  cpf text,
+  rg text,
+  endereco text,
+  bairro text,
+  nascimento date,
+  tamanho text,
+  observacoes text,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- rentals: aluguéis de trajes
+--   client_id     -> cliente cadastrado (opcional; se o cliente for apagado,
+--                    o aluguel permanece e o campo fica nulo)
+--   cliente_nome  -> nome guardado no próprio aluguel, para exibição rápida
+--                    mesmo sem cliente vinculado
+--   itens         -> lista de itens do aluguel em JSON (jsonb)
+--   status        -> reservado | entregue | devolvido | cancelado
+-- ----------------------------------------------------------------------------
+create table if not exists public.rentals (
+  id uuid primary key default gen_random_uuid(),
+  client_id uuid references public.clients (id) on delete set null,
+  cliente_nome text,
+  traje text,
+  valor_centavos bigint not null default 0,
+  sinal_centavos bigint not null default 0,
+  restante_centavos bigint not null default 0,
+  forma_pagamento text,
+  data_evento date,
+  data_entrega date,
+  data_devolucao date,
+  status text not null default 'reservado'
+    check (status in ('reservado', 'entregue', 'devolvido', 'cancelado')),
+  itens jsonb not null default '[]'::jsonb,
+  observacoes text,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- contracts: contratos de aluguel gerados/assinados
+--   contratante            -> dados do contratante em JSON (jsonb)
+--   itens                  -> itens do contrato em JSON (jsonb)
+--   assinatura_contratante -> assinatura do cliente (texto/imagem em base64,
+--                             conforme o frontend enviar)
+--   assinatura_contratado  -> assinatura da loja
+-- ----------------------------------------------------------------------------
+create table if not exists public.contracts (
+  id uuid primary key default gen_random_uuid(),
+  contratante jsonb not null default '{}'::jsonb,
+  itens jsonb not null default '[]'::jsonb,
+  total_centavos bigint not null default 0,
+  sinal_centavos bigint not null default 0,
+  restante_centavos bigint not null default 0,
+  forma_pagamento text,
+  data_evento date,
+  data_entrega date,
+  data_devolucao date,
+  assinatura_contratante text,
+  assinatura_contratado text,
+  created_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- price_items: tabela de preços dos trajes/serviços
+-- (usada para preencher automaticamente o valor do aluguel)
+-- ----------------------------------------------------------------------------
+create table if not exists public.price_items (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null,
+  valor_centavos bigint not null default 0,
+  created_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- receivables: contas a receber
+--   status -> pendente | recebido | cancelado
+-- ----------------------------------------------------------------------------
+create table if not exists public.receivables (
+  id uuid primary key default gen_random_uuid(),
+  descricao text not null,
+  valor_centavos bigint not null default 0,
+  vencimento date,
+  status text not null default 'pendente'
+    check (status in ('pendente', 'recebido', 'cancelado')),
+  created_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- payables: contas a pagar
+--   status -> pendente | pago | cancelado
+-- ----------------------------------------------------------------------------
+create table if not exists public.payables (
+  id uuid primary key default gen_random_uuid(),
+  descricao text not null,
+  valor_centavos bigint not null default 0,
+  vencimento date,
+  status text not null default 'pendente'
+    check (status in ('pendente', 'pago', 'cancelado')),
+  created_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- employee_payments: pagamentos feitos aos funcionários
+-- ----------------------------------------------------------------------------
+create table if not exists public.employee_payments (
+  id uuid primary key default gen_random_uuid(),
+  funcionario text not null,
+  valor_centavos bigint not null default 0,
+  data date,
+  descricao text,
+  created_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- site_fitting_requests: pedidos de prova/agendamento vindos do site público
+--   status -> novo | atendido
+-- ----------------------------------------------------------------------------
+create table if not exists public.site_fitting_requests (
+  id uuid primary key default gen_random_uuid(),
+  nome text,
+  whatsapp text,
+  data_evento date,
+  tipo_traje text,
+  tamanho text,
+  para_quem text,
+  observacoes text,
+  status text not null default 'novo'
+    check (status in ('novo', 'atendido')),
+  created_at timestamptz default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- site_registrations: cadastros de clientes vindos do site público
+--   status -> novo | atendido
+-- ----------------------------------------------------------------------------
+create table if not exists public.site_registrations (
+  id uuid primary key default gen_random_uuid(),
+  nome text,
+  whatsapp text,
+  email text,
+  nascimento date,
+  tamanho text,
+  cpf text,
+  rg text,
+  endereco text,
+  bairro text,
+  observacoes text,
+  status text not null default 'novo'
+    check (status in ('novo', 'atendido')),
+  created_at timestamptz default now()
+);
+
+
+-- ============================================================================
+-- ROW LEVEL SECURITY (RLS)
+-- ----------------------------------------------------------------------------
+-- Com o RLS ativado, ninguém acessa as tabelas a não ser pelas políticas
+-- criadas abaixo. Sem política correspondente, o acesso é negado.
+-- ============================================================================
+
+alter table public.profiles              enable row level security;
+alter table public.clients               enable row level security;
+alter table public.rentals               enable row level security;
+alter table public.contracts             enable row level security;
+alter table public.price_items           enable row level security;
+alter table public.receivables           enable row level security;
+alter table public.payables              enable row level security;
+alter table public.employee_payments     enable row level security;
+alter table public.site_fitting_requests enable row level security;
+alter table public.site_registrations    enable row level security;
+
+
+-- ============================================================================
+-- FUNÇÃO AUXILIAR: is_admin()
+-- ----------------------------------------------------------------------------
+-- Retorna true se o usuário logado (auth.uid()) tiver um profile com
+-- role = 'admin'. É usada nas políticas de acesso abaixo.
+--
+-- "security definer" faz a função rodar com as permissões do dono dela,
+-- para conseguir consultar a tabela profiles sem cair nas políticas de RLS
+-- da própria profiles (o que causaria recursão).
+-- "set search_path = public" evita que objetos de outro schema sejam usados.
+-- "stable" indica que a função só lê dados e o resultado não muda dentro
+-- da mesma consulta.
+-- ============================================================================
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select exists (
+    select 1
+    from public.profiles
+    where id = auth.uid()
+      and role = 'admin'
+  );
+$$;
+
+
+-- ============================================================================
+-- TRIGGER: criar profile automaticamente para novos usuários
+-- ----------------------------------------------------------------------------
+-- Quando um usuário é criado no Supabase Auth (auth.users), cria o profile
+-- correspondente com role 'funcionario'. O nome vem dos metadados do usuário
+-- (raw_user_meta_data -> 'nome'), quando informado no cadastro.
+-- "on conflict do nothing" evita erro se o profile já existir.
+--
+-- A função usa "security definer" para poder inserir em profiles mesmo com
+-- o RLS ativado (o novo usuário ainda não é admin).
+--
+-- IMPORTANTE: todo usuário novo nasce como 'funcionario'. Para promover o
+-- primeiro usuário a 'admin', veja o bloco comentado no final deste script.
+-- ============================================================================
+
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, email, nome, role)
+  values (
+    new.id,
+    new.email,
+    new.raw_user_meta_data ->> 'nome',
+    'funcionario'
+  )
+  on conflict (id) do nothing;
+
+  return new;
+end;
+$$;
+
+-- Recria o trigger de forma idempotente (remove antes, se já existir).
+drop trigger if exists on_auth_user_created on auth.users;
+
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row
+  execute function public.handle_new_user();
+
+
+-- ============================================================================
+-- POLÍTICAS DE ACESSO (RLS)
+-- ----------------------------------------------------------------------------
+-- Resumo das regras:
+--   - admin: acesso total a tudo.
+--   - funcionário autenticado: pode ver, criar e editar clientes e aluguéis,
+--     mas NÃO pode apagar (DELETE só admin) e não acessa o financeiro,
+--     contratos, preços, pagamentos de funcionários nem os envios do site.
+--   - visitante sem login (anon): só pode ENVIAR (INSERT) pedido de prova,
+--     cadastro pelo site e contrato. Não pode ler, editar nem apagar nada.
+--
+-- Cada política é removida antes de ser recriada ("drop policy if exists"),
+-- para o script poder rodar novamente sem erro.
+-- ============================================================================
+
+
+-- ----------------------------------------------------------------------------
+-- profiles
+--   SELECT: o próprio usuário vê o seu perfil; admin vê todos.
+--   INSERT/UPDATE/DELETE: somente admin.
+--   (O profile de um usuário novo é criado pelo trigger handle_new_user,
+--    que roda como security definer e não depende destas políticas.)
+-- ----------------------------------------------------------------------------
+
+drop policy if exists "profiles_select_proprio_ou_admin" on public.profiles;
+create policy "profiles_select_proprio_ou_admin"
+  on public.profiles
+  for select
+  to authenticated
+  using (id = auth.uid() or public.is_admin());
+
+drop policy if exists "profiles_insert_admin" on public.profiles;
+create policy "profiles_insert_admin"
+  on public.profiles
+  for insert
+  to authenticated
+  with check (public.is_admin());
+
+drop policy if exists "profiles_update_admin" on public.profiles;
+create policy "profiles_update_admin"
+  on public.profiles
+  for update
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "profiles_delete_admin" on public.profiles;
+create policy "profiles_delete_admin"
+  on public.profiles
+  for delete
+  to authenticated
+  using (public.is_admin());
+
+
+-- ----------------------------------------------------------------------------
+-- clients e rentals
+-- Forma escolhida (a mais simples e segura): SELECT, INSERT e UPDATE são
+-- liberados para qualquer usuário autenticado — o que inclui o admin, que
+-- também está autenticado. DELETE é restrito ao admin. Assim, o funcionário
+-- trabalha normalmente com clientes e aluguéis, mas não apaga registros,
+-- e não é preciso duplicar políticas separadas para admin e funcionário.
+-- ----------------------------------------------------------------------------
+
+-- clients: ver, criar e editar (autenticado)
+drop policy if exists "clients_select_autenticado" on public.clients;
+create policy "clients_select_autenticado"
+  on public.clients
+  for select
+  to authenticated
+  using (auth.role() = 'authenticated');
+
+drop policy if exists "clients_insert_autenticado" on public.clients;
+create policy "clients_insert_autenticado"
+  on public.clients
+  for insert
+  to authenticated
+  with check (auth.role() = 'authenticated');
+
+drop policy if exists "clients_update_autenticado" on public.clients;
+create policy "clients_update_autenticado"
+  on public.clients
+  for update
+  to authenticated
+  using (auth.role() = 'authenticated')
+  with check (auth.role() = 'authenticated');
+
+-- clients: apagar somente admin
+drop policy if exists "clients_delete_admin" on public.clients;
+create policy "clients_delete_admin"
+  on public.clients
+  for delete
+  to authenticated
+  using (public.is_admin());
+
+-- rentals: ver, criar e editar (autenticado)
+drop policy if exists "rentals_select_autenticado" on public.rentals;
+create policy "rentals_select_autenticado"
+  on public.rentals
+  for select
+  to authenticated
+  using (auth.role() = 'authenticated');
+
+drop policy if exists "rentals_insert_autenticado" on public.rentals;
+create policy "rentals_insert_autenticado"
+  on public.rentals
+  for insert
+  to authenticated
+  with check (auth.role() = 'authenticated');
+
+drop policy if exists "rentals_update_autenticado" on public.rentals;
+create policy "rentals_update_autenticado"
+  on public.rentals
+  for update
+  to authenticated
+  using (auth.role() = 'authenticated')
+  with check (auth.role() = 'authenticated');
+
+-- rentals: apagar somente admin
+drop policy if exists "rentals_delete_admin" on public.rentals;
+create policy "rentals_delete_admin"
+  on public.rentals
+  for delete
+  to authenticated
+  using (public.is_admin());
+
+
+-- ----------------------------------------------------------------------------
+-- contracts, price_items, receivables, payables, employee_payments,
+-- site_fitting_requests e site_registrations
+-- Acesso total (SELECT, INSERT, UPDATE e DELETE) somente para admin.
+-- ----------------------------------------------------------------------------
+
+drop policy if exists "contracts_admin_total" on public.contracts;
+create policy "contracts_admin_total"
+  on public.contracts
+  for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "price_items_admin_total" on public.price_items;
+create policy "price_items_admin_total"
+  on public.price_items
+  for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "receivables_admin_total" on public.receivables;
+create policy "receivables_admin_total"
+  on public.receivables
+  for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "payables_admin_total" on public.payables;
+create policy "payables_admin_total"
+  on public.payables
+  for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "employee_payments_admin_total" on public.employee_payments;
+create policy "employee_payments_admin_total"
+  on public.employee_payments
+  for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "site_fitting_requests_admin_total" on public.site_fitting_requests;
+create policy "site_fitting_requests_admin_total"
+  on public.site_fitting_requests
+  for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "site_registrations_admin_total" on public.site_registrations;
+create policy "site_registrations_admin_total"
+  on public.site_registrations
+  for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+
+-- ----------------------------------------------------------------------------
+-- Visitante sem login (anon): somente INSERT
+-- Permite que o site público envie pedido de prova, cadastro de cliente e
+-- contrato assinado, sem conseguir ler, alterar ou apagar nenhum registro.
+-- ----------------------------------------------------------------------------
+
+drop policy if exists "site_fitting_requests_insert_anon" on public.site_fitting_requests;
+create policy "site_fitting_requests_insert_anon"
+  on public.site_fitting_requests
+  for insert
+  to anon
+  with check (true);
+
+drop policy if exists "site_registrations_insert_anon" on public.site_registrations;
+create policy "site_registrations_insert_anon"
+  on public.site_registrations
+  for insert
+  to anon
+  with check (true);
+
+drop policy if exists "contracts_insert_anon" on public.contracts;
+create policy "contracts_insert_anon"
+  on public.contracts
+  for insert
+  to anon
+  with check (true);
+
+
+-- ============================================================================
+-- SEED: preços iniciais reais da loja
+-- ----------------------------------------------------------------------------
+--   Vestido social: a partir de R$ 100,00 -> 10000 centavos
+--   Beca completa:  R$ 50,00              ->  5000 centavos
+--
+-- Idempotente: só insere se ainda não existir um item com o mesmo nome,
+-- então rodar o script de novo não duplica os preços (e não sobrescreve
+-- um preço que a loja já tenha alterado no painel).
+-- ============================================================================
+
+insert into public.price_items (nome, valor_centavos)
+select 'Vestido social', 10000
+where not exists (
+  select 1 from public.price_items where nome = 'Vestido social'
+);
+
+insert into public.price_items (nome, valor_centavos)
+select 'Beca completa', 5000
+where not exists (
+  select 1 from public.price_items where nome = 'Beca completa'
+);
+
+
+-- ============================================================================
+-- PRÓXIMOS PASSOS (bloco apenas comentado — nada abaixo é executado)
+-- ----------------------------------------------------------------------------
+-- 1) PROMOVER O PRIMEIRO USUÁRIO A ADMIN
+--
+--    Todo usuário novo nasce como 'funcionario' (trigger handle_new_user).
+--    Depois de criar o primeiro usuário em Authentication > Users no painel
+--    do Supabase, rode no SQL Editor o comando abaixo, trocando o e-mail
+--    pelo e-mail real desse usuário:
+--
+--      update public.profiles
+--      set role = 'admin'
+--      where email = 'email-do-admin@exemplo.com';
+--
+--    Para conferir o resultado:
+--
+--      select id, nome, email, role, created_at
+--      from public.profiles
+--      order by created_at;
+--
+-- 2) CONFERIR AS TABELAS CRIADAS
+--
+--    Lista as tabelas do schema public e se o RLS está ativado em cada uma
+--    (rowsecurity deve ser true em todas):
+--
+--      select tablename, rowsecurity
+--      from pg_tables
+--      where schemaname = 'public'
+--      order by tablename;
+--
+--    Lista as políticas de acesso criadas:
+--
+--      select tablename, policyname, roles, cmd
+--      from pg_policies
+--      where schemaname = 'public'
+--      order by tablename, policyname;
+--
+--    Confere os preços iniciais cadastrados:
+--
+--      select nome, valor_centavos
+--      from public.price_items
+--      order by nome;
+-- ============================================================================
