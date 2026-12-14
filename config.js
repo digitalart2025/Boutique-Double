@@ -14,5 +14,5 @@
 // dá acesso total ao banco. A service_role deve ficar somente
 // em ambientes seguros de servidor, nunca no frontend.
 
-window.SUPABASE_URL = "https://SEU-PROJETO.supabase.co";
-window.SUPABASE_ANON_KEY = "SUA-CHAVE-ANON-PUBLICA";
+window.SUPABASE_URL = "https://vowcebdnwoxgddkjugur.supabase.co";
+window.SUPABASE_ANON_KEY = "sb_publishable_otLraBleeAMWKCQARhLYJw_9qVWGGi3";
