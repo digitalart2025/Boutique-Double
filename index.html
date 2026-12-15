@@ -1059,6 +1059,50 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
   html.intro-leaving .intro-wait-msg,html.intro-leaving .intro-actions,
   html.intro-leaving .hero-video::after{animation:none}
 }
+
+/* ===== AGENDAMENTO BÁSICO NO SITE + CADASTRO COMPLETO NA LOJA =====
+   O site pede só o essencial para marcar a prova. Documentos, endereço,
+   peças, valores e o contrato são preenchidos pela loja no painel/admin
+   quando o cliente vem, prova e confirma o aluguel — para impressão. */
+.nav-links a.nav-book{color:var(--gold-dark);font-weight:800}
+.booking{grid-template-columns:.92fr 1.08fr;gap:48px;padding:48px;align-items:start}
+.booking-intro{min-width:0}
+.booking-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(203,178,135,.55);border-radius:999px;padding:7px 13px;color:#e8cf9f;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px}
+.booking-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-soft);flex:none}
+.booking-lead{font-size:16px;line-height:1.75;margin:0 0 26px}
+.booking-journey{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:0;border-top:1px solid rgba(203,178,135,.35)}
+.booking-journey li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 2px;border-bottom:1px solid rgba(203,178,135,.35);align-items:start}
+.booking-journey .j-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;line-height:1;color:var(--gold-soft)}
+.booking-journey b{display:block;color:#f7f0df;font-size:15px;margin:0 0 3px}
+.booking-journey span{color:#cdbfa4;font-size:14px;line-height:1.6}
+.booking .hours-card{width:min(100%,300px);margin:4px 0 18px}
+.booking-tips{margin-top:6px}
+.book-card{background:#fffdf8;color:var(--ink);border:1px solid rgba(203,178,135,.65);border-radius:4px;padding:30px;box-shadow:14px 14px 0 rgba(203,178,135,.16);min-width:0}
+.book-card-head{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid #e7dcc4}
+.book-card-head h3{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.1;margin:0 0 6px;color:var(--ink);font-weight:600}
+.book-card-head p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.book-card .form{gap:14px}
+.book-card .form label{color:var(--ink)}
+.book-card .form label .opt{color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:none}
+.book-card .form input,.book-card .form select,.book-card .form textarea{background:#fff;border-color:#d8cbb2;min-height:50px}
+.book-card .form textarea{min-height:78px}
+.book-card .form .btn-submit{width:100%;justify-self:stretch;padding:15px 18px;font-size:12px;white-space:normal}
+.book-card .privacy-note{color:var(--muted)}
+.book-card .result{border-color:#e7dcc4;background:#fff}
+.book-card .book-next{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 12px}
+.book-card .book-next b{color:var(--ink)}
+@media(max-width:900px){
+  .booking{grid-template-columns:1fr;gap:30px;padding:34px 26px}
+  .booking .hours-card{margin-left:auto;margin-right:auto}
+}
+@media(max-width:700px){
+  .booking{padding:26px 16px;gap:26px}
+  .booking-journey li{grid-template-columns:36px 1fr;gap:10px;padding:14px 0}
+  .booking-journey .j-num{font-size:26px}
+  .book-card{padding:22px 16px;box-shadow:8px 8px 0 rgba(203,178,135,.16)}
+  .book-card-head h3{font-size:26px}
+  .booking .hours-card{width:min(100%,260px)}
+}
 </style>
 <script>
 /* Abertura: segura o restante da página até o vídeo de apresentação tocar
@@ -1149,7 +1193,7 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
 <header class="nav"><div class="wrap nav-in">
   <a class="logo logo-only" href="#topo" aria-label="Boutique Doublê — voltar ao topo"><img class="logo-img" src="asset-004.jpg" alt="Logo BD — Boutique Doublê"><b>Boutique Doublê</b></a>
   <nav class="nav-links" id="navLinks" aria-label="Navegação">
-    <a href="#colecoes">Coleções</a><a href="#promocoes">Promoções</a><a href="#como-funciona">Como funciona</a><a href="#inclui">O que inclui</a><a href="#cadastro">Cadastro</a><a href="#duvidas">Dúvidas</a><a href="#localizacao">Localização</a><a class="nav-admin" href="/spaces/v2/painel-da-loja-double-aluguel-de-trajes-finos/" target="_blank" rel="noopener noreferrer" aria-label="Área da loja — abrir o Painel da Loja"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área da loja</a>
+    <a href="#colecoes">Coleções</a><a href="#promocoes">Promoções</a><a href="#como-funciona">Como funciona</a><a href="#inclui">O que inclui</a><a class="nav-book" href="#agendar">Agendar prova</a><a href="#duvidas">Dúvidas</a><a href="#localizacao">Localização</a><a class="nav-admin" href="admin.html" target="_blank" rel="noopener noreferrer" aria-label="Área restrita — abrir o Painel da Loja"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área restrita</a>
   </nav>
   <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir ou fechar o menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </div></header>
@@ -1347,7 +1391,7 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
   <div class="sec-head"><div class="kicker">Passo a passo</div><h2>Alugar é simples — em 4 passos</h2><p>Sem compra, sem ocupar o guarda-roupa e sem repetir o look nas fotos.</p></div>
   <div class="steps">
     <article class="step"><div class="step-num">01</div><h3>Escolha e agende a prova</h3><p>Veja as coleções aqui, escolha seus favoritos e preencha o agendamento no fim da página com a data do evento.</p></article>
-    <article class="step"><div class="step-num">02</div><h3>Prove e ajuste</h3><p>Na loja, você experimenta os modelos, escolhe acessórios e a equipe marca os ajustes para o caimento perfeito no seu corpo.</p></article>
+    <article class="step"><div class="step-num">02</div><h3>Prove e confirme na loja</h3><p>Você experimenta os modelos, escolhe acessórios e a equipe marca os ajustes. Confirmando o aluguel, a loja completa seu cadastro e prepara o contrato para assinar e imprimir.</p></article>
     <article class="step"><div class="step-num">03</div><h3>Retire pronta para usar</h3><p>Perto do evento, você retira a peça passada, higienizada e na capa — pronta para vestir.</p></article>
     <article class="step"><div class="step-num">04</div><h3>Devolva sem preocupação</h3><p>Depois da festa, é só devolver na data combinada. A higienização após o uso é por conta da loja.</p></article>
   </div>
@@ -1371,256 +1415,71 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
 <!-- AGENDAR -->
 <section id="agendar"><div class="wrap">
   <div class="booking">
-    <div>
+    <div class="booking-intro">
+      <p class="booking-badge">Só dados básicos · menos de 1 minuto</p>
       <div class="eyebrow">Agendamento de prova</div>
-      <h2>Monte seu pedido de prova</h2>
-      <p>Preencha ao lado com seu WhatsApp, a data do evento, o tipo de traje e o seu tamanho — e também os dados do contrato (endereço, documentos, peças, valores e datas de entrega e devolução). Ao finalizar, seu pedido fica registrado na loja, o contrato abre <b>totalmente preenchido</b> para assinar e a página ainda monta um resumo prontinho para enviar direto pelo WhatsApp.</p>
-      <div class="contract-model-wrap">
-        <p>Quer ver como é o contrato antes de agendar? Abra o modelo com dados de exemplo — é só demonstração: nada é enviado nem salvo.</p>
-        <button class="btn btn-contract-model" type="button" id="contractModelBtn" aria-controls="contrato" aria-expanded="false">Ver contrato modelo</button>
-      </div>
+      <h2>Agende sua prova em poucos dados</h2>
+      <p class="booking-lead">Aqui no site pedimos só o essencial para a loja separar os modelos e chamar você no WhatsApp: <b>nome, WhatsApp, data do evento e tipo de traje</b>. Nada de CPF, RG, endereço ou valores agora.</p>
+      <ol class="booking-journey">
+        <li><span class="j-num">1</span><div><b>Agende aqui, rapidinho</b><span>Envie os dados básicos e a equipe confirma o melhor dia e horário da prova pelo seu WhatsApp.</span></div></li>
+        <li><span class="j-num">2</span><div><b>Prove na loja, sem pressa</b><span>Experimente os modelos separados para você, compare cores e tamanhos e marque os ajustes.</span></div></li>
+        <li><span class="j-num">3</span><div><b>Confirmou? A loja completa o cadastro</b><span>Na confirmação do aluguel, a equipe preenche o cadastro completo no sistema da loja — documentos, endereço, peças, valores e datas — e gera o contrato pronto para assinar e imprimir.</span></div></li>
+      </ol>
       <div class="hours-card"><a href="https://www.instagram.com/boutiquedouble/p/DewVRUDuFPW/" target="_blank" rel="noopener noreferrer" aria-label="Quadro de horário de funcionamento da Doublê — segunda a sexta das 8h às 19h, sábado das 8h às 14h, domingo fechado. Ver no Instagram (abre em nova aba)"><img loading="lazy" decoding="async" width="1280" height="1600" src="asset-021.jpg" alt="Quadro de horário de funcionamento da Doublê: segunda a sexta das 8h às 19h, sábado das 8h às 14h, domingo fechado"></a></div>
       <p style="font-size:14px"><b>Dica:</b> para casamentos e formaturas, o ideal é reservar com antecedência — principalmente em meses de alta temporada de festas.</p>
-      <ul class="checklist" style="--x:1">
+      <ul class="checklist booking-tips">
         <li style="color:var(--muted)"><span><b style="color:var(--terra)">Leve o sapato do evento</b> na prova, para a barra ficar na altura exata.</span></li>
         <li style="color:var(--muted)"><span><b style="color:var(--terra)">Informe a data do evento</b> — é ela que garante a sua reserva.</span></li>
       </ul>
     </div>
+    <div class="book-card">
+      <div class="book-card-head">
+        <h3>Pedido de agendamento</h3>
+        <p>Preencha os dados básicos abaixo. O cadastro completo é feito na loja, só quando você confirmar o aluguel.</p>
+      </div>
     <form class="form" id="bookForm">
       <div class="form-row">
-        <label>Seu nome<input required name="nome" maxlength="80" placeholder="Ex.: Maria Silva" autocomplete="name"></label>
-        <label>Seu WhatsApp<input required type="tel" name="whats" maxlength="20" inputmode="tel" placeholder="Ex.: (91) 98888-0000" autocomplete="tel"></label>
+        <label>Seu nome *<input required name="nome" maxlength="80" placeholder="Ex.: Maria Silva" autocomplete="name"></label>
+        <label>Seu WhatsApp *<input required type="tel" name="whats" maxlength="20" inputmode="tel" placeholder="Ex.: (91) 98888-0000" autocomplete="tel"></label>
       </div>
       <div class="form-row">
-        <label>Data do evento<input required type="date" name="data"></label>
-        <label>Tipo de traje
+        <label>Data do evento *<input required type="date" name="data"></label>
+        <label>Tipo de traje *
           <select name="categoria" required>
             <option value="">Selecione…</option><option>Vestido de festa / gala</option><option>Vestido de noiva</option><option>Vestido de madrinha</option><option>Terno / smoking</option><option>Beca de formatura completa</option><option>Vestido de debutante (15 anos)</option><option>Traje infantil para festa</option><option>Outro</option>
           </select></label>
       </div>
       <div class="form-row">
-        <label>Tamanho que você usa<input name="tamanho" maxlength="20" placeholder="Ex.: M, 42, G…"></label>
+        <label>Tamanho que você usa <span class="opt">(opcional)</span><input name="tamanho" maxlength="20" placeholder="Ex.: M, 42, G…"></label>
         <label>Para quem é o traje?
           <select name="paraquem"><option>Feminino adulto</option><option>Masculino adulto</option><option>Debutante</option><option>Infantil</option></select></label>
       </div>
-      <div class="form-group" role="group" aria-labelledby="bookContratanteTitle">
-        <p class="form-group-title" id="bookContratanteTitle">Dados do contratante — para o contrato</p>
-        <label>Endereço<input required name="endereco" maxlength="160" autocomplete="street-address" placeholder="Ex.: Rua, nº, complemento"></label>
-        <div class="form-row">
-          <label>Bairro<input required name="bairro" maxlength="60" autocomplete="address-level3" placeholder="Ex.: Batista Campos"></label>
-          <label>RG<input required name="rg" maxlength="20" autocomplete="off" placeholder="Ex.: 0000000"></label>
-        </div>
-        <label>CPF<input required name="cpf" maxlength="14" inputmode="numeric" autocomplete="off" placeholder="Ex.: 000.000.000-00"></label>
-        <p class="form-group-hint">Nome e WhatsApp/Telefone você já informou no início do formulário — tudo entra direto no contrato, sem campo em branco.</p>
-      </div>
-      <div class="form-group" role="group" aria-labelledby="bookPecasTitle">
-        <p class="form-group-title" id="bookPecasTitle">Peças do aluguel — discriminação</p>
-        <div class="book-items" id="bookItems">
-          <div class="book-item">
-            <label>Peça 1<input class="book-item-desc" required maxlength="160" placeholder="Ex.: vestido social longo, tamanho M"></label>
-            <label>Valor (R$)<input class="book-item-valor" required maxlength="16" inputmode="decimal" placeholder="0,00"></label>
-          </div>
-        </div>
-        <button class="btn btn-add-item" type="button" id="addBookItemBtn">+ Adicionar outra peça</button>
-        <p class="form-group-hint">Até 10 peças, como no contrato da loja. Os valores somam o total automaticamente — sinal de 50% e restante já vêm calculados, e você pode ajustar.</p>
-        <div class="form-row">
-          <label>Valor total do aluguel (R$)<input required name="valorTotal" maxlength="16" inputmode="decimal" placeholder="0,00"></label>
-          <label>Forma de pagamento
-            <select name="formaPagamento" required>
-              <option value="">Selecione…</option><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option><option>Transferência bancária</option><option>Outro</option>
-            </select></label>
-        </div>
-        <div class="form-row">
-          <label>Sinal (R$)<input required name="sinal" maxlength="16" inputmode="decimal" placeholder="0,00"></label>
-          <label>Data do sinal<input required type="date" name="sinalData"></label>
-        </div>
-        <div class="form-row">
-          <label>Restante (R$)<input required name="restante" maxlength="16" inputmode="decimal" placeholder="0,00"></label>
-          <label>Data do restante<input required type="date" name="restanteData"></label>
-        </div>
-        <div class="form-row">
-          <label>Data de entrega do traje<input required type="date" name="entrega"></label>
-          <label>Data de devolução<input required type="date" name="devolucao"></label>
-        </div>
-      </div>
-      <label>Observações<textarea name="obs" maxlength="500" placeholder="Cor que você procura, estilo, referência de modelo das coleções acima…"></textarea></label>
+      <label>Melhor período para a prova <span class="opt">(opcional)</span>
+        <select name="periodoProva">
+          <option value="">Sem preferência</option><option>Manhã</option><option>Tarde</option><option>Sábado pela manhã</option>
+        </select></label>
+      <label>Observações <span class="opt">(opcional)</span><textarea name="obs" maxlength="500" placeholder="Cor que você procura, estilo, referência de modelo das coleções acima…"></textarea></label>
       <input class="hp" type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-gold btn-submit" type="submit">Montar meu resumo de agendamento</button>
-      <p class="privacy-note"><b>Privacidade:</b> ao enviar, seu pedido fica salvo no sistema da loja para a equipe retornar o contato e preparar sua prova — e você ainda pode mandar o resumo pelo WhatsApp. Endereço, RG e CPF entram no contrato gerado abaixo.</p>
+      <button class="btn btn-terra btn-submit" type="submit">Enviar pedido de agendamento</button>
+      <p class="privacy-note"><b>Privacidade:</b> ao enviar, só estes dados básicos ficam salvos no sistema da loja para a equipe confirmar sua prova. Documentos, endereço, peças e valores só são pedidos na loja, na confirmação do aluguel, para o cadastro completo e o contrato.</p>
       <div class="result" id="result" aria-live="polite">
-        <h3>Resumo pronto</h3>
+        <h3>Pedido pronto para enviar</h3>
+        <p class="book-next"><b>Próximo passo:</b> a loja confirma o dia e o horário da prova pelo seu WhatsApp. O cadastro completo e o contrato são feitos na loja, quando você confirmar o aluguel.</p>
         <p class="save-status" id="bookSaveStatus" role="status"></p>
         <pre id="resultText"></pre>
         <a class="btn btn-wine" id="waBtn" href="https://wa.me/5591991471680" target="_blank" rel="noopener noreferrer" style="width:100%;margin-bottom:10px">Enviar pelo WhatsApp da loja</a>
         <button class="btn btn-outline" type="button" id="copyBtn" style="width:100%">Copiar resumo</button>
-        <button class="btn btn-gold" type="button" id="contractBtn" aria-controls="contrato" aria-expanded="false" style="width:100%;margin-top:10px">Ver contrato preenchido ↓</button>
         <p id="copyMsg" style="text-align:center;font-weight:700;margin:10px 0 0"></p>
       </div>
     </form>
+    </div>
   </div>
 
-  <!-- CONTRATO DE LOCAÇÃO -->
-  <div class="contract-section" id="contrato">
-    <div class="contract-head">
-      <div class="kicker" id="contractKicker">Contrato de aluguel</div>
-      <h2 id="contractTitle">Seu contrato está pronto para assinar</h2>
-      <p id="contractIntro">Confira os dados abaixo — já preenchidos a partir do formulário —, assine na tela (você e a loja) e depois toque no botão <b>“Imprimir contrato”</b> logo abaixo das assinaturas para baixar o contrato completo, pronto para imprimir. Se não quiser imprimir agora, toque em <b>“Fechar contrato”</b> e volte ao formulário.</p>
-      <button class="btn btn-outline btn-close-contract close-contract-btn" type="button">Fechar contrato ✕</button>
-    </div>
-    <div class="contract-paper" id="contractPaper">
-      <div class="contract-demo-banner" role="note"><b>Modelo — apenas demonstração</b><span>Os dados abaixo são exemplos fictícios, só para você conhecer o contrato. Nada foi enviado, salvo no sistema da loja ou mandado pelo WhatsApp.</span></div>
-      <div class="cp-top">
-        <img class="cp-logo" src="asset-004.jpg" alt="Logo BD — Doublê Aluguel de Trajes Finos e Eventos">
-        <b>DOUBLÊ — ALUGUEL DE TRAJES FINOS</b>
-      </div>
-      <h3 class="cp-title">CONTRATO DE ALUGUEL</h3>
-
-      <h4>Dados do contratante</h4>
-      <div class="cp-grid">
-        <div class="cp-field wide"><b>Nome:</b><input id="cNome" maxlength="80" autocomplete="name"></div>
-        <div class="cp-field wide"><b>Endereço:</b><input id="cEndereco" maxlength="160" autocomplete="street-address"></div>
-        <div class="cp-field"><b>Bairro:</b><input id="cBairro" maxlength="60" autocomplete="address-level3"></div>
-        <div class="cp-field"><b>Telefone:</b><input id="cWhats" maxlength="20" inputmode="tel" autocomplete="tel"></div>
-        <div class="cp-field"><b>RG:</b><input id="cRg" maxlength="20" autocomplete="off"></div>
-        <div class="cp-field"><b>CPF:</b><input id="cCpf" maxlength="14" inputmode="numeric" autocomplete="off"></div>
-      </div>
-
-      <h4>Discriminação das peças</h4>
-      <table class="cp-items">
-        <thead><tr><th scope="col">Nº</th><th scope="col">Peça</th><th scope="col">Valor</th></tr></thead>
-        <tbody id="cpItems">
-          <tr><td class="item-num">1</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 1" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 1" placeholder="0,00"></td></tr>
-          <tr><td class="item-num">2</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 2" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 2" placeholder="0,00"></td></tr>
-          <tr><td class="item-num">3</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 3" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 3" placeholder="0,00"></td></tr>
-          <tr><td class="item-num">4</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 4" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 4" placeholder="0,00"></td></tr>
-          <tr><td class="item-num">5</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 5" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 5" placeholder="0,00"></td></tr>
-          <tr><td class="item-num">6</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 6" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 6" placeholder="0,00"></td></tr>
-          <tr><td class="item-num">7</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 7" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 7" placeholder="0,00"></td></tr>
-          <tr><td class="item-num">8</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 8" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 8" placeholder="0,00"></td></tr>
-          <tr><td class="item-num">9</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 9" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 9" placeholder="0,00"></td></tr>
-          <tr><td class="item-num">10</td><td><input class="item-desc" maxlength="160" aria-label="Descrição da peça 10" placeholder="Descreva a peça alugada"></td><td class="item-val">R$ <input class="item-valor" maxlength="16" inputmode="decimal" aria-label="Valor da peça 10" placeholder="0,00"></td></tr>
-        </tbody>
-      </table>
-      <p class="cp-hint">Os valores das peças somam automaticamente o valor total, o sinal (50%) e o restante — você pode ajustar qualquer campo.</p>
-
-      <div class="cp-values">
-        <div class="cp-field wide"><b>Valor total do aluguel: R$</b><input id="cTotal" maxlength="16" inputmode="decimal" placeholder="0,00"></div>
-        <div class="cp-field"><b>Sinal: R$</b><input id="cSinal" maxlength="16" inputmode="decimal" placeholder="0,00"></div>
-        <div class="cp-field"><b>Data:</b><input id="cSinalData" maxlength="30" placeholder="dd/mm/aaaa"></div>
-        <div class="cp-field"><b>Restante: R$</b><input id="cRestante" maxlength="16" inputmode="decimal" placeholder="0,00"></div>
-        <div class="cp-field"><b>Data:</b><input id="cRestanteData" maxlength="30" placeholder="dd/mm/aaaa"></div>
-        <div class="cp-field wide"><b>Forma de pagamento:</b><input id="cForma" maxlength="60" placeholder="Ex.: Pix, cartão, dinheiro…"></div>
-      </div>
-
-      <h4>Cláusulas</h4>
-      <ol class="cp-clauses" type="I">
-        <li>Este contrato tem como objeto o aluguel de trajes e acessórios finos.</li>
-        <li>O contratante responsabiliza-se a entregar o objeto deste contrato em perfeito estado de conservação, como lhe foi entregue, e sem manchas, perdas, rasgos ou furos.</li>
-        <li>Caso ocorra o descumprimento da cláusula II, o contratante fica responsável pelo pagamento venal da peça.</li>
-        <li>A cada dia de atraso da data marcada para devolução do objeto deste contrato, fica o contratante obrigado a pagar 50% por dia de atraso.</li>
-        <li>O contratante, ao assinar o presente contrato, fica incumbido a depositar para o contratado a importância de 50% do valor total destinado ao aluguel do objeto deste contrato, ficando o referido sinal para efeito de reserva, lavagem, ajustes e demais serviços necessários para a plena utilização do contratante em dia e hora devidamente estipulados no presente contrato.</li>
-        <li>Ao contratante, a troca do objeto deste contrato só pode ser realizada por outro traje ou acessório, sendo-lhe restituído 25% do depósito feito, ficando ciente de que pagará o valor total do novo traje ou acessório.</li>
-        <li>Fica o contratante ciente de que, no momento de receber o traje, pagará os 50% restantes, efetuando assim a quitação do aluguel.</li>
-        <li>Não fazemos devolução de sinal, conforme a cláusula V, que expressa sobre os gastos de preparação dos trajes e acessórios. O contratante, estando ciente do dia e hora de recebimento do traje ou acessório, perderá o direito de troca por outro, como também o direito à devolução do sinal; será tido como desistência, ou seja, perderá direito sobre o aluguel.</li>
-        <li>O traje ou acessório será entregue pelo contratado no dia <span class="cp-inline"><input id="cEntrega" maxlength="30" placeholder="dd/mm/aaaa" aria-label="Data de entrega do traje"></span> e devolvido pelo contratante no dia <span class="cp-inline"><input id="cDevolucao" maxlength="30" placeholder="dd/mm/aaaa" aria-label="Data de devolução do traje"></span>, no horário comercial: segunda a sexta-feira das 08:00 às 19:00, e aos sábados das 08:00 às 14:00.</li>
-      </ol>
-
-      <p class="cp-agree">Estando o contratante de acordo com as cláusulas acima citadas, e concordando com as mesmas, assina o presente contrato.</p>
-
-      <p class="cp-date">BELÉM, <span id="kHoje">—</span>.</p>
-
-      <h4>Assinaturas</h4>
-      <div class="sig-grid">
-        <div class="sig-box">
-          <label for="sigCliente">Assinatura do contratante — assine na tela</label>
-          <canvas class="sig-pad" id="sigCliente" aria-label="Área para assinatura do contratante na tela"></canvas>
-          <button class="btn sig-clear" type="button" id="clearCliente">Limpar assinatura</button>
-          <input class="sig-name" id="sigClienteNome" placeholder="Nome completo do contratante" autocomplete="name">
-          <p class="sig-role">CONTRATANTE</p>
-        </div>
-        <div class="sig-box">
-          <label for="sigDono">Assinatura do contratado (loja) — assine na tela</label>
-          <canvas class="sig-pad" id="sigDono" aria-label="Área para assinatura do contratado na tela"></canvas>
-          <button class="btn sig-clear" type="button" id="clearDono">Limpar assinatura</button>
-          <input class="sig-name" id="sigDonoNome" placeholder="Nome completo do contratado">
-          <p class="sig-role">CONTRATADO — Doublê Aluguel de Trajes Finos</p>
-        </div>
-      </div>
-
-      <div class="cp-retirada">Retirada dos trajes: segunda à sexta das 16:00 às 19:00 e aos sábados das 12:00 às 14:00</div>
-      <div class="cp-foot">Tv. Padre Eutíquio, 1398 - Batista Campos • @boutiquedouble • (91) 99147-1680</div>
-    </div>
-    <div class="contract-actions">
-      <button class="btn btn-print" type="button" id="saveContractBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></svg> Imprimir contrato</button>
-      <button class="btn btn-wine" type="button" id="waContractBtn">Enviar o contrato pelo WhatsApp da loja</button>
-      <button class="btn btn-outline btn-close-contract close-contract-btn" type="button">Fechar contrato ✕</button>
-    </div>
-    <p class="save-status" id="contractSaveStatus" role="status" aria-live="polite" style="margin-top:16px"></p>
-    <p class="contract-note" id="contractNote">Toque em <b>“Imprimir contrato”</b>: o arquivo completo do contrato — já com as assinaturas — será baixado. Basta abrir o arquivo baixado e imprimir. Ao imprimir ou enviar pelo WhatsApp, o contrato finalizado também fica <b>registrado no sistema da loja</b>. Para sair sem imprimir nem enviar, toque em <b>“Fechar contrato”</b>.</p>
-  </div>
 </div></section>
 
-<!-- CADASTRO DE CLIENTE -->
-<section id="cadastro" style="padding-top:0"><div class="wrap">
-  <div class="cad-wrap">
-    <div class="cad-intro">
-      <div class="kicker">Cadastro de cliente</div>
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,44px);line-height:1.05;margin:8px 0 10px;font-weight:600">Faça seu cadastro na Doublê</h2>
-      <p>Preencha seus dados uma única vez e a loja já deixa suas medidas e preferências anotadas. Assim, nas próximas provas, a equipe separa os modelos no seu tamanho e no seu estilo — e você ainda pode receber novidades e promoções pelo WhatsApp.</p>
-      <ul class="checklist">
-        <li><span><b>Prova mais rápida</b> — suas medidas e tamanho já ficam registrados para os próximos aluguéis.</span></li>
-        <li><span><b>Modelos no seu perfil</b> — a equipe separa peças nas cores e estilos que você mais gosta.</span></li>
-        <li><span><b>Novidades em primeira mão</b> — quem aceita receber promoções fica sabendo das peças novas e condições especiais.</span></li>
-      </ul>
-    </div>
-    <div class="cad-card">
-      <form class="form" id="cadForm">
-        <div class="form-row">
-          <label>Nome completo<input required name="nome" maxlength="80" placeholder="Ex.: Maria Silva" autocomplete="name"></label>
-          <label>WhatsApp<input required type="tel" name="whats" maxlength="20" inputmode="tel" placeholder="Ex.: (91) 98888-0000" autocomplete="tel"></label>
-        </div>
-        <div class="form-row">
-          <label>E-mail<input type="email" name="email" maxlength="120" placeholder="Ex.: maria@email.com" autocomplete="email"></label>
-          <label>Data de nascimento<input type="date" name="nascimento"></label>
-        </div>
-        <div class="form-row">
-          <label>CPF<input name="cpf" maxlength="14" inputmode="numeric" autocomplete="off" placeholder="Ex.: 000.000.000-00"></label>
-          <label>RG<input name="rg" maxlength="20" autocomplete="off" placeholder="Ex.: 0000000"></label>
-        </div>
-        <div class="form-row">
-          <label>Endereço<input name="endereco" maxlength="160" autocomplete="street-address" placeholder="Ex.: Rua, nº, complemento"></label>
-          <label>Bairro<input name="bairro" maxlength="60" autocomplete="address-level3" placeholder="Ex.: Batista Campos"></label>
-        </div>
-        <div class="form-row">
-          <label>Tamanho que você usa<input name="tamanho" maxlength="20" placeholder="Ex.: M, 42, G…"></label>
-          <label>Para quem costuma alugar
-            <select name="paraquem"><option>Feminino adulto</option><option>Masculino adulto</option><option>Debutante</option><option>Infantil</option></select></label>
-        </div>
-        <label>Estilo que você procura
-          <select name="interesse">
-            <option value="">Selecione…</option><option>Vestido de festa / gala</option><option>Vestido de noiva</option><option>Vestido de madrinha</option><option>Terno / smoking</option><option>Beca de formatura completa</option><option>Vestido de debutante (15 anos)</option><option>Traje infantil para festa</option><option>Um pouco de tudo</option>
-          </select></label>
-        <label>Aceita receber novidades e promoções?
-          <select name="promocoes"><option value="Sim">Sim, pode me chamar no WhatsApp</option><option value="Não">Não, obrigado(a)</option></select></label>
-        <label>Observações<textarea name="obs" maxlength="500" placeholder="Medidas, cores preferidas, tipos de evento que você frequenta…"></textarea></label>
-        <input class="hp" type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-wine" type="submit" style="width:100%">Montar minha ficha de cadastro</button>
-        <p class="privacy-note"><b>Privacidade:</b> ao enviar, seu cadastro fica salvo no sistema da loja, para a equipe preparar suas provas — e você ainda pode mandar a ficha pelo WhatsApp. CPF e RG são opcionais — preencha só se a loja pedir. Você só recebe novidades se aceitar acima.</p>
-        <div class="result" id="cadResult" aria-live="polite">
-          <h3>Ficha pronta</h3>
-          <p class="save-status" id="cadSaveStatus" role="status"></p>
-          <pre id="cadResultText"></pre>
-          <a class="btn btn-wine" id="cadWaBtn" href="https://wa.me/5591991471680" target="_blank" rel="noopener noreferrer" style="width:100%;margin-bottom:10px">Enviar cadastro pelo WhatsApp da loja</a>
-          <button class="btn btn-outline" type="button" id="cadCopyBtn" style="width:100%">Copiar ficha</button>
-          <p id="cadCopyMsg" style="text-align:center;font-weight:700;margin:10px 0 0"></p>
-        </div>
-      </form>
-    </div>
-  </div>
-</div></section>
 
 <!-- FAQ -->
-<section id="duvidas" style="padding-top:0"><div class="wrap">
+<section id="duvidas"><div class="wrap">
   <div class="sec-head"><div class="kicker">Dúvidas frequentes</div><h2>Perguntas de quem aluga pela primeira vez</h2></div>
   <div class="faq">
     <details><summary>Quanto custa o aluguel?</summary><p>O vestido social sai a partir de R$ 100, e a beca completa custa R$ 50 para todos os cursos. Nos demais trajes, o valor final varia conforme o modelo escolhido e o período de uso — na prova, a equipe confirma o preço da peça que você escolher.</p></details>
@@ -1629,11 +1488,12 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
     <details><summary>Preciso lavar a peça antes de devolver?</summary><p>Não. A higienização após o uso é responsabilidade da loja — você devolve a peça na data combinada, do jeito que usou.</p></details>
     <details><summary>Posso alugar para mais de um dia?</summary><p>Sim, é comum para quem vai viajar para o evento ou quer a peça para ensaio de fotos e festa. Informe as datas no agendamento para combinarmos o período ideal.</p></details>
     <details><summary>Vocês têm tamanhos variados?</summary><p>O acervo contempla diferentes numerações, do PP ao plus size, além de opções infantis. Informe seu tamanho no agendamento para a equipe separar modelos no seu perfil.</p></details>
+    <details><summary>Preciso informar CPF, RG ou endereço para agendar?</summary><p>Não. No site, o agendamento pede só dados básicos — nome, WhatsApp, data do evento e tipo de traje. O cadastro completo, com documentos, endereço, peças e valores, é feito na loja apenas quando você prova e confirma o aluguel; é a partir dele que a equipe gera o contrato para assinar e imprimir.</p></details>
     <details><summary>E se eu precisar trocar o modelo depois da reserva?</summary><p>Fale com a loja o quanto antes. Havendo disponibilidade para a mesma data, a troca pode ser combinada antes da retirada.</p></details>
   </div>
 </div></section>
 <!-- LOCALIZAÇÃO -->
-<section id="localizacao" style="padding-top:0"><div class="wrap">
+<section id="localizacao" style="padding-top:8px"><div class="wrap">
   <div class="sec-head"><div class="kicker">Localização</div><h2>Visite a Doublê</h2><p>Estamos no coração de Belém, na esquina da Tv. Padre Eutíquio com a Conselheiro Batista Campos. Passe na loja para conhecer o acervo e provar seu traje.</p></div>
   <div class="loc">
     <div class="loc-left">
@@ -1691,7 +1551,7 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
       </ul>
     </div>
   </div>
-  <div class="foot-bottom"><span>© <span id="yearNow">2026</span> Doublê Aluguel de Trajes Finos e Eventos — Boutique Doublê</span><span>Belém • PA</span><a class="foot-admin" href="/spaces/v2/painel-da-loja-double-aluguel-de-trajes-finos/" target="_blank" rel="noopener noreferrer" aria-label="Área da loja — abrir o Painel da Loja"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área da loja</a></div>
+  <div class="foot-bottom"><span>© <span id="yearNow">2026</span> Doublê Aluguel de Trajes Finos e Eventos — Boutique Doublê</span><span>Belém • PA</span><a class="foot-admin" href="admin.html" target="_blank" rel="noopener noreferrer" aria-label="Área restrita — abrir o Painel da Loja"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área restrita</a></div>
 </div></footer>
 
 <!-- BARRA FIXA NO CELULAR -->
@@ -1982,23 +1842,15 @@ modal.addEventListener('keydown',function(e){
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
 });
 
-/* Validação dos formulários (data, WhatsApp e CPF) */
+/* Agendamento básico no site: só nome, WhatsApp, data do evento, tipo de
+   traje e preferências da prova. O cadastro completo (documentos, endereço,
+   peças, valores e datas) e a impressão do contrato ficam no painel/admin
+   da loja, preenchidos quando o cliente vem, prova e confirma o aluguel. */
 function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function validPhone(v){
   var d=String(v||'').replace(/\D/g,'');
   if(d.length===12||d.length===13){ if(d.indexOf('55')===0)d=d.slice(2); }
   return d.length===10||d.length===11;
-}
-function validCpf(v){
-  var d=String(v||'').replace(/\D/g,'');
-  if(!d)return true;
-  if(d.length!==11||/^(\d)\1{10}$/.test(d))return false;
-  for(var t=9;t<11;t++){
-    var sum=0;
-    for(var i=0;i<t;i++)sum+=Number(d[i])*(t+1-i);
-    if(((sum*10)%11)%10!==Number(d[t]))return false;
-  }
-  return true;
 }
 function flagInvalid(input,msg){
   input.setCustomValidity(msg);
@@ -2008,14 +1860,6 @@ function flagInvalid(input,msg){
 (function(){
   var bookDate=document.querySelector('#bookForm [name="data"]');
   if(bookDate)bookDate.min=todayISO();
-  var entregaInput=document.querySelector('#bookForm [name="entrega"]');
-  if(entregaInput)entregaInput.min=todayISO();
-  var devolucaoInput=document.querySelector('#bookForm [name="devolucao"]');
-  if(devolucaoInput)devolucaoInput.min=todayISO();
-  var sinalDataInput=document.querySelector('#bookForm [name="sinalData"]');
-  if(sinalDataInput&&!sinalDataInput.value)sinalDataInput.value=todayISO();
-  var birth=document.querySelector('#cadForm [name="nascimento"]');
-  if(birth)birth.max=todayISO();
   var y=document.getElementById('yearNow');
   if(y)y.textContent=new Date().getFullYear();
 })();
@@ -2050,158 +1894,32 @@ function sendToPanel(key,action,args,statusId,okMsg){
     if(el){ el.textContent='Não conseguimos registrar automaticamente agora. Toque no botão do WhatsApp abaixo para a loja receber seus dados.'; el.className='save-status show warn'; }
   });
 }
-/* Peças e valores no formulário de agendamento (mesmas informações do contrato) */
-function bookField(name){ return document.querySelector('#bookForm [name="'+name+'"]'); }
-function fmtDateBR(iso){
-  if(!iso) return '';
-  var d=new Date(iso+'T12:00:00');
-  return isNaN(d.getTime())?'':d.toLocaleDateString('pt-BR');
-}
-function getBookItems(){
-  return [].map.call(document.querySelectorAll('#bookItems .book-item'),function(row){
-    return {
-      desc:row.querySelector('.book-item-desc').value.trim(),
-      valor:row.querySelector('.book-item-valor').value.trim()
-    };
-  }).filter(function(it){ return it.desc||it.valor; });
-}
-function recalcBookFromTotal(){
-  var total=parseMoney(bookField('valorTotal').value);
-  if(isNaN(total)) return;
-  bookField('sinal').value=fmtMoney(total/2);
-  bookField('restante').value=fmtMoney(total-total/2);
-}
-function recalcBookFromItems(){
-  var sum=0,any=false;
-  getBookItems().forEach(function(it){
-    var n=parseMoney(it.valor);
-    if(!isNaN(n)){ sum+=n; any=true; }
-  });
-  if(!any) return;
-  bookField('valorTotal').value=fmtMoney(sum);
-  recalcBookFromTotal();
-}
-function renumberBookItems(){
-  var rows=document.querySelectorAll('#bookItems .book-item');
-  [].forEach.call(rows,function(row,i){
-    row.querySelector('.book-item-desc').closest('label').firstChild.nodeValue='Peça '+(i+1);
-    var rm=row.querySelector('.book-item-remove');
-    if(rm) rm.setAttribute('aria-label','Remover peça '+(i+1));
-  });
-  document.getElementById('addBookItemBtn').disabled=rows.length>=10;
-}
-document.getElementById('addBookItemBtn').addEventListener('click',function(){
-  var wrap=document.getElementById('bookItems');
-  if(wrap.querySelectorAll('.book-item').length>=10) return;
-  var row=document.createElement('div'); row.className='book-item has-remove';
-  var labDesc=document.createElement('label'); labDesc.appendChild(document.createTextNode('Peça'));
-  var inDesc=document.createElement('input'); inDesc.className='book-item-desc'; inDesc.maxLength=160;
-  inDesc.placeholder='Descreva a peça alugada'; labDesc.appendChild(inDesc);
-  var labVal=document.createElement('label'); labVal.appendChild(document.createTextNode('Valor (R$)'));
-  var inVal=document.createElement('input'); inVal.className='book-item-valor'; inVal.maxLength=16;
-  inVal.setAttribute('inputmode','decimal'); inVal.placeholder='0,00'; labVal.appendChild(inVal);
-  var rm=document.createElement('button'); rm.type='button'; rm.className='book-item-remove'; rm.textContent='✕';
-  rm.addEventListener('click',function(){ row.remove(); renumberBookItems(); recalcBookFromItems(); });
-  row.appendChild(labDesc); row.appendChild(labVal); row.appendChild(rm);
-  wrap.appendChild(row);
-  renumberBookItems();
-  inDesc.focus();
-});
-document.getElementById('bookItems').addEventListener('input',function(e){
-  if(e.target.classList.contains('book-item-valor')) recalcBookFromItems();
-});
-document.getElementById('bookItems').addEventListener('focusout',function(e){
-  if(e.target.classList.contains('book-item-valor')){
-    var n=parseMoney(e.target.value);
-    if(!isNaN(n)) e.target.value=fmtMoney(n);
-  }
-});
-bookField('valorTotal').addEventListener('input',recalcBookFromTotal);
-bookField('sinal').addEventListener('input',function(){
-  var total=parseMoney(bookField('valorTotal').value);
-  var sinal=parseMoney(bookField('sinal').value);
-  if(!isNaN(total)&&!isNaN(sinal)) bookField('restante').value=fmtMoney(total-sinal);
-});
-['valorTotal','sinal','restante'].forEach(function(name){
-  bookField(name).addEventListener('blur',function(){
-    var n=parseMoney(this.value);
-    if(!isNaN(n)) this.value=fmtMoney(n);
-  });
-});
-bookField('categoria').addEventListener('change',function(){
-  var first=document.querySelector('#bookItems .book-item-desc');
-  if(first&&!first.value.trim()&&this.value) first.value=this.value;
-});
-bookField('entrega').addEventListener('change',function(){
-  if(!this.value) return;
-  bookField('devolucao').min=this.value;
-  if(!bookField('restanteData').value) bookField('restanteData').value=this.value;
-});
-function syncEmptyFields(fromId,toId,names){
-  names.forEach(function(name){
-    var from=document.querySelector('#'+fromId+' [name="'+name+'"]');
-    var to=document.querySelector('#'+toId+' [name="'+name+'"]');
-    if(from&&to&&from.value.trim()&&!to.value.trim()) to.value=from.value.trim();
-  });
-}
-/* Booking summary */
+/* Pedido de agendamento (dados básicos) */
 document.getElementById('bookForm').addEventListener('submit',function(e){
   e.preventDefault();
   var f=new FormData(e.target);
-  var data=f.get('data'); var dataFmt=data;
+  var data=f.get('data');
   var dateInput=e.target.querySelector('[name="data"]');
   if(!validPhone(f.get('whats'))){ flagInvalid(e.target.querySelector('[name="whats"]'),'Informe um WhatsApp válido com DDD, ex.: (91) 98888-0000.'); return; }
   if(!data||isNaN(new Date(data+'T12:00:00').getTime())){ flagInvalid(dateInput,'Informe uma data válida para o evento.'); return; }
   if(data<todayISO()){ flagInvalid(dateInput,'A data do evento não pode ser no passado. Confira o dia escolhido.'); return; }
-  if(String(f.get('cpf')||'').replace(/\D/g,'').length!==11||!validCpf(f.get('cpf'))){ flagInvalid(e.target.querySelector('[name="cpf"]'),'Confira o CPF informado — ele entra no contrato e parece incompleto ou inválido.'); return; }
-  var entrega=f.get('entrega'),devolucao=f.get('devolucao');
-  if(!entrega||isNaN(new Date(entrega+'T12:00:00').getTime())){ flagInvalid(e.target.querySelector('[name="entrega"]'),'Informe a data de entrega do traje.'); return; }
-  if(!devolucao||isNaN(new Date(devolucao+'T12:00:00').getTime())){ flagInvalid(e.target.querySelector('[name="devolucao"]'),'Informe a data de devolução do traje.'); return; }
-  if(devolucao<entrega){ flagInvalid(e.target.querySelector('[name="devolucao"]'),'A devolução não pode ser antes da entrega. Confira as datas.'); return; }
-  var bookItems=getBookItems();
-  var itemRowsEl=document.querySelectorAll('#bookItems .book-item');
-  for(var bi=0;bi<itemRowsEl.length;bi++){
-    var descEl=itemRowsEl[bi].querySelector('.book-item-desc');
-    var valEl=itemRowsEl[bi].querySelector('.book-item-valor');
-    if(descEl.value.trim()&&!valEl.value.trim()){ flagInvalid(valEl,'Informe o valor da peça '+(bi+1)+'.'); return; }
-    if(!descEl.value.trim()&&valEl.value.trim()){ flagInvalid(descEl,'Descreva a peça '+(bi+1)+' ou remova a linha.'); return; }
-    if(valEl.value.trim()&&!(parseMoney(valEl.value)>0)){ flagInvalid(valEl,'Confira o valor da peça '+(bi+1)+' — ex.: 100,00.'); return; }
-  }
-  if(!bookItems.length){ flagInvalid(document.querySelector('#bookItems .book-item-desc'),'Informe ao menos uma peça do aluguel para o contrato.'); return; }
-  var vTotal=parseMoney(f.get('valorTotal')),vSinal=parseMoney(f.get('sinal')),vRestante=parseMoney(f.get('restante'));
-  if(!(vTotal>0)){ flagInvalid(e.target.querySelector('[name="valorTotal"]'),'Confira o valor total do aluguel — ex.: 100,00.'); return; }
-  if(isNaN(vSinal)||vSinal<0){ flagInvalid(e.target.querySelector('[name="sinal"]'),'Confira o valor do sinal — ex.: 50,00.'); return; }
-  if(isNaN(vRestante)||vRestante<0){ flagInvalid(e.target.querySelector('[name="restante"]'),'Confira o valor restante — ex.: 50,00.'); return; }
-  if(Math.abs((vSinal+vRestante)-vTotal)>0.01){ flagInvalid(e.target.querySelector('[name="restante"]'),'Sinal + restante devem somar o valor total do aluguel.'); return; }
-  dataFmt=new Date(data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-  var itemsTxt=bookItems.map(function(it,i){
-    return (i+1)+'. '+it.desc+' — R$ '+fmtMoney(parseMoney(it.valor));
-  }).join('\n');
+  var dataFmt=new Date(data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  var periodo=fieldStr(f.get('periodoProva'));
+  var obs=fieldStr(f.get('obs'));
   var txt='Olá! Quero agendar uma prova na Doublê Aluguel de Trajes Finos e Eventos (Boutique Doublê).\n\n'+
     'Nome: '+(f.get('nome')||'')+'\n'+
     'WhatsApp: '+(f.get('whats')||'')+'\n'+
-    'Endereço: '+(f.get('endereco')||'')+'\n'+
-    'Bairro: '+(f.get('bairro')||'')+'\n'+
-    'RG: '+(f.get('rg')||'')+'\n'+
-    'CPF: '+(f.get('cpf')||'')+'\n'+
     'Data do evento: '+dataFmt+'\n'+
     'Tipo de traje: '+(f.get('categoria')||'')+'\n'+
     'Para: '+(f.get('paraquem')||'')+'\n'+
-    'Tamanho que uso: '+(f.get('tamanho')||'—')+'\n\n'+
-    'Peças do aluguel:\n'+itemsTxt+'\n'+
-    'Valor total: R$ '+fmtMoney(vTotal)+'\n'+
-    'Sinal: R$ '+fmtMoney(vSinal)+' — data: '+fmtDateBR(f.get('sinalData'))+'\n'+
-    'Restante: R$ '+fmtMoney(vRestante)+' — data: '+fmtDateBR(f.get('restanteData'))+'\n'+
-    'Forma de pagamento: '+(f.get('formaPagamento')||'')+'\n'+
-    'Entrega do traje: '+fmtDateBR(entrega)+'\n'+
-    'Devolução: '+fmtDateBR(devolucao)+'\n'+
-    'Observações: '+(f.get('obs')||'—');
+    'Tamanho que uso: '+(f.get('tamanho')||'—')+'\n'+
+    'Melhor período para a prova: '+(periodo||'Sem preferência')+'\n'+
+    'Observações: '+(obs||'—');
   document.getElementById('resultText').textContent=txt;
   document.getElementById('waBtn').href='https://wa.me/5591991471680?text='+encodeURIComponent(txt);
   document.getElementById('result').classList.add('show');
   document.getElementById('copyMsg').textContent='';
-  fillContract(f,dataFmt);
-  syncEmptyFields('bookForm','cadForm',['nome','whats','cpf','rg','endereco','bairro']);
+  var notes=[periodo?('Melhor período para a prova: '+periodo):'',obs].filter(Boolean).join(' · ');
   sendToPanel('fitting','submitSiteFittingRequest',{
     name:fieldStr(f.get('nome')),
     whatsapp:fieldStr(f.get('whats')),
@@ -2209,587 +1927,10 @@ document.getElementById('bookForm').addEventListener('submit',function(e){
     garmentType:fieldStr(f.get('categoria')),
     size:fieldStr(f.get('tamanho')),
     forWhom:fieldStr(f.get('paraquem')),
-    notes:fieldStr(f.get('obs')),
+    notes:notes,
     website:fieldStr(f.get('website'))
-  },'bookSaveStatus','Pedido recebido pela loja! Seus dados já ficaram salvos — se quiser, envie também pelo WhatsApp para agilizar o atendimento.');
+  },'bookSaveStatus','Pedido recebido pela loja! A equipe confirma o dia e o horário da prova pelo seu WhatsApp — se quiser, envie também pelo botão abaixo para agilizar.');
   document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-/* Contract generation */
-var contractReady=false;
-function cadVal(name){
-  var el=document.querySelector('#cadForm [name="'+name+'"]');
-  return el?el.value.trim():'';
-}
-function setIf(elId,val){ if(val){ document.getElementById(elId).value=val; } }
-/* Peças do contrato: 10 linhas fixas numeradas, como no contrato impresso da loja; soma automática (total, sinal 50%, restante) */
-function parseMoney(v){
-  var s=String(v||'').replace(/[^\d.,]/g,'');
-  if(!s) return NaN;
-  if(s.indexOf(',')>-1) s=s.replace(/\./g,'').replace(',','.');
-  else if(/^\d+\.\d{1,2}$/.test(s)) { /* decimal com ponto */ }
-  else s=s.replace(/\./g,'');
-  var n=parseFloat(s);
-  return isNaN(n)?NaN:n;
-}
-function fmtMoney(n){
-  return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-}
-function itemRows(){ return [].slice.call(document.querySelectorAll('#cpItems tr')); }
-function renumberItems(){
-  itemRows().forEach(function(tr,i){
-    tr.querySelector('.item-num').textContent=i+1;
-    tr.querySelector('.item-desc').setAttribute('aria-label','Descrição da peça '+(i+1));
-    tr.querySelector('.item-valor').setAttribute('aria-label','Valor da peça '+(i+1));
-  });
-}
-function addItemRow(desc,valor){
-  var tr=document.createElement('tr');
-  var num=document.createElement('td'); num.className='item-num';
-  var tdDesc=document.createElement('td');
-  var inDesc=document.createElement('input'); inDesc.className='item-desc'; inDesc.maxLength=160;
-  inDesc.placeholder='Descreva a peça alugada'; inDesc.value=desc||'';
-  tdDesc.appendChild(inDesc);
-  var tdVal=document.createElement('td'); tdVal.className='item-val';
-  tdVal.appendChild(document.createTextNode('R$ '));
-  var inVal=document.createElement('input'); inVal.className='item-valor'; inVal.maxLength=16;
-  inVal.setAttribute('inputmode','decimal'); inVal.placeholder='0,00'; inVal.value=valor||'';
-  tdVal.appendChild(inVal);
-  tr.appendChild(num); tr.appendChild(tdDesc); tr.appendChild(tdVal);
-  document.getElementById('cpItems').appendChild(tr);
-  renumberItems();
-  return tr;
-}
-function getItems(){
-  return itemRows().map(function(tr){
-    return {desc:tr.querySelector('.item-desc').value.trim(),valor:tr.querySelector('.item-valor').value.trim()};
-  });
-}
-function setItems(items){
-  document.getElementById('cpItems').innerHTML='';
-  var list=(items||[]).slice(0,10);
-  while(list.length<10) list.push({});
-  list.forEach(function(it){ addItemRow(it.desc,it.valor); });
-}
-function setMoneyField(id,n){ document.getElementById(id).value=isNaN(n)?'':fmtMoney(n); }
-function recalcFromTotal(){
-  var total=parseMoney(document.getElementById('cTotal').value);
-  if(isNaN(total)) return;
-  setMoneyField('cSinal',total/2);
-  setMoneyField('cRestante',total-total/2);
-}
-function recalcFromItems(){
-  var sum=0,any=false;
-  getItems().forEach(function(it){
-    var n=parseMoney(it.valor);
-    if(!isNaN(n)){ sum+=n; any=true; }
-  });
-  if(!any) return;
-  setMoneyField('cTotal',sum);
-  recalcFromTotal();
-}
-document.getElementById('cpItems').addEventListener('input',function(e){
-  if(e.target.classList.contains('item-valor')) recalcFromItems();
-});
-document.getElementById('cTotal').addEventListener('input',recalcFromTotal);
-document.getElementById('cSinal').addEventListener('input',function(){
-  var total=parseMoney(document.getElementById('cTotal').value);
-  var sinal=parseMoney(document.getElementById('cSinal').value);
-  if(!isNaN(total)&&!isNaN(sinal)) setMoneyField('cRestante',total-sinal);
-});
-['cTotal','cSinal','cRestante'].forEach(function(id){
-  document.getElementById(id).addEventListener('blur',function(){
-    var n=parseMoney(this.value);
-    if(!isNaN(n)) this.value=fmtMoney(n);
-  });
-});
-document.getElementById('cpItems').addEventListener('focusout',function(e){
-  if(e.target.classList.contains('item-valor')){
-    var n=parseMoney(e.target.value);
-    if(!isNaN(n)) e.target.value=fmtMoney(n);
-  }
-});
-/* Cláusulas do modelo da loja (usadas no arquivo baixado e no WhatsApp) */
-function contractClauses(entrega,devolucao){
-  return [
-    'Este contrato tem como objeto o aluguel de trajes e acessórios finos.',
-    'O contratante responsabiliza-se a entregar o objeto deste contrato em perfeito estado de conservação, como lhe foi entregue, e sem manchas, perdas, rasgos ou furos.',
-    'Caso ocorra o descumprimento da cláusula II, o contratante fica responsável pelo pagamento venal da peça.',
-    'A cada dia de atraso da data marcada para devolução do objeto deste contrato, fica o contratante obrigado a pagar 50% por dia de atraso.',
-    'O contratante, ao assinar o presente contrato, fica incumbido a depositar para o contratado a importância de 50% do valor total destinado ao aluguel do objeto deste contrato, ficando o referido sinal para efeito de reserva, lavagem, ajustes e demais serviços necessários para a plena utilização do contratante em dia e hora devidamente estipulados no presente contrato.',
-    'Ao contratante, a troca do objeto deste contrato só pode ser realizada por outro traje ou acessório, sendo-lhe restituído 25% do depósito feito, ficando ciente de que pagará o valor total do novo traje ou acessório.',
-    'Fica o contratante ciente de que, no momento de receber o traje, pagará os 50% restantes, efetuando assim a quitação do aluguel.',
-    'Não fazemos devolução de sinal, conforme a cláusula V, que expressa sobre os gastos de preparação dos trajes e acessórios. O contratante, estando ciente do dia e hora de recebimento do traje ou acessório, perderá o direito de troca por outro, como também o direito à devolução do sinal; será tido como desistência, ou seja, perderá direito sobre o aluguel.',
-    'O traje ou acessório será entregue pelo contratado no dia '+(entrega||'___')+' e devolvido pelo contratante no dia '+(devolucao||'___')+', no horário comercial: segunda a sexta-feira das 08:00 às 19:00, e aos sábados das 08:00 às 14:00.'
-  ];
-}
-var contractRoman=['I','II','III','IV','V','VI','VII','VIII','IX'];
-function fillContract(f,dataFmt){
-  if(contractDemo){ /* sai do modelo: limpa os exemplos antes de preencher com os dados reais */
-    contractDemo=false; contractSnapshot=null; setContractDemoUI(false);
-    contractFieldIds.forEach(function(id){ document.getElementById(id).value=''; });
-    setItems(null);
-  }
-  function setVal(id,val){ document.getElementById(id).value=val||''; }
-  function moneyVal(name){
-    var n=parseMoney(f.get(name));
-    return isNaN(n)?(f.get(name)||''):fmtMoney(n);
-  }
-  setVal('cNome',f.get('nome')||cadVal('nome'));
-  setVal('sigClienteNome',f.get('nome')||cadVal('nome'));
-  setVal('cWhats',f.get('whats')||cadVal('whats'));
-  setVal('cEndereco',f.get('endereco')||cadVal('endereco'));
-  setVal('cBairro',f.get('bairro')||cadVal('bairro'));
-  setVal('cRg',f.get('rg')||cadVal('rg'));
-  setVal('cCpf',f.get('cpf')||cadVal('cpf'));
-  var items=getBookItems();
-  if(items.length){
-    setItems(items.map(function(it){
-      var n=parseMoney(it.valor);
-      return {desc:it.desc,valor:isNaN(n)?it.valor:fmtMoney(n)};
-    }));
-  }else{
-    var peca=[f.get('categoria')||''];
-    var detalhes=[];
-    if(f.get('tamanho')) detalhes.push('tamanho '+f.get('tamanho'));
-    if(f.get('paraquem')) detalhes.push(f.get('paraquem'));
-    if(f.get('obs')) detalhes.push(f.get('obs'));
-    if(detalhes.length) peca.push('('+detalhes.join(' — ')+')');
-    setItems([{desc:peca.join(' ').trim(),valor:''}]);
-  }
-  setVal('cTotal',moneyVal('valorTotal'));
-  setVal('cSinal',moneyVal('sinal'));
-  setVal('cSinalData',fmtDateBR(f.get('sinalData'))||new Date().toLocaleDateString('pt-BR'));
-  setVal('cRestante',moneyVal('restante'));
-  setVal('cRestanteData',fmtDateBR(f.get('restanteData')));
-  setVal('cForma',f.get('formaPagamento'));
-  setVal('cEntrega',fmtDateBR(f.get('entrega')));
-  setVal('cDevolucao',fmtDateBR(f.get('devolucao')));
-  document.getElementById('kHoje').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
-  var sec=document.getElementById('contrato');
-  var wasShown=sec.classList.contains('show');
-  sec.classList.add('show');
-  document.getElementById('contractBtn').setAttribute('aria-expanded','true');
-  if(!wasShown){ initPad('sigCliente','clearCliente'); initPad('sigDono','clearDono'); }
-  contractReady=true;
-  getContractLogo();
-}
-document.getElementById('contractBtn').addEventListener('click',function(){
-  if(contractDemo&&contractReady) exitContractDemo(true);
-  var sec=document.getElementById('contrato');
-  var wasShown=sec.classList.contains('show');
-  sec.classList.add('show');
-  this.setAttribute('aria-expanded','true');
-  if(!wasShown){ initPad('sigCliente','clearCliente'); initPad('sigDono','clearDono'); }
-  sec.scrollIntoView({behavior:'smooth',block:'start'});
-});
-/* Contrato modelo: demonstração com exemplos — não envia, não salva no painel, não abre WhatsApp */
-var contractDemo=false;
-var contractSnapshot=null;
-var contractFieldIds=['cNome','cEndereco','cBairro','cWhats','cRg','cCpf','cTotal','cSinal','cSinalData','cRestante','cRestanteData','cForma','cEntrega','cDevolucao','sigClienteNome','sigDonoNome'];
-var contractCellIds=['kHoje'];
-var contractRealHead={
-  kicker:document.getElementById('contractKicker').textContent,
-  title:document.getElementById('contractTitle').textContent,
-  intro:document.getElementById('contractIntro').innerHTML,
-  note:document.getElementById('contractNote').innerHTML,
-  sigLabels:[].map.call(document.querySelectorAll('.sig-box label'),function(el){ return el.textContent; })
-};
-function setContractDemoUI(on){
-  var sec=document.getElementById('contrato');
-  sec.classList.toggle('demo',on);
-  document.getElementById('contractModelBtn').setAttribute('aria-expanded',on?'true':'false');
-  document.getElementById('contractKicker').textContent=on?'Contrato modelo':contractRealHead.kicker;
-  document.getElementById('contractTitle').textContent=on?'Contrato modelo — apenas demonstração':contractRealHead.title;
-  document.getElementById('contractIntro').innerHTML=on
-    ?'Este é o modelo do contrato de aluguel da loja, preenchido com <b>dados de exemplo</b> só para você conhecer a discriminação das peças, os valores e as cláusulas. Nada foi enviado nem salvo — ao agendar sua prova, o contrato é gerado com os seus dados reais, pronto para assinar.'
-    :contractRealHead.intro;
-  document.getElementById('contractNote').innerHTML=on
-    ?'Demonstração: nenhum dado foi enviado para a loja, salvo no sistema ou mandado pelo WhatsApp. Para gerar o contrato de verdade, preencha o agendamento de prova acima.'
-    :contractRealHead.note;
-  [].forEach.call(document.querySelectorAll('.sig-box label'),function(el,i){
-    el.textContent=on
-      ?(i===0?'Assinatura do contratante (exemplo)':'Assinatura do contratado (exemplo)')
-      :contractRealHead.sigLabels[i];
-  });
-  contractFieldIds.forEach(function(id){ document.getElementById(id).readOnly=on; });
-  [].forEach.call(document.querySelectorAll('#cpItems input'),function(el){ el.readOnly=on; });
-  if(on){ var st=document.getElementById('contractSaveStatus'); if(st){ st.textContent=''; st.className='save-status'; } }
-}
-function showContractModel(){
-  var sec=document.getElementById('contrato');
-  if(contractDemo){ sec.scrollIntoView({behavior:'smooth',block:'start'}); return; }
-  contractSnapshot={fields:{},cells:{},wasShown:sec.classList.contains('show')};
-  contractFieldIds.forEach(function(id){ contractSnapshot.fields[id]=document.getElementById(id).value; });
-  contractCellIds.forEach(function(id){ contractSnapshot.cells[id]=document.getElementById(id).textContent; });
-  contractSnapshot.items=getItems();
-  contractDemo=true;
-  var exemplos={
-    cNome:'Exemplo: Maria Silva',cEndereco:'Rua Exemplo, 123',cBairro:'Bairro Exemplo',
-    cWhats:'(91) 90000-0000',cRg:'0000000',cCpf:'000.000.000-00',
-    cTotal:'100,00',cSinal:'50,00',cSinalData:'dd/mm/aaaa (exemplo)',
-    cRestante:'50,00',cRestanteData:'na retirada (exemplo)',cForma:'Pix (exemplo)',
-    cEntrega:'dd/mm/aaaa',cDevolucao:'dd/mm/aaaa',
-    sigClienteNome:'Maria Silva (exemplo)',sigDonoNome:'Nome do contratado (exemplo)'
-  };
-  contractFieldIds.forEach(function(id){ document.getElementById(id).value=exemplos[id]||''; });
-  setItems([
-    {desc:'Exemplo: vestido social longo',valor:'100,00'},
-    {desc:'Exemplo: clutch de festa',valor:'0,00'}
-  ]);
-  document.getElementById('kHoje').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
-  setContractDemoUI(true);
-  var wasShown=sec.classList.contains('show');
-  sec.classList.add('show');
-  if(!wasShown){ initPad('sigCliente','clearCliente'); initPad('sigDono','clearDono'); }
-  sec.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function exitContractDemo(restore){
-  if(!contractDemo) return;
-  contractDemo=false;
-  setContractDemoUI(false);
-  if(restore&&contractSnapshot){
-    contractFieldIds.forEach(function(id){ document.getElementById(id).value=contractSnapshot.fields[id]||''; });
-    contractCellIds.forEach(function(id){ document.getElementById(id).textContent=contractSnapshot.cells[id]||'—'; });
-    setItems(contractSnapshot.items);
-    if(!contractSnapshot.wasShown) document.getElementById('contrato').classList.remove('show');
-  }
-  contractSnapshot=null;
-}
-document.getElementById('contractModelBtn').addEventListener('click',showContractModel);
-function closeContract(){
-  var hadRealContract=contractReady;
-  if(contractDemo) exitContractDemo(true);
-  document.getElementById('contrato').classList.remove('show');
-  document.getElementById('contractModelBtn').setAttribute('aria-expanded','false');
-  document.getElementById('contractBtn').setAttribute('aria-expanded','false');
-  var btn=hadRealContract&&document.getElementById('result').classList.contains('show')
-    ?document.getElementById('contractBtn')
-    :document.getElementById('contractModelBtn');
-  btn.focus({preventScroll:true});
-  btn.scrollIntoView({behavior:'smooth',block:'center'});
-}
-[].forEach.call(document.querySelectorAll('.close-contract-btn'),function(btn){
-  btn.addEventListener('click',closeContract);
-});
-/* Signature pads (draw on screen with mouse or touch) */
-function initPad(canvasId,clearId){
-  var canvas=document.getElementById(canvasId);
-  if(!canvas||canvas.dataset.ready) return;
-  canvas.dataset.ready='1';
-  var ctx=canvas.getContext('2d');
-  function sizeCanvas(){
-    var r=canvas.getBoundingClientRect();
-    if(r.width<10) return;
-    var dpr=window.devicePixelRatio||1;
-    var prev=null;
-    try{ prev=canvas.toDataURL(); }catch(_){}
-    canvas.width=Math.round(r.width*dpr);
-    canvas.height=Math.round(140*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#1c1714';
-    if(prev){ var im=new Image(); im.onload=function(){ ctx.drawImage(im,0,0,r.width,140); }; im.src=prev; }
-  }
-  sizeCanvas();
-  window.addEventListener('resize',sizeCanvas);
-  var drawing=false,last=null;
-  function pos(e){ var r=canvas.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
-  canvas.addEventListener('pointerdown',function(e){ drawing=true; last=pos(e); try{canvas.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault(); });
-  canvas.addEventListener('pointermove',function(e){ if(!drawing) return; var p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
-  function stop(){ drawing=false; }
-  canvas.addEventListener('pointerup',stop);
-  canvas.addEventListener('pointercancel',stop);
-  canvas.addEventListener('pointerleave',stop);
-  document.getElementById(clearId).addEventListener('click',function(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-  });
-}
-/* Contract actions: save a standalone file with the signatures drawn on screen */
-var contractLogoPromise=null;
-function getContractLogo(){
-  if(!contractLogoPromise){
-    contractLogoPromise=fetch('asset-004.jpg').then(function(r){
-      if(!r.ok) throw new Error('logo');
-      return r.blob();
-    }).then(function(blob){
-      return new Promise(function(resolve){
-        var reader=new FileReader();
-        reader.onload=function(){ resolve(String(reader.result||'')); };
-        reader.onerror=function(){ resolve(''); };
-        reader.readAsDataURL(blob);
-      });
-    }).catch(function(){ return ''; });
-  }
-  return contractLogoPromise;
-}
-/* Contrato finalizado: ao imprimir ou enviar pelo WhatsApp, salva o contrato
-   completo (dados, peças, valores, datas e assinaturas) no banco de contratos
-   do Painel da Loja. Nunca bloqueia a impressão/WhatsApp; no modelo, nada salva. */
-function contractSaveStatus(msg,kind){
-  var el=document.getElementById('contractSaveStatus');
-  if(!el) return;
-  el.textContent=msg;
-  el.className='save-status show'+(kind?' '+kind:'');
-}
-function signatureDataUrl(canvasId){
-  var canvas=document.getElementById(canvasId);
-  if(!canvas||!canvas.width||!canvas.height) return null;
-  try{
-    var ctx=canvas.getContext('2d');
-    var data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-    var drawn=false;
-    for(var i=3;i<data.length;i+=4*13){ if(data[i]>0){ drawn=true; break; } }
-    if(!drawn) return null;
-    var scale=Math.min(1,600/canvas.width);
-    for(var attempt=0;attempt<4;attempt++){
-      var off=document.createElement('canvas');
-      off.width=Math.max(1,Math.round(canvas.width*scale));
-      off.height=Math.max(1,Math.round(canvas.height*scale));
-      off.getContext('2d').drawImage(canvas,0,0,off.width,off.height);
-      var url=off.toDataURL('image/png');
-      if(url.length<=850000) return url;
-      scale*=0.7;
-    }
-    return null;
-  }catch(_){ return null; }
-}
-function contractDateISO(s){
-  s=String(s||'').trim();
-  var m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if(m) return s;
-  m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if(m&&Number(m[1])>=1&&Number(m[1])<=31&&Number(m[2])>=1&&Number(m[2])<=12) return m[3]+'-'+m[2]+'-'+m[1];
-  return null;
-}
-function saveFinalizedContract(){
-  if(contractDemo) return;
-  try{
-    function raw(id){ return document.getElementById(id).value.trim(); }
-    function orNull(s,max){ s=String(s||'').trim().slice(0,max); return s?s:null; }
-    function cents(id){
-      var n=parseMoney(raw(id));
-      return isNaN(n)?0:Math.min(100000000,Math.max(0,Math.round(n*100)));
-    }
-    var items=getItems().slice(0,10).map(function(it,i){
-      var n=parseMoney(it.valor);
-      return {
-        description:(it.desc||(it.valor?'Peça '+(i+1):'')).slice(0,160),
-        amountCents:isNaN(n)?0:Math.min(100000000,Math.max(0,Math.round(n*100)))
-      };
-    }).filter(function(it){ return it.description; });
-    var name=raw('cNome').slice(0,80);
-    var whatsapp=raw('cWhats').slice(0,20);
-    if(name.length<2||whatsapp.length<8||!items.length){
-      contractSaveStatus('Não registramos o contrato no sistema da loja: confira nome, WhatsApp e ao menos uma peça. Seu arquivo/WhatsApp segue normalmente.','warn');
-      return;
-    }
-    var bookData=bookField('data'),bookCat=bookField('categoria'),bookSize=bookField('tamanho'),bookObs=bookField('obs'),bookHp=bookField('website');
-    var notesParts=[];
-    if(bookCat&&bookCat.value) notesParts.push('Tipo de traje: '+bookCat.value);
-    if(bookSize&&bookSize.value.trim()) notesParts.push('Tamanho: '+bookSize.value.trim());
-    if(bookObs&&bookObs.value.trim()) notesParts.push('Observações: '+bookObs.value.trim());
-    var args={
-      contractorName:name,
-      whatsapp:whatsapp,
-      address:orNull(raw('cEndereco'),200),
-      neighborhood:orNull(raw('cBairro'),80),
-      rg:orNull(raw('cRg'),20),
-      cpf:orNull(raw('cCpf'),14),
-      items:items,
-      totalCents:cents('cTotal'),
-      depositCents:cents('cSinal'),
-      depositDate:contractDateISO(raw('cSinalData')),
-      remainingCents:cents('cRestante'),
-      remainingDate:contractDateISO(raw('cRestanteData')),
-      paymentMethod:orNull(raw('cForma'),60),
-      deliveryDate:contractDateISO(raw('cEntrega')),
-      returnDate:contractDateISO(raw('cDevolucao')),
-      eventDate:contractDateISO(bookData?bookData.value:''),
-      signedDate:todayISO(),
-      notes:orNull(notesParts.join(' · '),500),
-      contractorSignature:signatureDataUrl('sigCliente'),
-      contractorSignatureName:orNull(raw('sigClienteNome'),80),
-      shopSignature:signatureDataUrl('sigDono'),
-      shopSignatureName:orNull(raw('sigDonoNome'),80),
-      website:bookHp?bookHp.value.slice(0,200):''
-    };
-    var payload=JSON.stringify({action:'submitFinalizedContract',args:args});
-    if(panelLastSent.contract===payload){
-      contractSaveStatus('✓ Contrato registrado na loja — ficou salvo no sistema da Doublê.','ok');
-      return;
-    }
-    panelLastSent.contract=payload;
-    contractSaveStatus('Registrando o contrato na loja…','');
-    fetch('/spaces/v2/painel-da-loja-double-aluguel-de-trajes-finos/actions',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:payload
-    }).then(function(r){
-      return r.text().then(function(t){
-        var d=null;
-        try{ d=t?JSON.parse(t):null; }catch(_){}
-        if(!r.ok||(d&&(d.ok===false||d.error))) throw new Error('save failed');
-        return d;
-      });
-    }).then(function(){
-      contractSaveStatus('✓ Contrato registrado na loja — ficou salvo no sistema da Doublê.','ok');
-    }).catch(function(){
-      delete panelLastSent.contract;
-      contractSaveStatus('Não conseguimos registrar o contrato no sistema da loja agora, mas seu arquivo/WhatsApp segue normalmente. Se puder, envie o contrato pelo WhatsApp da loja.','warn');
-    });
-  }catch(_){
-    contractSaveStatus('Não conseguimos registrar o contrato no sistema da loja agora, mas seu arquivo/WhatsApp segue normalmente.','warn');
-  }
-}
-document.getElementById('saveContractBtn').addEventListener('click',function(){
-  if(contractDemo) return;
-  saveFinalizedContract();
-  getContractLogo().then(function(logoUrl){ downloadContractFile(logoUrl); });
-});
-function downloadContractFile(logoUrl){
-  function v(id){ var el=document.getElementById(id); return (el.value||el.textContent||'').trim()||'—'; }
-  function raw(id){ return document.getElementById(id).value.trim(); }
-  function money(id){ var n=parseMoney(raw(id)); return isNaN(n)?(raw(id)||'—'):fmtMoney(n); }
-  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-  var sigC='',sigD='';
-  try{ sigC=document.getElementById('sigCliente').toDataURL('image/png'); }catch(_){}
-  try{ sigD=document.getElementById('sigDono').toDataURL('image/png'); }catch(_){}
-  function sigImg(u){ return u?'<img src="'+u+'" alt="Assinatura" style="width:100%;height:110px;object-fit:contain;display:block">':'<div style="height:110px"></div>'; }
-  var items=getItems().slice(0,10);
-  while(items.length<10) items.push({desc:'',valor:''});
-  var itemRowsHtml=items.map(function(it,i){
-    var n=parseMoney(it.valor);
-    return '<tr><td class="num">'+(i+1)+'</td><td>'+esc(it.desc||'')+'</td><td class="val">R$ '+esc(isNaN(n)?(it.valor||''):fmtMoney(n))+'</td></tr>';
-  }).join('');
-  var clausesHtml=contractClauses(raw('cEntrega'),raw('cDevolucao')).map(function(c){
-    return '<li>'+esc(c)+'</li>';
-  }).join('');
-  var html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Contrato de Aluguel — Doublê</title>'+
-  '<style>body{font-family:Georgia,"Times New Roman",serif;color:#1c1714;max-width:780px;margin:28px auto;padding:0 22px;line-height:1.65;font-size:15px}'+
-  '.top{text-align:center;border-bottom:1px solid #ddd;padding-bottom:16px;margin-bottom:18px}.top img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid #b09668;display:block;margin:0 auto 12px}.top b{font-size:28px;display:block;letter-spacing:.04em}'+
-  'h1{text-align:center;font-size:24px}h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8f744c;margin:22px 0 6px}'+
-  'table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px 11px;vertical-align:top;text-align:left}th{background:#faf6ef;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8f744c}td.num{width:38px;text-align:center;font-weight:700}td.val{width:150px;text-align:right;white-space:nowrap}'+
-  'ol.clauses{padding-left:34px}ol.clauses li{margin-bottom:10px;text-align:justify}'+
-  '.sigs{display:flex;gap:30px;margin-top:8px}.sig{flex:1}.sigline{border-bottom:1.5px solid #1c1714}.signame{text-align:center;font-weight:700;margin:8px 0 0}.sigrole{text-align:center;font-size:12px;color:#555;margin:2px 0 0;text-transform:uppercase;letter-spacing:.08em}'+
-  '.retirada{margin-top:26px;border:1.5px solid #b09668;background:#faf6ef;padding:14px 18px;text-align:center;font-weight:700;letter-spacing:.06em;text-transform:uppercase}'+
-  '.foot{margin-top:18px;padding-top:14px;border-top:1px solid #ddd;text-align:center;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#8f744c;font-weight:700}'+
-  '@media print{body{margin:0}}</style></head><body>'+
-  '<div class="top">'+(logoUrl?'<img src="'+logoUrl+'" alt="Logo BD — Doublê Aluguel de Trajes Finos e Eventos">':'')+'<b>DOUBLÊ — ALUGUEL DE TRAJES FINOS</b></div>'+
-  '<h1>CONTRATO DE ALUGUEL</h1>'+
-  '<h2>Dados do contratante</h2>'+
-  '<p>Nome: <b>'+esc(v('cNome'))+'</b><br>Endereço: '+esc(v('cEndereco'))+'<br>Bairro: '+esc(v('cBairro'))+'<br>Telefone: '+esc(v('cWhats'))+'<br>RG: '+esc(v('cRg'))+'<br>CPF: '+esc(v('cCpf'))+'</p>'+
-  '<h2>Discriminação das peças</h2><table><tr><th>Nº</th><th>Peça</th><th>Valor</th></tr>'+itemRowsHtml+'</table>'+
-  '<p><b>VALOR TOTAL DO ALUGUEL: R$ '+esc(money('cTotal'))+'</b><br>'+
-  'SINAL: R$ '+esc(money('cSinal'))+' &nbsp; DATA: '+esc(v('cSinalData'))+'<br>'+
-  'RESTANTE: R$ '+esc(money('cRestante'))+' &nbsp; DATA: '+esc(v('cRestanteData'))+'<br>'+
-  'FORMA DE PAGAMENTO: '+esc(v('cForma'))+'</p>'+
-  '<h2>Cláusulas</h2><ol class="clauses" type="I">'+clausesHtml+'</ol>'+
-  '<p>Estando o contratante de acordo com as cláusulas acima citadas, e concordando com as mesmas, assina o presente contrato.</p>'+
-  '<p style="text-align:right">BELÉM, '+esc(v('kHoje'))+'.</p>'+
-  '<h2>Assinaturas</h2><div class="sigs">'+
-  '<div class="sig"><div class="sigline">'+sigImg(sigC)+'</div><p class="signame">'+esc(v('sigClienteNome'))+'</p><p class="sigrole">Contratante</p></div>'+
-  '<div class="sig"><div class="sigline">'+sigImg(sigD)+'</div><p class="signame">'+esc(v('sigDonoNome'))+'</p><p class="sigrole">Contratado — Doublê Aluguel de Trajes Finos</p></div>'+
-  '</div>'+
-  '<div class="retirada">Retirada dos trajes: segunda à sexta das 16:00 às 19:00 e aos sábados das 12:00 às 14:00</div>'+
-  '<div class="foot">Tv. Padre Eutíquio, 1398 - Batista Campos • @boutiquedouble • (91) 99147-1680</div>'+
-  '</body></html>';
-  var blob=new Blob([html],{type:'text/html'});
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url; a.download='contrato-aluguel-double.html';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(url); },4000);
-}
-document.getElementById('waContractBtn').addEventListener('click',function(){
-  if(contractDemo) return;
-  saveFinalizedContract();
-  function v(id){ var el=document.getElementById(id); return (el.value||el.textContent||'').trim()||'—'; }
-  function raw(id){ return document.getElementById(id).value.trim(); }
-  function money(id){ var n=parseMoney(raw(id)); return isNaN(n)?(raw(id)||'—'):fmtMoney(n); }
-  var items=getItems().slice(0,10);
-  while(items.length<10) items.push({desc:'',valor:''});
-  var itemsTxt=items.map(function(it,i){
-    if(!it.desc&&!it.valor) return (i+1)+'.';
-    var n=parseMoney(it.valor);
-    return (i+1)+'. '+(it.desc||'—')+' — R$ '+(isNaN(n)?(it.valor||'—'):fmtMoney(n));
-  }).join('\n');
-  var clausesTxt=contractClauses(raw('cEntrega'),raw('cDevolucao')).map(function(c,i){
-    return contractRoman[i]+'. '+c;
-  }).join('\n\n');
-  var txt='DOUBLÊ — ALUGUEL DE TRAJES FINOS\n'+
-    'CONTRATO DE ALUGUEL\n\n'+
-    'DADOS DO CONTRATANTE\n'+
-    'Nome: '+v('cNome')+'\n'+
-    'Endereço: '+v('cEndereco')+'\n'+
-    'Bairro: '+v('cBairro')+'\n'+
-    'Telefone: '+v('cWhats')+'\n'+
-    'RG: '+v('cRg')+'\n'+
-    'CPF: '+v('cCpf')+'\n\n'+
-    'DISCRIMINAÇÃO DAS PEÇAS\n'+itemsTxt+'\n\n'+
-    'VALOR TOTAL DO ALUGUEL: R$ '+money('cTotal')+'\n'+
-    'SINAL: R$ '+money('cSinal')+' — DATA: '+v('cSinalData')+'\n'+
-    'RESTANTE: R$ '+money('cRestante')+' — DATA: '+v('cRestanteData')+'\n'+
-    'FORMA DE PAGAMENTO: '+v('cForma')+'\n\n'+
-    'CLÁUSULAS\n'+clausesTxt+'\n\n'+
-    'Estando o contratante de acordo com as cláusulas acima citadas, e concordando com as mesmas, assina o presente contrato.\n\n'+
-    'BELÉM, '+v('kHoje')+'.\n'+
-    'Assinatura do contratante: '+v('sigClienteNome')+'\n'+
-    'Assinatura do contratado: '+v('sigDonoNome')+'\n\n'+
-    'RETIRADA DOS TRAJES: SEGUNDA À SEXTA DAS 16:00 ÀS 19:00 E AOS SÁBADOS DAS 12:00 ÀS 14:00\n'+
-    'TV. PADRE EUTÍQUIO, 1398 - BATISTA CAMPOS • @BOUTIQUEDOUBLE • (91) 99147-1680';
-  window.open('https://wa.me/5591991471680?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');
-});
-/* Client registration summary */
-document.getElementById('cadForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var f=new FormData(e.target);
-  if(!validPhone(f.get('whats'))){ flagInvalid(e.target.querySelector('[name="whats"]'),'Informe um WhatsApp válido com DDD, ex.: (91) 98888-0000.'); return; }
-  if(!validCpf(f.get('cpf'))){ flagInvalid(e.target.querySelector('[name="cpf"]'),'Confira o CPF informado — ele parece incompleto ou inválido. Você também pode deixar o campo em branco.'); return; }
-  var nasc=f.get('nascimento'); var nascFmt='—';
-  if(nasc){
-    if(isNaN(new Date(nasc+'T12:00:00').getTime())||nasc>todayISO()){ flagInvalid(e.target.querySelector('[name="nascimento"]'),'Confira a data de nascimento informada.'); return; }
-    nascFmt=new Date(nasc+'T12:00:00').toLocaleDateString('pt-BR');
-  }
-  var txt='Olá! Quero fazer meu cadastro de cliente na Doublê Aluguel de Trajes Finos e Eventos (Boutique Doublê).\n\n'+
-    'Nome: '+(f.get('nome')||'')+'\n'+
-    'CPF: '+(f.get('cpf')||'—')+'\n'+
-    'RG: '+(f.get('rg')||'—')+'\n'+
-    'Endereço: '+(f.get('endereco')||'—')+'\n'+
-    'Bairro: '+(f.get('bairro')||'—')+'\n'+
-    'WhatsApp: '+(f.get('whats')||'')+'\n'+
-    'E-mail: '+(f.get('email')||'—')+'\n'+
-    'Data de nascimento: '+nascFmt+'\n'+
-    'Tamanho que uso: '+(f.get('tamanho')||'—')+'\n'+
-    'Costumo alugar para: '+(f.get('paraquem')||'')+'\n'+
-    'Estilo que procuro: '+(f.get('interesse')||'—')+'\n'+
-    'Aceito receber novidades e promoções: '+(f.get('promocoes')||'')+'\n'+
-    'Observações: '+(f.get('obs')||'—');
-  document.getElementById('cadResultText').textContent=txt;
-  document.getElementById('cadWaBtn').href='https://wa.me/5591991471680?text='+encodeURIComponent(txt);
-  document.getElementById('cadResult').classList.add('show');
-  document.getElementById('cadCopyMsg').textContent='';
-  syncEmptyFields('cadForm','bookForm',['nome','whats','cpf','rg','endereco','bairro']);
-  sendToPanel('registration','submitSiteRegistration',{
-    name:fieldStr(f.get('nome')),
-    whatsapp:fieldStr(f.get('whats')),
-    email:fieldStr(f.get('email')),
-    birthDate:fieldStr(nasc),
-    size:fieldStr(f.get('tamanho')),
-    rentsFor:fieldStr(f.get('paraquem')),
-    style:fieldStr(f.get('interesse')),
-    acceptsPromos:f.get('promocoes')==='Sim',
-    notes:fieldStr(f.get('obs')),
-    cpf:fieldStr(f.get('cpf')),
-    rg:fieldStr(f.get('rg')),
-    address:fieldStr(f.get('endereco'))+(fieldStr(f.get('bairro'))?' — Bairro: '+fieldStr(f.get('bairro')):''),
-    website:fieldStr(f.get('website'))
-  },'cadSaveStatus','Cadastro recebido pela loja! Seus dados já ficaram salvos — se quiser, envie também pelo WhatsApp para agilizar o atendimento.');
-  document.getElementById('cadResult').scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-document.getElementById('cadCopyBtn').addEventListener('click',function(){
-  var t=document.getElementById('cadResultText').textContent;
-  function done(){document.getElementById('cadCopyMsg').textContent='✓ Ficha copiada! Agora é só enviar para a loja.'}
-  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){fallback()}); } else fallback();
-  function fallback(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(_){} ta.remove(); }
 });
 document.getElementById('copyBtn').addEventListener('click',function(){
   var t=document.getElementById('resultText').textContent;
@@ -2806,7 +1947,7 @@ navToggle.addEventListener('click',function(){
   navToggle.setAttribute('aria-expanded',open?'true':'false');
 });
 navLinks.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a')) closeNav(); });
-/* Área da loja: abre direto o Painel da Loja em nova aba, caindo na
+/* Área restrita: abre direto o Painel da Loja em nova aba, caindo na
    tela de PIN — sem tela intermediária de explicação. O vídeo de
    apresentação é só da página principal: pausa ao sair para o painel. */
 document.querySelectorAll('a.nav-admin,a.foot-admin').forEach(function(a){
