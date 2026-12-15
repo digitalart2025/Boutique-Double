@@ -1,1 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel da Loja — Boutique Doublê</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #f8f6f2; color: #1f1c18; }
+    .font-serif-brand { font-family: 'Cormorant Garamond', serif; }
+    .tab-active { background-color: #1f1c18; color: #f8f6f2; }
+  </style>
+</head>
+<body class="min-h-screen">
 
+  <!-- TELA DE LOGIN -->
+  <section id="tela-login" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white border border-stone-200 rounded-2xl shadow-sm p-8">
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 mx-auto rounded-full bg-stone-900 text-amber-200 flex items-center justify-center font-serif-brand text-2xl font-bold tracking-wider mb-3">
+          BD
+        </div>
+        <h1 class="font-serif-brand text-3xl font-bold text-stone-900">Boutique Doublê</h1>
+        <p class="text-sm text-stone-500 mt-1">Painel Administrativo — Belém, PA</p>
+      </div>
+
+      <div id="aviso-config" class="hidden mb-4 p-3 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-xs">
+        Configure o arquivo <strong>config.js</strong> com a URL e a chave pública (anon) do seu projeto Supabase.
+      </div>
+
+      <div id="erro-login" class="hidden mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+      <form id="form-login" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">E-mail</label>
+          <input id="login-email" type="email" required placeholder="seu@email.com"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">Senha</label>
+          <input id="login-senha" type="password" required placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+        </div>
+        <button type="submit" id="btn-entrar"
+          class="w-full py-2.5 px-4 rounded-lg bg-stone-900 hover:bg-stone-800 text-white font-medium text-sm transition cursor-pointer">
+          Entrar no Painel
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div id="tela-painel" class="hidden min-h-screen flex flex-col">
+    <!-- TOPO -->
+    <header class="bg-white border-b border-stone-200 px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-stone-900 text-amber-200 flex items-center justify-center font-serif-brand text-lg font-bold">
+          BD
+        </div>
+        <div>
+          <h1 class="font-serif-brand text-2xl font-bold leading-none">Boutique Doublê</h1>
+          <p id="usuario-info" class="text-xs text-stone-500 mt-1">Carregando perfil...</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="index.html" target="_blank" class="text-xs px-3 py-2 rounded-lg border border-stone-300 hover:bg-stone-100 text-stone-700">
+          Ver Vitrine Pública
+        </a>
+        <button id="btn-sair" class="text-xs px-3 py-2 rounded-lg bg-stone-900 text-white hover:bg-stone-800 cursor-pointer">
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVEGAÇÃO DE ABAS -->
+    <nav class="bg-stone-100 border-b border-stone-200 px-4 md:px-8 py-2.5 flex gap-2 overflow-x-auto text-xs font-medium">
+      <button data-tab="resumo" class="tab-btn tab-active px-3.5 py-2 rounded-lg whitespace-nowrap cursor-pointer">Resumo</button>
+      <button data-tab="alugueis" class="tab-btn px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Aluguéis</button>
+      <button data-tab="clientes" class="tab-btn px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Clientes</button>
+      <button data-tab="site" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Pedidos do Site</button>
+      <button data-tab="precos" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Tabela de Preços</button>
+      <button data-tab="financeiro" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Financeiro</button>
+      <button data-tab="equipe" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Equipe</button>
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <main class="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- ABA RESUMO -->
+      <section id="tab-resumo" class="tab-content space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-stone-200">
+            <p class="text-xs text-stone-500 uppercase font-semibold">Aluguéis Ativos</p>
+            <p id="kpi-alugueis" class="text-2xl font-bold mt-1">0</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-stone-200">
+            <p class="text-xs text-stone-500 uppercase font-semibold">Clientes Cadastrados</p>
+            <p id="kpi-clientes" class="text-2xl font-bold mt-1">0</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-stone-200 admin-only hidden">
+            <p class="text-xs text-stone-500 uppercase font-semibold">Pedidos de Prova (Novos)</p>
+            <p id="kpi-provas" class="text-2xl font-bold mt-1 text-amber-700">0</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-stone-200 admin-only hidden">
+            <p class="text-xs text-stone-500 uppercase font-semibold">A Receber (Pendente)</p>
+            <p id="kpi-receber" class="text-2xl font-bold mt-1 text-emerald-700">R$ 0,00</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA ALUGUÉIS -->
+      <section id="tab-alugueis" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-xl border border-stone-200">
+          <h2 class="font-semibold text-base mb-4">Novo Aluguel</h2>
+          <form id="form-aluguel" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <input id="aluguel-cliente" type="text" required placeholder="Nome do cliente" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="aluguel-traje" type="text" required placeholder="Descrição do traje" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <select id="aluguel-pagamento" class="px-3 py-2 rounded-lg border border-stone-300">
+              <option value="PIX">PIX</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Valor Total (R$)</label>
+              <input id="aluguel-valor" type="number" step="0.01" required placeholder="100.00" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Sinal Pago (R$)</label>
+              <input id="aluguel-sinal" type="number" step="0.01" value="0" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Data do Evento</label>
+              <input id="aluguel-evento" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Data de Entrega</label>
+              <input id="aluguel-entrega" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Data de Devolução</label>
+              <input id="aluguel-devolucao" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2 px-4 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
+                Registrar Aluguel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
+              <tr>
+                <th class="p-3">Cliente</th>
+                <th class="p-3">Traje</th>
+                <th class="p-3">Evento</th>
+                <th class="p-3">Total / Restante</th>
+                <th class="p-3">Status</th>
+                <th class="p-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-alugueis" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ABA CLIENTES -->
+      <section id="tab-clientes" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-xl border border-stone-200">
+          <h2 class="font-semibold text-base mb-4">Cadastrar Cliente</h2>
+          <form id="form-cliente" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <input id="cli-nome" type="text" required placeholder="Nome completo" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="cli-whatsapp" type="text" placeholder="WhatsApp (ex: 91 98888-0000)" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="cli-cpf" type="text" placeholder="CPF" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="cli-tamanho" type="text" placeholder="Tamanho / Medidas" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="cli-bairro" type="text" placeholder="Bairro (Belém/Região)" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <button type="submit" class="py-2 px-4 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
+              Salvar Cliente
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
+              <tr>
+                <th class="p-3">Nome</th>
+                <th class="p-3">WhatsApp</th>
+                <th class="p-3">CPF</th>
+                <th class="p-3">Tamanho</th>
+                <th class="p-3">Bairro</th>
+                <th class="p-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-clientes" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ABA PEDIDOS DO SITE (ADMIN) -->
+      <section id="tab-site" class="tab-content hidden space-y-6">
+        <div class="bg-white rounded-xl border border-stone-200 p-6">
+          <h2 class="font-semibold text-base mb-4">Agendamentos de Prova pelo Site</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
+                <tr>
+                  <th class="p-3">Nome</th>
+                  <th class="p-3">WhatsApp</th>
+                  <th class="p-3">Traje / Tamanho</th>
+                  <th class="p-3">Data Evento</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3 text-right">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="lista-provas" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 p-6">
+          <h2 class="font-semibold text-base mb-4">Pré-Cadastros Recebidos pelo Site</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
+                <tr>
+                  <th class="p-3">Nome</th>
+                  <th class="p-3">WhatsApp</th>
+                  <th class="p-3">CPF</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3 text-right">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="lista-cadastros-site" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA TABELA DE PREÇOS (ADMIN) -->
+      <section id="tab-precos" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-xl border border-stone-200">
+          <h2 class="font-semibold text-base mb-4">Adicionar Item na Tabela de Preços</h2>
+          <form id="form-preco" class="flex flex-wrap gap-3 text-sm">
+            <input id="preco-nome" type="text" required placeholder="Ex: Terno Slim Completo" class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="preco-valor" type="number" step="0.01" required placeholder="Valor (R$)" class="w-40 px-3 py-2 rounded-lg border border-stone-300" />
+            <button type="submit" class="py-2 px-5 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
+              Adicionar
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
+              <tr>
+                <th class="p-3">Traje / Serviço</th>
+                <th class="p-3">Valor Base</th>
+                <th class="p-3 text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="lista-precos" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ABA FINANCEIRO (ADMIN) -->
+      <section id="tab-financeiro" class="tab-content hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- CONTAS A RECEBER -->
+        <div class="bg-white p-6 rounded-xl border border-stone-200 space-y-4">
+          <h2 class="font-semibold text-base text-emerald-800">Contas a Receber</h2>
+          <form id="form-receber" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
+            <input id="rec-desc" type="text" required placeholder="Descrição" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="rec-valor" type="number" step="0.01" required placeholder="Valor (R$)" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="rec-venc" type="date" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <button type="submit" class="sm:col-span-3 py-2 rounded-lg bg-emerald-700 text-white font-medium hover:bg-emerald-800 cursor-pointer">
+              Lançar Recebimento
+            </button>
+          </form>
+          <ul id="lista-receber" class="divide-y divide-stone-100 text-sm"></ul>
+        </div>
+
+        <!-- CONTAS A PAGAR -->
+        <div class="bg-white p-6 rounded-xl border border-stone-200 space-y-4">
+          <h2 class="font-semibold text-base text-red-800">Contas a Pagar</h2>
+          <form id="form-pagar" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
+            <input id="pag-desc" type="text" required placeholder="Descrição (ex: Lavanderia)" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="pag-valor" type="number" step="0.01" required placeholder="Valor (R$)" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="pag-venc" type="date" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <button type="submit" class="sm:col-span-3 py-2 rounded-lg bg-red-700 text-white font-medium hover:bg-red-800 cursor-pointer">
+              Lançar Despesa
+            </button>
+          </form>
+          <ul id="lista-pagar" class="divide-y divide-stone-100 text-sm"></ul>
+        </div>
+      </section>
+
+      <!-- ABA EQUIPE (ADMIN) -->
+      <section id="tab-equipe" class="tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-xl border border-stone-200">
+          <h2 class="font-semibold text-base mb-4">Registrar Pagamento de Funcionário</h2>
+          <form id="form-pagamento-func" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
+            <input id="func-nome" type="text" required placeholder="Nome do funcionário" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="func-valor" type="number" step="0.01" required placeholder="Valor (R$)" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="func-data" type="date" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="func-desc" type="text" placeholder="Observação" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <button type="submit" class="md:col-span-4 py-2 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
+              Salvar Pagamento
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
+              <tr>
+                <th class="p-3">Funcionário</th>
+                <th class="p-3">Valor</th>
+                <th class="p-3">Data</th>
+                <th class="p-3">Observação</th>
+              </tr>
+            </thead>
+            <tbody id="lista-pagamentos-func" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const url = window.SUPABASE_URL;
+    const key = window.SUPABASE_ANON_KEY;
+
+    if (!url || !key || url.includes("SEU-PROJETO") || key.includes("SUA-CHAVE")) {
+      document.getElementById("aviso-config").classList.remove("hidden");
+    }
+
+    const sb = window.supabase.createClient(url, key);
+    let currentProfile = null;
+
+    const formatBRL = (centavos) =>
+      ((centavos || 0) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    const toCentavos = (reais) => Math.round((parseFloat(reais) || 0) * 100);
+
+    // CONTROLE DE ABAS
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("tab-active"));
+        btn.classList.add("tab-active");
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-content").forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // LOGIN
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("erro-login");
+      errBox.classList.add("hidden");
+
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-senha").value;
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        errBox.textContent = "Falha ao entrar: " + error.message;
+        errBox.classList.remove("hidden");
+        return;
+      }
+      await iniciarSessao();
+    });
+
+    document.getElementById("btn-sair").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      location.reload();
+    });
+
+    async function iniciarSessao() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        document.getElementById("tela-login").classList.remove("hidden");
+        document.getElementById("tela-painel").classList.add("hidden");
+        return;
+      }
+
+      const { data: profile } = await sb
+        .from("profiles")
+        .select("*")
+        .eq("id", session.user.id)
+        .single();
+
+      currentProfile = profile || { email: session.user.email, role: "funcionario" };
+      const isAdmin = currentProfile.role === "admin";
+
+      document.getElementById("usuario-info").textContent =
+        `${currentProfile.nome || currentProfile.email} • Perfil: ${isAdmin ? "Administrador" : "Funcionário"}`;
+
+      document.querySelectorAll(".admin-only").forEach((el) => {
+        el.classList.toggle("hidden", !isAdmin);
+      });
+
+      document.getElementById("tela-login").classList.add("hidden");
+      document.getElementById("tela-painel").classList.remove("hidden");
+
+      await carregarDados(isAdmin);
+    }
+
+    async function carregarDados(isAdmin) {
+      // Clientes
+      const { data: clientes } = await sb.from("clients").select("*").order("created_at", { ascending: false });
+      document.getElementById("kpi-clientes").textContent = (clientes || []).length;
+      document.getElementById("lista-clientes").innerHTML = (clientes || []).map((c) => `
+        <tr>
+          <td class="p-3 font-medium">${c.nome}</td>
+          <td class="p-3">${c.whatsapp || "-"}</td>
+          <td class="p-3">${c.cpf || "-"}</td>
+          <td class="p-3">${c.tamanho || "-"}</td>
+          <td class="p-3">${c.bairro || "-"}</td>
+          <td class="p-3 text-right">
+            ${isAdmin ? `<button onclick="deletarRegistro('clients','${c.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>` : "-"}
+          </td>
+        </tr>
+      `).join("");
+
+      // Aluguéis
+      const { data: alugueis } = await sb.from("rentals").select("*").order("created_at", { ascending: false });
+      const ativos = (alugueis || []).filter((a) => a.status === "reservado" || a.status === "entregue");
+      document.getElementById("kpi-alugueis").textContent = ativos.length;
+      document.getElementById("lista-alugueis").innerHTML = (alugueis || []).map((a) => `
+        <tr>
+          <td class="p-3 font-medium">${a.cliente_nome || "-"}</td>
+          <td class="p-3">${a.traje || "-"}</td>
+          <td class="p-3">${a.data_evento || "-"}</td>
+          <td class="p-3">
+            <div>Total: <strong>${formatBRL(a.valor_centavos)}</strong></div>
+            <div class="text-xs text-stone-500">Restante: ${formatBRL(a.restante_centavos)}</div>
+          </td>
+          <td class="p-3">
+            <select onchange="atualizarStatusAluguel('${a.id}', this.value)" class="text-xs border border-stone-300 rounded px-2 py-1">
+              <option value="reservado" ${a.status === "reservado" ? "selected" : ""}>Reservado</option>
+              <option value="entregue" ${a.status === "entregue" ? "selected" : ""}>Entregue</option>
+              <option value="devolvido" ${a.status === "devolvido" ? "selected" : ""}>Devolvido</option>
+              <option value="cancelado" ${a.status === "cancelado" ? "selected" : ""}>Cancelado</option>
+            </select>
+          </td>
+          <td class="p-3 text-right">
+            ${isAdmin ? `<button onclick="deletarRegistro('rentals','${a.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>` : "-"}
+          </td>
+        </tr>
+      `).join("");
+
+      if (!isAdmin) return;
+
+      // Pedidos de Prova
+      const { data: provas } = await sb.from("site_fitting_requests").select("*").order("created_at", { ascending: false });
+      document.getElementById("kpi-provas").textContent = (provas || []).filter((p) => p.status === "novo").length;
+      document.getElementById("lista-provas").innerHTML = (provas || []).map((p) => `
+        <tr>
+          <td class="p-3 font-medium">${p.nome || "-"}</td>
+          <td class="p-3">${p.whatsapp || "-"}</td>
+          <td class="p-3">${p.tipo_traje || "-"} (${p.tamanho || "-"})</td>
+          <td class="p-3">${p.data_evento || "-"}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded text-xs ${p.status === "novo" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}">${p.status}</span></td>
+          <td class="p-3 text-right">
+            ${p.status === "novo" ? `<button onclick="marcarAtendido('site_fitting_requests','${p.id}')" class="text-xs text-stone-900 underline cursor-pointer">Marcar atendido</button>` : "-"}
+          </td>
+        </tr>
+      `).join("");
+
+      // Cadastros do Site
+      const { data: cadSite } = await sb.from("site_registrations").select("*").order("created_at", { ascending: false });
+      document.getElementById("lista-cadastros-site").innerHTML = (cadSite || []).map((c) => `
+        <tr>
+          <td class="p-3 font-medium">${c.nome || "-"}</td>
+          <td class="p-3">${c.whatsapp || "-"}</td>
+          <td class="p-3">${c.cpf || "-"}</td>
+          <td class="p-3">${c.status}</td>
+          <td class="p-3 text-right">
+            ${c.status === "novo" ? `<button onclick="marcarAtendido('site_registrations','${c.id}')" class="text-xs text-stone-900 underline cursor-pointer">Marcar atendido</button>` : "-"}
+          </td>
+        </tr>
+      `).join("");
+
+      // Tabela de Preços
+      const { data: precos } = await sb.from("price_items").select("*").order("nome");
+      document.getElementById("lista-precos").innerHTML = (precos || []).map((p) => `
+        <tr>
+          <td class="p-3 font-medium">${p.nome}</td>
+          <td class="p-3">${formatBRL(p.valor_centavos)}</td>
+          <td class="p-3 text-right">
+            <button onclick="deletarRegistro('price_items','${p.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>
+          </td>
+        </tr>
+      `).join("");
+
+      // Financeiro: A Receber
+      const { data: receber } = await sb.from("receivables").select("*").order("created_at", { ascending: false });
+      const totalPendente = (receber || []).filter((r) => r.status === "pendente").reduce((acc, r) => acc + r.valor_centavos, 0);
+      document.getElementById("kpi-receber").textContent = formatBRL(totalPendente);
+      document.getElementById("lista-receber").innerHTML = (receber || []).map((r) => `
+        <li class="py-2.5 flex items-center justify-between">
+          <div>
+            <p class="font-medium">${r.descricao} — <span class="text-emerald-700">${formatBRL(r.valor_centavos)}</span></p>
+            <p class="text-xs text-stone-500">Venc.: ${r.vencimento || "-"} • ${r.status}</p>
+          </div>
+          ${r.status === "pendente" ? `<button onclick="quitarConta('receivables','${r.id}','recebido')" class="text-xs px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 cursor-pointer">Receber</button>` : ""}
+        </li>
+      `).join("");
+
+      // Financeiro: A Pagar
+      const { data: pagar } = await sb.from("payables").select("*").order("created_at", { ascending: false });
+      document.getElementById("lista-pagar").innerHTML = (pagar || []).map((p) => `
+        <li class="py-2.5 flex items-center justify-between">
+          <div>
+            <p class="font-medium">${p.descricao} — <span class="text-red-700">${formatBRL(p.valor_centavos)}</span></p>
+            <p class="text-xs text-stone-500">Venc.: ${p.vencimento || "-"} • ${p.status}</p>
+          </div>
+          ${p.status === "pendente" ? `<button onclick="quitarConta('payables','${p.id}','pago')" class="text-xs px-2.5 py-1 rounded bg-red-100 text-red-800 cursor-pointer">Pagar</button>` : ""}
+        </li>
+      `).join("");
+
+      // Pagamentos Equipe
+      const { data: pagsFunc } = await sb.from("employee_payments").select("*").order("created_at", { ascending: false });
+      document.getElementById("lista-pagamentos-func").innerHTML = (pagsFunc || []).map((f) => `
+        <tr>
+          <td class="p-3 font-medium">${f.funcionario}</td>
+          <td class="p-3">${formatBRL(f.valor_centavos)}</td>
+          <td class="p-3">${f.data || "-"}</td>
+          <td class="p-3">${f.descricao || "-"}</td>
+        </tr>
+      `).join("");
+    }
+
+    // FORMULÁRIOS
+    document.getElementById("form-aluguel").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const valor = toCentavos(document.getElementById("aluguel-valor").value);
+      const sinal = toCentavos(document.getElementById("aluguel-sinal").value);
+      await sb.from("rentals").insert({
+        cliente_nome: document.getElementById("aluguel-cliente").value.trim(),
+        traje: document.getElementById("aluguel-traje").value.trim(),
+        forma_pagamento: document.getElementById("aluguel-pagamento").value,
+        valor_centavos: valor,
+        sinal_centavos: sinal,
+        restante_centavos: Math.max(0, valor - sinal),
+        data_evento: document.getElementById("aluguel-evento").value || null,
+        data_entrega: document.getElementById("aluguel-entrega").value || null,
+        data_devolucao: document.getElementById("aluguel-devolucao").value || null,
+        status: "reservado"
+      });
+      e.target.reset();
+      await carregarDados(currentProfile.role === "admin");
+    });
+
+    document.getElementById("form-cliente").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await sb.from("clients").insert({
+        nome: document.getElementById("cli-nome").value.trim(),
+        whatsapp: document.getElementById("cli-whatsapp").value.trim(),
+        cpf: document.getElementById("cli-cpf").value.trim(),
+        tamanho: document.getElementById("cli-tamanho").value.trim(),
+        bairro: document.getElementById("cli-bairro").value.trim()
+      });
+      e.target.reset();
+      await carregarDados(currentProfile.role === "admin");
+    });
+
+    document.getElementById("form-preco").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await sb.from("price_items").insert({
+        nome: document.getElementById("preco-nome").value.trim(),
+        valor_centavos: toCentavos(document.getElementById("preco-valor").value)
+      });
+      e.target.reset();
+      await carregarDados(true);
+    });
+
+    document.getElementById("form-receber").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await sb.from("receivables").insert({
+        descricao: document.getElementById("rec-desc").value.trim(),
+        valor_centavos: toCentavos(document.getElementById("rec-valor").value),
+        vencimento: document.getElementById("rec-venc").value || null
+      });
+      e.target.reset();
+      await carregarDados(true);
+    });
+
+    document.getElementById("form-pagar").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await sb.from("payables").insert({
+        descricao: document.getElementById("pag-desc").value.trim(),
+        valor_centavos: toCentavos(document.getElementById("pag-valor").value),
+        vencimento: document.getElementById("pag-venc").value || null
+      });
+      e.target.reset();
+      await carregarDados(true);
+    });
+
+    document.getElementById("form-pagamento-func").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await sb.from("employee_payments").insert({
+        funcionario: document.getElementById("func-nome").value.trim(),
+        valor_centavos: toCentavos(document.getElementById("func-valor").value),
+        data: document.getElementById("func-data").value || null,
+        descricao: document.getElementById("func-desc").value.trim()
+      });
+      e.target.reset();
+      await carregarDados(true);
+    });
+
+    // AÇÕES AUXILIARES
+    window.atualizarStatusAluguel = async (id, status) => {
+      await sb.from("rentals").update({ status }).eq("id", id);
+      await carregarDados(currentProfile.role === "admin");
+    };
+
+    window.marcarAtendido = async (tabela, id) => {
+      await sb.from(tabela).update({ status: "atendido" }).eq("id", id);
+      await carregarDados(true);
+    };
+
+    window.quitarConta = async (tabela, id, novoStatus) => {
+      await sb.from(tabela).update({ status: novoStatus }).eq("id", id);
+      await carregarDados(true);
+    };
+
+    window.deletarRegistro = async (tabela, id) => {
+      if (!confirm("Deseja realmente excluir este registro?")) return;
+      await sb.from(tabela).delete().eq("id", id);
+      await carregarDados(true);
+    };
+
+    iniciarSessao();
+  </script>
+</body>
+</html>
