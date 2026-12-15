@@ -330,55 +330,132 @@
 
       <!-- ABA CONTRATOS (ADMIN) -->
       <section id="tab-contratos" class="tab-content hidden space-y-6">
-        <div class="bg-white rounded-xl border border-stone-200 p-6">
-          <h2 class="font-semibold text-base mb-4">Emitir Novo Contrato</h2>
-          <form id="form-contrato" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="bg-white rounded-xl border border-stone-200 p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
             <div>
-              <label class="block text-xs text-stone-500 mb-1">Nome do Contratante *</label>
-              <input id="ctr-nome" type="text" required placeholder="Nome completo" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+              <h2 class="font-semibold text-base">Formulário Completo de Contrato — Doublê Aluguel de Trajes Finos</h2>
+              <p class="text-xs text-stone-500">Tv. Padre Eutíquio, 1398 — Batista Campos, Belém - PA • (91) 99147-1680 • @BOUTIQUEDOUBLE</p>
             </div>
+            <select id="ctr-cliente-select" class="text-xs px-3 py-2 rounded-lg border border-stone-300 bg-white">
+              <option value="">-- Preencher com cliente cadastrado --</option>
+            </select>
+          </div>
+
+          <form id="form-contrato" class="space-y-5 text-sm">
+            <!-- 1. DADOS DO CONTRATANTE -->
             <div>
-              <label class="block text-xs text-stone-500 mb-1">Telefone / WhatsApp</label>
-              <input id="ctr-whatsapp" type="text" placeholder="(91) 98888-0000" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
-            </div>
-            <div>
-              <label class="block text-xs text-stone-500 mb-1">CPF / RG / Endereço</label>
-              <input id="ctr-doc" type="text" placeholder="CPF, RG ou endereço" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
-            </div>
-            <div class="md:col-span-2">
-              <label class="block text-xs text-stone-500 mb-1">Discriminação das Peças / Acessórios *</label>
-              <input id="ctr-itens" type="text" required placeholder="Ex: 1 Vestido social / 1 Terno slim / 1 Beca completa" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
-            </div>
-            <div>
-              <label class="block text-xs text-stone-500 mb-1">Forma de Pagamento</label>
-              <select id="ctr-pagamento" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
-                <option value="PIX">PIX</option>
-                <option value="Cartão de Crédito">Cartão de Crédito</option>
-                <option value="Cartão de Débito">Cartão de Débito</option>
-                <option value="Dinheiro">Dinheiro</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs text-stone-500 mb-1">Valor Total (R$) *</label>
-              <input id="ctr-total" type="number" step="0.01" min="0" required placeholder="400.00" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
-            </div>
-            <div>
-              <label class="block text-xs text-stone-500 mb-1">Sinal / Entrada (R$)</label>
-              <input id="ctr-sinal" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-xs text-stone-500 mb-1">Data Entrega</label>
-                <input id="ctr-entrega" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
-              </div>
-              <div>
-                <label class="block text-xs text-stone-500 mb-1">Data Devolução</label>
-                <input id="ctr-devolucao" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+              <h3 class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">1. Dados do Contratante</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Nome Completo *</label>
+                  <input id="ctr-nome" type="text" required placeholder="Nome do contratante" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Telefone / WhatsApp *</label>
+                  <input id="ctr-whatsapp" type="text" required placeholder="(91) 98888-0000" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">CPF</label>
+                  <input id="ctr-cpf" type="text" placeholder="000.000.000-00" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">RG</label>
+                  <input id="ctr-rg" type="text" placeholder="Número do RG" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-xs text-stone-500 mb-1">Endereço / Bairro</label>
+                  <input id="ctr-endereco" type="text" placeholder="Rua/Travessa, nº, bairro, cidade" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
               </div>
             </div>
-            <div class="md:col-span-3 flex justify-end">
+
+            <!-- 2. PEÇAS E DISCRIMINAÇÃO -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">2. Peças / Trajes / Acessórios</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="md:col-span-2">
+                  <label class="block text-xs text-stone-500 mb-1">Discriminação das Peças (uma por linha ou separadas por ponto e vírgula) *</label>
+                  <textarea id="ctr-itens" rows="3" required placeholder="Ex: 1x Vestido social longo; 1x Terno slim completo; 1x Beca completa" class="w-full px-3 py-2 rounded-lg border border-stone-300"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Observações / Ajustes / Provas</label>
+                  <textarea id="ctr-obs" rows="3" placeholder="Ex: Ajuste na barra, retirada das 16h às 19h" class="w-full px-3 py-2 rounded-lg border border-stone-300"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. VALORES, PAGAMENTO E DATAS -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">3. Valores, Pagamento e Datas</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Valor Total do Aluguel (R$) *</label>
+                  <input id="ctr-total" type="number" step="0.01" min="0" required placeholder="400.00" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Sinal / Entrada Pago (R$)</label>
+                  <input id="ctr-sinal" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Restante (R$)</label>
+                  <input id="ctr-restante-preview" type="text" readonly value="R$ 0,00" class="w-full px-3 py-2 rounded-lg border border-stone-200 bg-stone-50 text-stone-700 font-medium" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Forma de Pagamento</label>
+                  <select id="ctr-pagamento" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+                    <option value="PIX">PIX</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Data de Entrega / Retirada</label>
+                  <input id="ctr-entrega" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Data do Evento</label>
+                  <input id="ctr-evento" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Data de Devolução</label>
+                  <input id="ctr-devolucao" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Local e Data de Assinatura</label>
+                  <div class="flex gap-1.5">
+                    <input id="ctr-local" type="text" value="Belém - PA" class="w-1/2 px-2.5 py-2 rounded-lg border border-stone-300" />
+                    <input id="ctr-data-assinatura" type="date" class="w-1/2 px-2.5 py-2 rounded-lg border border-stone-300" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. ASSINATURAS E CONCORDÂNCIA -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">4. Assinaturas e Aceite das Cláusulas</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Assinatura do Contratante (nome/rubrica)</label>
+                  <input id="ctr-ass-contratante" type="text" placeholder="Assinatura ou nome por extenso do contratante" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+                <div>
+                  <label class="block text-xs text-stone-500 mb-1">Assinatura do Contratado (Doublê)</label>
+                  <input id="ctr-ass-contratado" type="text" placeholder="Assinatura ou responsável da loja" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+                </div>
+              </div>
+              <label class="mt-3 flex items-start gap-2 text-xs text-stone-600 cursor-pointer">
+                <input id="ctr-aceite" type="checkbox" required class="mt-0.5 rounded border-stone-300" />
+                <span>Declaro que o contratante está ciente e de acordo com as cláusulas do contrato da Doublê — Aluguel de Trajes Finos (conservação, indenização por avaria/perda/atraso, sinal de reserva, regras de troca e devolução, e horários de retirada/devolução).</span>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap justify-end gap-3 pt-2">
+              <button type="reset" id="btn-limpar-contrato" class="py-2.5 px-5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">
+                Limpar Campos
+              </button>
               <button type="submit" class="py-2.5 px-6 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
-                Salvar e Abrir para Impressão
+                Salvar Contrato e Abrir para Impressão
               </button>
             </div>
           </form>
@@ -391,7 +468,7 @@
               <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
                 <tr>
                   <th class="p-3">Contratante</th>
-                  <th class="p-3">Entrega / Devolução</th>
+                  <th class="p-3">Entrega / Evento / Devolução</th>
                   <th class="p-3">Total / Restante</th>
                   <th class="p-3">Assinaturas</th>
                   <th class="p-3 text-right">Ações</th>
@@ -642,6 +719,12 @@
         cacheClientes.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.nome)}</option>`).join("");
       cliSelect.value = prevCliVal;
 
+      const ctrCliSelect = document.getElementById("ctr-cliente-select");
+      const prevCtrCliVal = ctrCliSelect.value;
+      ctrCliSelect.innerHTML = `<option value="">-- Preencher com cliente cadastrado --</option>` +
+        cacheClientes.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.nome)}</option>`).join("");
+      ctrCliSelect.value = prevCtrCliVal;
+
       renderClientes(isAdmin);
 
       // 2. Aluguéis
@@ -711,7 +794,10 @@
             return `
               <tr>
                 <td class="p-3 font-medium">${escapeHtml(nomeContratante)}</td>
-                <td class="p-3 text-xs">Entrega: ${formatDateBR(ct.data_entrega)}<br><span class="text-stone-500">Devolução: ${formatDateBR(ct.data_devolucao)}</span></td>
+                <td class="p-3 text-xs">
+                  Entrega: ${formatDateBR(ct.data_entrega)} • Evento: ${formatDateBR(ct.data_evento)}<br>
+                  <span class="text-stone-500">Devolução: ${formatDateBR(ct.data_devolucao)}</span>
+                </td>
                 <td class="p-3 text-xs">Total: <strong>${formatBRL(ct.total_centavos)}</strong><br><span class="text-stone-500">Restante: ${formatBRL(ct.restante_centavos)}</span></td>
                 <td class="p-3 text-xs">${escapeHtml(assinou)}</td>
                 <td class="p-3 text-right space-x-2 whitespace-nowrap">
@@ -1029,32 +1115,68 @@
       showToast(editId ? "Cliente atualizado!" : "Cliente cadastrado!");
     });
 
-    // CONTRATOS: CRIAR E IMPRIMIR
+    // CONTRATOS: PREENCHIMENTO, CÁLCULO, SALVAR E IMPRIMIR
+    document.getElementById("ctr-cliente-select").addEventListener("change", (e) => {
+      const cli = cacheClientes.find((c) => c.id === e.target.value);
+      if (!cli) return;
+      document.getElementById("ctr-nome").value = cli.nome || "";
+      document.getElementById("ctr-whatsapp").value = cli.whatsapp || "";
+      document.getElementById("ctr-cpf").value = cli.cpf || "";
+      const endParts = [cli.endereco, cli.bairro].filter(Boolean);
+      if (endParts.length) document.getElementById("ctr-endereco").value = endParts.join(" — ");
+    });
+
+    function atualizarPreviewRestanteContrato() {
+      const total = toCentavos(document.getElementById("ctr-total").value);
+      const sinal = toCentavos(document.getElementById("ctr-sinal").value);
+      document.getElementById("ctr-restante-preview").value = formatBRL(Math.max(0, total - sinal));
+    }
+
+    document.getElementById("ctr-total").addEventListener("input", atualizarPreviewRestanteContrato);
+    document.getElementById("ctr-sinal").addEventListener("input", atualizarPreviewRestanteContrato);
+    document.getElementById("btn-limpar-contrato").addEventListener("click", () => {
+      setTimeout(atualizarPreviewRestanteContrato, 0);
+    });
+
     document.getElementById("form-contrato").addEventListener("submit", async (e) => {
       e.preventDefault();
       const total = toCentavos(document.getElementById("ctr-total").value);
       const sinal = toCentavos(document.getElementById("ctr-sinal").value);
-      const itensTexto = document.getElementById("ctr-itens").value.trim();
+
+      const itensArr = document.getElementById("ctr-itens").value
+        .split(/[\n;]+/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((descricao) => ({ descricao }));
 
       const payload = {
         contratante: {
           nome: document.getElementById("ctr-nome").value.trim(),
           whatsapp: document.getElementById("ctr-whatsapp").value.trim(),
-          documento_endereco: document.getElementById("ctr-doc").value.trim()
+          cpf: document.getElementById("ctr-cpf").value.trim(),
+          rg: document.getElementById("ctr-rg").value.trim(),
+          endereco: document.getElementById("ctr-endereco").value.trim(),
+          observacoes: document.getElementById("ctr-obs").value.trim(),
+          local_assinatura: document.getElementById("ctr-local").value.trim() || "Belém - PA",
+          data_assinatura: document.getElementById("ctr-data-assinatura").value || new Date().toISOString().slice(0, 10)
         },
-        itens: [{ descricao: itensTexto }],
+        itens: itensArr,
         total_centavos: total,
         sinal_centavos: sinal,
         restante_centavos: Math.max(0, total - sinal),
         forma_pagamento: document.getElementById("ctr-pagamento").value,
         data_entrega: document.getElementById("ctr-entrega").value || null,
-        data_devolucao: document.getElementById("ctr-devolucao").value || null
+        data_evento: document.getElementById("ctr-evento").value || null,
+        data_devolucao: document.getElementById("ctr-devolucao").value || null,
+        assinatura_contratante: document.getElementById("ctr-ass-contratante").value.trim() || null,
+        assinatura_contratado: document.getElementById("ctr-ass-contratado").value.trim() || null
       };
 
       const { data, error } = await sb.from("contracts").insert(payload).select().single();
       if (error) return showToast("Erro ao salvar contrato: " + error.message, "erro");
 
       e.target.reset();
+      atualizarPreviewRestanteContrato();
       await carregarDados(true);
       showToast("Contrato salvo!");
       if (data) abrirJanelaImpressaoContrato(data);
@@ -1067,50 +1189,66 @@
     };
 
     function abrirJanelaImpressaoContrato(ct) {
-      const win = window.open("", "_blank", "width=820,height=900");
+      const win = window.open("", "_blank", "width=840,height=920");
       if (!win) return showToast("Permita pop-ups para imprimir o contrato.", "erro");
 
       const c = ct.contratante || {};
-      const itensLista = Array.isArray(ct.itens) && ct.itens.length
-        ? ct.itens.map((i) => typeof i === "string" ? i : (i.descricao || i.nome || JSON.stringify(i))).join("; ")
-        : "-";
+      const itensHtml = Array.isArray(ct.itens) && ct.itens.length
+        ? `<ul style="margin:6px 0 0 18px;padding:0;">${ct.itens.map((i) => {
+            const txt = typeof i === "string" ? i : (i.descricao || i.nome || JSON.stringify(i));
+            return `<li>${escapeHtml(txt)}</li>`;
+          }).join("")}</ul>`
+        : "<span>-</span>";
+
+      const localDataAss = `${c.local_assinatura || "Belém - PA"}, ${formatDateBR(c.data_assinatura || new Date().toISOString().slice(0, 10))}`;
 
       win.document.write(`<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>Contrato — Boutique Doublê</title>
+  <title>Contrato — Doublê Aluguel de Trajes Finos</title>
   <style>
-    body { font-family: Arial, sans-serif; color: #1f1c18; margin: 32px; line-height: 1.45; font-size: 13px; }
-    h1 { text-align: center; margin: 0 0 4px; font-size: 20px; letter-spacing: 1px; }
-    .sub { text-align: center; color: #555; font-size: 12px; margin-bottom: 20px; }
-    .box { border: 1px solid #ccc; padding: 12px; border-radius: 6px; margin-bottom: 14px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
-    .clauses p { margin: 6px 0; text-align: justify; }
-    .signs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 44px; text-align: center; }
-    .line { border-top: 1px solid #333; padding-top: 6px; font-size: 12px; }
-    @media print { .no-print { display: none; } body { margin: 16px; } }
+    body { font-family: Arial, sans-serif; color: #1f1c18; margin: 28px; line-height: 1.45; font-size: 12.5px; }
+    h1 { text-align: center; margin: 0 0 4px; font-size: 19px; letter-spacing: 0.8px; }
+    .sub { text-align: center; color: #444; font-size: 11.5px; margin-bottom: 16px; }
+    .box { border: 1px solid #bbb; padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .box-title { font-weight: bold; font-size: 11.5px; text-transform: uppercase; color: #333; margin-bottom: 6px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+    .clauses p { margin: 5px 0; text-align: justify; }
+    .signs { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 38px; text-align: center; }
+    .ass-text { font-family: Georgia, serif; font-style: italic; font-size: 14px; min-height: 20px; margin-bottom: 2px; }
+    .line { border-top: 1px solid #333; padding-top: 5px; font-size: 11.5px; }
+    @media print { .no-print { display: none; } body { margin: 14px; } }
   </style>
 </head>
 <body>
-  <div class="no-print" style="margin-bottom:16px;text-align:right;">
+  <div class="no-print" style="margin-bottom:14px;text-align:right;">
     <button onclick="window.print()" style="padding:8px 16px;cursor:pointer;">Imprimir / Salvar PDF</button>
   </div>
   <h1>DOUBLÊ — ALUGUEL DE TRAJES FINOS</h1>
   <div class="sub">Tv. Padre Eutíquio, 1398 — Batista Campos, Belém - PA • WhatsApp: (91) 99147-1680 • @BOUTIQUEDOUBLE</div>
 
-  <div class="box grid">
-    <div><strong>Contratante:</strong> ${escapeHtml(c.nome || c.nome_completo || "-")}</div>
-    <div><strong>Telefone / WhatsApp:</strong> ${escapeHtml(c.whatsapp || "-")}</div>
-    <div style="grid-column: span 2;"><strong>CPF / RG / Endereço:</strong> ${escapeHtml(c.documento_endereco || c.cpf || "-")}</div>
+  <div class="box">
+    <div class="box-title">Dados do Contratante</div>
+    <div class="grid">
+      <div><strong>Nome:</strong> ${escapeHtml(c.nome || c.nome_completo || "-")}</div>
+      <div><strong>Telefone / WhatsApp:</strong> ${escapeHtml(c.whatsapp || "-")}</div>
+      <div><strong>CPF:</strong> ${escapeHtml(c.cpf || "-")}</div>
+      <div><strong>RG:</strong> ${escapeHtml(c.rg || "-")}</div>
+      <div style="grid-column: span 2;"><strong>Endereço / Bairro:</strong> ${escapeHtml(c.endereco || c.documento_endereco || "-")}</div>
+    </div>
   </div>
 
-  <div class="box grid">
-    <div style="grid-column: span 2;"><strong>Peças / Acessórios:</strong> ${escapeHtml(itensLista)}</div>
-    <div><strong>Valor Total:</strong> ${escapeHtml(formatBRL(ct.total_centavos))}</div>
-    <div><strong>Sinal Pago:</strong> ${escapeHtml(formatBRL(ct.sinal_centavos))} • <strong>Restante:</strong> ${escapeHtml(formatBRL(ct.restante_centavos))}</div>
-    <div><strong>Pagamento:</strong> ${escapeHtml(ct.forma_pagamento || "-")}</div>
-    <div><strong>Entrega:</strong> ${escapeHtml(formatDateBR(ct.data_entrega))} • <strong>Devolução:</strong> ${escapeHtml(formatDateBR(ct.data_devolucao))}</div>
+  <div class="box">
+    <div class="box-title">Peças, Valores e Datas</div>
+    <div><strong>Peças / Acessórios:</strong> ${itensHtml}</div>
+    ${c.observacoes ? `<div style="margin-top:8px;"><strong>Observações / Ajustes:</strong> ${escapeHtml(c.observacoes)}</div>` : ""}
+    <div class="grid" style="margin-top:10px;">
+      <div><strong>Valor Total do Aluguel:</strong> ${escapeHtml(formatBRL(ct.total_centavos))}</div>
+      <div><strong>Sinal Pago:</strong> ${escapeHtml(formatBRL(ct.sinal_centavos))} • <strong>Restante:</strong> ${escapeHtml(formatBRL(ct.restante_centavos))}</div>
+      <div><strong>Forma de Pagamento:</strong> ${escapeHtml(ct.forma_pagamento || "-")}</div>
+      <div><strong>Entrega:</strong> ${escapeHtml(formatDateBR(ct.data_entrega))} • <strong>Evento:</strong> ${escapeHtml(formatDateBR(ct.data_evento))} • <strong>Devolução:</strong> ${escapeHtml(formatDateBR(ct.data_devolucao))}</div>
+    </div>
   </div>
 
   <div class="clauses">
@@ -1125,10 +1263,16 @@
     <p><strong>Cláusula IX:</strong> O traje ou acessório será entregue pelo contratado e devolvido pelo contratante nas datas estipuladas, em horário comercial (segunda a sexta-feira das 08:00 às 19:00 e aos sábados das 08:00 às 14:00; retirada de trajes: seg. a sex. das 16:00 às 19:00 e sáb. das 12:00 às 14:00). Estando o contratante de acordo com as cláusulas acima citadas, assina o presente contrato.</p>
   </div>
 
-  <p style="margin-top:20px;">Belém, ${escapeHtml(new Date().toLocaleDateString("pt-BR"))}.</p>
+  <p style="margin-top:16px;">${escapeHtml(localDataAss)}.</p>
   <div class="signs">
-    <div class="line">Assinatura do Contratante</div>
-    <div class="line">Assinatura do Contratado (Doublê)</div>
+    <div>
+      <div class="ass-text">${escapeHtml(ct.assinatura_contratante || "")}</div>
+      <div class="line">Assinatura do Contratante</div>
+    </div>
+    <div>
+      <div class="ass-text">${escapeHtml(ct.assinatura_contratado || "")}</div>
+      <div class="line">Assinatura do Contratado (Doublê)</div>
+    </div>
   </div>
 </body>
 </html>`);
