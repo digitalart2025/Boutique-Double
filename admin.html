@@ -16,6 +16,9 @@
 </head>
 <body class="min-h-screen">
 
+  <!-- TOAST DE FEEDBACK -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl shadow-lg text-xs font-medium border transition-all"></div>
+
   <!-- TELA DE LOGIN -->
   <section id="tela-login" class="min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white border border-stone-200 rounded-2xl shadow-sm p-8">
@@ -36,16 +39,16 @@
       <form id="form-login" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">E-mail</label>
-          <input id="login-email" type="email" required placeholder="seu@email.com"
+          <input id="login-email" type="email" required autocomplete="email" placeholder="seu@email.com"
             class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">Senha</label>
-          <input id="login-senha" type="password" required placeholder="••••••••"
+          <input id="login-senha" type="password" required autocomplete="current-password" placeholder="••••••••"
             class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
         </div>
         <button type="submit" id="btn-entrar"
-          class="w-full py-2.5 px-4 rounded-lg bg-stone-900 hover:bg-stone-800 text-white font-medium text-sm transition cursor-pointer">
+          class="w-full py-2.5 px-4 rounded-lg bg-stone-900 hover:bg-stone-800 disabled:opacity-60 text-white font-medium text-sm transition cursor-pointer">
           Entrar no Painel
         </button>
       </form>
@@ -65,11 +68,14 @@
           <p id="usuario-info" class="text-xs text-stone-500 mt-1">Carregando perfil...</p>
         </div>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-atualizar" type="button" class="text-xs px-3 py-2 rounded-lg border border-stone-300 hover:bg-stone-100 text-stone-700 cursor-pointer">
+          Atualizar Dados
+        </button>
         <a href="index.html" target="_blank" class="text-xs px-3 py-2 rounded-lg border border-stone-300 hover:bg-stone-100 text-stone-700">
           Ver Vitrine Pública
         </a>
-        <button id="btn-sair" class="text-xs px-3 py-2 rounded-lg bg-stone-900 text-white hover:bg-stone-800 cursor-pointer">
+        <button id="btn-sair" type="button" class="text-xs px-3 py-2 rounded-lg bg-stone-900 text-white hover:bg-stone-800 cursor-pointer">
           Sair
         </button>
       </div>
@@ -77,13 +83,14 @@
 
     <!-- NAVEGAÇÃO DE ABAS -->
     <nav class="bg-stone-100 border-b border-stone-200 px-4 md:px-8 py-2.5 flex gap-2 overflow-x-auto text-xs font-medium">
-      <button data-tab="resumo" class="tab-btn tab-active px-3.5 py-2 rounded-lg whitespace-nowrap cursor-pointer">Resumo</button>
-      <button data-tab="alugueis" class="tab-btn px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Aluguéis</button>
-      <button data-tab="clientes" class="tab-btn px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Clientes</button>
-      <button data-tab="site" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Pedidos do Site</button>
-      <button data-tab="precos" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Tabela de Preços</button>
-      <button data-tab="financeiro" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Financeiro</button>
-      <button data-tab="equipe" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Equipe</button>
+      <button data-tab="resumo" type="button" class="tab-btn tab-active px-3.5 py-2 rounded-lg whitespace-nowrap cursor-pointer">Resumo</button>
+      <button data-tab="alugueis" type="button" class="tab-btn px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Aluguéis</button>
+      <button data-tab="clientes" type="button" class="tab-btn px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Clientes</button>
+      <button data-tab="site" type="button" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Pedidos do Site</button>
+      <button data-tab="contratos" type="button" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Contratos</button>
+      <button data-tab="precos" type="button" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Tabela de Preços</button>
+      <button data-tab="financeiro" type="button" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Financeiro</button>
+      <button data-tab="equipe" type="button" class="tab-btn admin-only hidden px-3.5 py-2 rounded-lg hover:bg-stone-200 whitespace-nowrap cursor-pointer">Equipe</button>
     </nav>
 
     <!-- CONTEÚDO -->
@@ -95,18 +102,28 @@
           <div class="bg-white p-5 rounded-xl border border-stone-200">
             <p class="text-xs text-stone-500 uppercase font-semibold">Aluguéis Ativos</p>
             <p id="kpi-alugueis" class="text-2xl font-bold mt-1">0</p>
+            <p id="kpi-restante-alugueis" class="text-xs text-stone-500 mt-1">A receber em locações: R$ 0,00</p>
           </div>
           <div class="bg-white p-5 rounded-xl border border-stone-200">
             <p class="text-xs text-stone-500 uppercase font-semibold">Clientes Cadastrados</p>
             <p id="kpi-clientes" class="text-2xl font-bold mt-1">0</p>
           </div>
           <div class="bg-white p-5 rounded-xl border border-stone-200 admin-only hidden">
-            <p class="text-xs text-stone-500 uppercase font-semibold">Pedidos de Prova (Novos)</p>
+            <p class="text-xs text-stone-500 uppercase font-semibold">Pedidos do Site (Novos)</p>
             <p id="kpi-provas" class="text-2xl font-bold mt-1 text-amber-700">0</p>
+            <p id="kpi-cadastros-novos" class="text-xs text-stone-500 mt-1">0 pré-cadastros novos</p>
           </div>
           <div class="bg-white p-5 rounded-xl border border-stone-200 admin-only hidden">
-            <p class="text-xs text-stone-500 uppercase font-semibold">A Receber (Pendente)</p>
+            <p class="text-xs text-stone-500 uppercase font-semibold">Financeiro Pendente</p>
             <p id="kpi-receber" class="text-2xl font-bold mt-1 text-emerald-700">R$ 0,00</p>
+            <p id="kpi-pagar" class="text-xs text-red-700 mt-1">A pagar: R$ 0,00</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-stone-200">
+          <h2 class="font-semibold text-base mb-3">Próximos Eventos e Devoluções</h2>
+          <div id="proximos-eventos" class="divide-y divide-stone-100 text-sm text-stone-600">
+            <p class="py-2 text-xs text-stone-400">Carregando agenda...</p>
           </div>
         </div>
       </section>
@@ -114,42 +131,97 @@
       <!-- ABA ALUGUÉIS -->
       <section id="tab-alugueis" class="tab-content hidden space-y-6">
         <div class="bg-white p-6 rounded-xl border border-stone-200">
-          <h2 class="font-semibold text-base mb-4">Novo Aluguel</h2>
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="titulo-form-aluguel" class="font-semibold text-base">Novo Aluguel</h2>
+            <button id="btn-cancelar-edicao-aluguel" type="button" class="hidden text-xs text-stone-500 hover:text-stone-900 underline cursor-pointer">
+              Cancelar edição
+            </button>
+          </div>
+
           <form id="form-aluguel" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-            <input id="aluguel-cliente" type="text" required placeholder="Nome do cliente" class="px-3 py-2 rounded-lg border border-stone-300" />
-            <input id="aluguel-traje" type="text" required placeholder="Descrição do traje" class="px-3 py-2 rounded-lg border border-stone-300" />
-            <select id="aluguel-pagamento" class="px-3 py-2 rounded-lg border border-stone-300">
-              <option value="PIX">PIX</option>
-              <option value="Cartão de Crédito">Cartão de Crédito</option>
-              <option value="Cartão de Débito">Cartão de Débito</option>
-              <option value="Dinheiro">Dinheiro</option>
-            </select>
+            <input type="hidden" id="aluguel-edit-id" />
+
             <div>
-              <label class="block text-xs text-stone-500 mb-1">Valor Total (R$)</label>
-              <input id="aluguel-valor" type="number" step="0.01" required placeholder="100.00" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+              <label class="block text-xs text-stone-500 mb-1">Cliente Cadastrado (opcional)</label>
+              <select id="aluguel-cliente-select" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+                <option value="">-- Selecionar cliente --</option>
+              </select>
             </div>
+
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Nome do Cliente *</label>
+              <input id="aluguel-cliente" type="text" required placeholder="Nome completo" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Atalho Tabela de Preços</label>
+              <select id="aluguel-preco-select" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+                <option value="">-- Preencher valor base --</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs text-stone-500 mb-1">Descrição do Traje / Itens *</label>
+              <input id="aluguel-traje" type="text" required placeholder="Ex: Vestido social / Terno slim / Beca completa" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Forma de Pagamento</label>
+              <select id="aluguel-pagamento" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+                <option value="PIX">PIX</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Valor Total (R$) *</label>
+              <input id="aluguel-valor" type="number" step="0.01" min="0" required placeholder="100.00" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+
             <div>
               <label class="block text-xs text-stone-500 mb-1">Sinal Pago (R$)</label>
-              <input id="aluguel-sinal" type="number" step="0.01" value="0" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+              <input id="aluguel-sinal" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
             </div>
+
             <div>
               <label class="block text-xs text-stone-500 mb-1">Data do Evento</label>
               <input id="aluguel-evento" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
             </div>
+
             <div>
               <label class="block text-xs text-stone-500 mb-1">Data de Entrega</label>
               <input id="aluguel-entrega" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
             </div>
+
             <div>
               <label class="block text-xs text-stone-500 mb-1">Data de Devolução</label>
               <input id="aluguel-devolucao" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
             </div>
-            <div class="flex items-end">
-              <button type="submit" class="w-full py-2 px-4 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
+
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Observações (ajustes, provas...)</label>
+              <input id="aluguel-obs" type="text" placeholder="Ex: Ajustar barra e manga" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+
+            <div class="md:col-span-3 flex justify-end">
+              <button type="submit" id="btn-salvar-aluguel" class="py-2.5 px-6 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
                 Registrar Aluguel
               </button>
             </div>
           </form>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-stone-200 flex flex-wrap gap-3 items-center justify-between text-sm">
+          <input id="busca-aluguel" type="search" placeholder="Buscar por cliente ou traje..." class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-stone-300" />
+          <select id="filtro-status-aluguel" class="px-3 py-2 rounded-lg border border-stone-300 bg-white">
+            <option value="todos">Todos os status</option>
+            <option value="reservado">Reservado</option>
+            <option value="entregue">Entregue</option>
+            <option value="devolvido">Devolvido</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
         </div>
 
         <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
@@ -157,9 +229,9 @@
             <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
               <tr>
                 <th class="p-3">Cliente</th>
-                <th class="p-3">Traje</th>
-                <th class="p-3">Evento</th>
-                <th class="p-3">Total / Restante</th>
+                <th class="p-3">Traje / Obs.</th>
+                <th class="p-3">Evento / Devolução</th>
+                <th class="p-3">Valores</th>
                 <th class="p-3">Status</th>
                 <th class="p-3 text-right">Ações</th>
               </tr>
@@ -172,17 +244,31 @@
       <!-- ABA CLIENTES -->
       <section id="tab-clientes" class="tab-content hidden space-y-6">
         <div class="bg-white p-6 rounded-xl border border-stone-200">
-          <h2 class="font-semibold text-base mb-4">Cadastrar Cliente</h2>
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="titulo-form-cliente" class="font-semibold text-base">Cadastrar Cliente</h2>
+            <button id="btn-cancelar-edicao-cliente" type="button" class="hidden text-xs text-stone-500 hover:text-stone-900 underline cursor-pointer">
+              Cancelar edição
+            </button>
+          </div>
+
           <form id="form-cliente" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-            <input id="cli-nome" type="text" required placeholder="Nome completo" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input type="hidden" id="cli-edit-id" />
+            <input id="cli-nome" type="text" required placeholder="Nome completo *" class="px-3 py-2 rounded-lg border border-stone-300" />
             <input id="cli-whatsapp" type="text" placeholder="WhatsApp (ex: 91 98888-0000)" class="px-3 py-2 rounded-lg border border-stone-300" />
             <input id="cli-cpf" type="text" placeholder="CPF" class="px-3 py-2 rounded-lg border border-stone-300" />
             <input id="cli-tamanho" type="text" placeholder="Tamanho / Medidas" class="px-3 py-2 rounded-lg border border-stone-300" />
             <input id="cli-bairro" type="text" placeholder="Bairro (Belém/Região)" class="px-3 py-2 rounded-lg border border-stone-300" />
-            <button type="submit" class="py-2 px-4 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
-              Salvar Cliente
-            </button>
+            <input id="cli-obs" type="text" placeholder="Observações" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <div class="md:col-span-3 flex justify-end">
+              <button type="submit" id="btn-salvar-cliente" class="py-2 px-6 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
+                Salvar Cliente
+              </button>
+            </div>
           </form>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-stone-200">
+          <input id="busca-cliente" type="search" placeholder="Buscar cliente por nome, WhatsApp, CPF ou bairro..." class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
         </div>
 
         <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
@@ -231,12 +317,87 @@
                 <tr>
                   <th class="p-3">Nome</th>
                   <th class="p-3">WhatsApp</th>
-                  <th class="p-3">CPF</th>
+                  <th class="p-3">CPF / Bairro</th>
                   <th class="p-3">Status</th>
                   <th class="p-3 text-right">Ação</th>
                 </tr>
               </thead>
               <tbody id="lista-cadastros-site" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA CONTRATOS (ADMIN) -->
+      <section id="tab-contratos" class="tab-content hidden space-y-6">
+        <div class="bg-white rounded-xl border border-stone-200 p-6">
+          <h2 class="font-semibold text-base mb-4">Emitir Novo Contrato</h2>
+          <form id="form-contrato" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Nome do Contratante *</label>
+              <input id="ctr-nome" type="text" required placeholder="Nome completo" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Telefone / WhatsApp</label>
+              <input id="ctr-whatsapp" type="text" placeholder="(91) 98888-0000" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">CPF / RG / Endereço</label>
+              <input id="ctr-doc" type="text" placeholder="CPF, RG ou endereço" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs text-stone-500 mb-1">Discriminação das Peças / Acessórios *</label>
+              <input id="ctr-itens" type="text" required placeholder="Ex: 1 Vestido social / 1 Terno slim / 1 Beca completa" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Forma de Pagamento</label>
+              <select id="ctr-pagamento" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+                <option value="PIX">PIX</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Valor Total (R$) *</label>
+              <input id="ctr-total" type="number" step="0.01" min="0" required placeholder="400.00" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-500 mb-1">Sinal / Entrada (R$)</label>
+              <input id="ctr-sinal" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs text-stone-500 mb-1">Data Entrega</label>
+                <input id="ctr-entrega" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+              </div>
+              <div>
+                <label class="block text-xs text-stone-500 mb-1">Data Devolução</label>
+                <input id="ctr-devolucao" type="date" class="w-full px-3 py-2 rounded-lg border border-stone-300" />
+              </div>
+            </div>
+            <div class="md:col-span-3 flex justify-end">
+              <button type="submit" class="py-2.5 px-6 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
+                Salvar e Abrir para Impressão
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-stone-200 p-6">
+          <h2 class="font-semibold text-base mb-4">Contratos Registrados</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
+                <tr>
+                  <th class="p-3">Contratante</th>
+                  <th class="p-3">Entrega / Devolução</th>
+                  <th class="p-3">Total / Restante</th>
+                  <th class="p-3">Assinaturas</th>
+                  <th class="p-3 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="lista-contratos" class="divide-y divide-stone-100"></tbody>
             </table>
           </div>
         </div>
@@ -248,7 +409,7 @@
           <h2 class="font-semibold text-base mb-4">Adicionar Item na Tabela de Preços</h2>
           <form id="form-preco" class="flex flex-wrap gap-3 text-sm">
             <input id="preco-nome" type="text" required placeholder="Ex: Terno Slim Completo" class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-stone-300" />
-            <input id="preco-valor" type="number" step="0.01" required placeholder="Valor (R$)" class="w-40 px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="preco-valor" type="number" step="0.01" min="0" required placeholder="Valor (R$)" class="w-40 px-3 py-2 rounded-lg border border-stone-300" />
             <button type="submit" class="py-2 px-5 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
               Adicionar
             </button>
@@ -276,7 +437,7 @@
           <h2 class="font-semibold text-base text-emerald-800">Contas a Receber</h2>
           <form id="form-receber" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
             <input id="rec-desc" type="text" required placeholder="Descrição" class="px-3 py-2 rounded-lg border border-stone-300" />
-            <input id="rec-valor" type="number" step="0.01" required placeholder="Valor (R$)" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="rec-valor" type="number" step="0.01" min="0" required placeholder="Valor (R$)" class="px-3 py-2 rounded-lg border border-stone-300" />
             <input id="rec-venc" type="date" class="px-3 py-2 rounded-lg border border-stone-300" />
             <button type="submit" class="sm:col-span-3 py-2 rounded-lg bg-emerald-700 text-white font-medium hover:bg-emerald-800 cursor-pointer">
               Lançar Recebimento
@@ -290,7 +451,7 @@
           <h2 class="font-semibold text-base text-red-800">Contas a Pagar</h2>
           <form id="form-pagar" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
             <input id="pag-desc" type="text" required placeholder="Descrição (ex: Lavanderia)" class="px-3 py-2 rounded-lg border border-stone-300" />
-            <input id="pag-valor" type="number" step="0.01" required placeholder="Valor (R$)" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="pag-valor" type="number" step="0.01" min="0" required placeholder="Valor (R$)" class="px-3 py-2 rounded-lg border border-stone-300" />
             <input id="pag-venc" type="date" class="px-3 py-2 rounded-lg border border-stone-300" />
             <button type="submit" class="sm:col-span-3 py-2 rounded-lg bg-red-700 text-white font-medium hover:bg-red-800 cursor-pointer">
               Lançar Despesa
@@ -305,8 +466,8 @@
         <div class="bg-white p-6 rounded-xl border border-stone-200">
           <h2 class="font-semibold text-base mb-4">Registrar Pagamento de Funcionário</h2>
           <form id="form-pagamento-func" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
-            <input id="func-nome" type="text" required placeholder="Nome do funcionário" class="px-3 py-2 rounded-lg border border-stone-300" />
-            <input id="func-valor" type="number" step="0.01" required placeholder="Valor (R$)" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="func-nome" type="text" required placeholder="Nome do funcionário *" class="px-3 py-2 rounded-lg border border-stone-300" />
+            <input id="func-valor" type="number" step="0.01" min="0" required placeholder="Valor (R$) *" class="px-3 py-2 rounded-lg border border-stone-300" />
             <input id="func-data" type="date" class="px-3 py-2 rounded-lg border border-stone-300" />
             <input id="func-desc" type="text" placeholder="Observação" class="px-3 py-2 rounded-lg border border-stone-300" />
             <button type="submit" class="md:col-span-4 py-2 rounded-lg bg-stone-900 text-white font-medium hover:bg-stone-800 cursor-pointer">
@@ -343,11 +504,39 @@
 
     const sb = window.supabase.createClient(url, key);
     let currentProfile = null;
+    let cacheClientes = [];
+    let cacheAlugueis = [];
+    let cachePrecos = [];
+    let cacheContratos = [];
+
+    const escapeHtml = (str) =>
+      String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
 
     const formatBRL = (centavos) =>
-      ((centavos || 0) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      ((Number(centavos) || 0) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
     const toCentavos = (reais) => Math.round((parseFloat(reais) || 0) * 100);
+
+    const formatDateBR = (isoDate) => {
+      if (!isoDate) return "-";
+      const [y, m, d] = String(isoDate).split("-");
+      return y && m && d ? `${d}/${m}/${y}` : isoDate;
+    };
+
+    let toastTimer = null;
+    function showToast(msg, tipo = "ok") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl shadow-lg text-xs font-medium border " +
+        (tipo === "erro"
+          ? "bg-red-50 text-red-800 border-red-300"
+          : "bg-stone-900 text-amber-100 border-stone-700");
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3500);
+    }
 
     // CONTROLE DE ABAS
     document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -361,16 +550,22 @@
       });
     });
 
-    // LOGIN
+    // LOGIN E SESSÃO
     document.getElementById("form-login").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errBox = document.getElementById("erro-login");
+      const btn = document.getElementById("btn-entrar");
       errBox.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Entrando...";
 
       const email = document.getElementById("login-email").value.trim();
       const password = document.getElementById("login-senha").value;
 
       const { error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = "Entrar no Painel";
+
       if (error) {
         errBox.textContent = "Falha ao entrar: " + error.message;
         errBox.classList.remove("hidden");
@@ -381,7 +576,23 @@
 
     document.getElementById("btn-sair").addEventListener("click", async () => {
       await sb.auth.signOut();
-      location.reload();
+      currentProfile = null;
+      document.getElementById("tela-painel").classList.add("hidden");
+      document.getElementById("tela-login").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-atualizar").addEventListener("click", async () => {
+      if (!currentProfile) return;
+      await carregarDados(currentProfile.role === "admin");
+      showToast("Dados atualizados.");
+    });
+
+    sb.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        currentProfile = null;
+        document.getElementById("tela-painel").classList.add("hidden");
+        document.getElementById("tela-login").classList.remove("hidden");
+      }
     });
 
     async function iniciarSessao() {
@@ -392,11 +603,15 @@
         return;
       }
 
-      const { data: profile } = await sb
+      const { data: profile, error: profErr } = await sb
         .from("profiles")
         .select("*")
         .eq("id", session.user.id)
         .single();
+
+      if (profErr) {
+        showToast("Aviso ao ler perfil: " + profErr.message, "erro");
+      }
 
       currentProfile = profile || { email: session.user.email, role: "funcionario" };
       const isAdmin = currentProfile.role === "admin";
@@ -415,137 +630,332 @@
     }
 
     async function carregarDados(isAdmin) {
-      // Clientes
-      const { data: clientes } = await sb.from("clients").select("*").order("created_at", { ascending: false });
-      document.getElementById("kpi-clientes").textContent = (clientes || []).length;
-      document.getElementById("lista-clientes").innerHTML = (clientes || []).map((c) => `
-        <tr>
-          <td class="p-3 font-medium">${c.nome}</td>
-          <td class="p-3">${c.whatsapp || "-"}</td>
-          <td class="p-3">${c.cpf || "-"}</td>
-          <td class="p-3">${c.tamanho || "-"}</td>
-          <td class="p-3">${c.bairro || "-"}</td>
-          <td class="p-3 text-right">
-            ${isAdmin ? `<button onclick="deletarRegistro('clients','${c.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>` : "-"}
-          </td>
-        </tr>
-      `).join("");
+      // 1. Clientes
+      const { data: clientes, error: cliErr } = await sb.from("clients").select("*").order("nome", { ascending: true });
+      if (cliErr) showToast("Erro ao carregar clientes: " + cliErr.message, "erro");
+      cacheClientes = clientes || [];
+      document.getElementById("kpi-clientes").textContent = cacheClientes.length;
 
-      // Aluguéis
-      const { data: alugueis } = await sb.from("rentals").select("*").order("created_at", { ascending: false });
-      const ativos = (alugueis || []).filter((a) => a.status === "reservado" || a.status === "entregue");
+      const cliSelect = document.getElementById("aluguel-cliente-select");
+      const prevCliVal = cliSelect.value;
+      cliSelect.innerHTML = `<option value="">-- Selecionar cliente --</option>` +
+        cacheClientes.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.nome)}</option>`).join("");
+      cliSelect.value = prevCliVal;
+
+      renderClientes(isAdmin);
+
+      // 2. Aluguéis
+      const { data: alugueis, error: aluErr } = await sb.from("rentals").select("*").order("created_at", { ascending: false });
+      if (aluErr) showToast("Erro ao carregar aluguéis: " + aluErr.message, "erro");
+      cacheAlugueis = alugueis || [];
+
+      const ativos = cacheAlugueis.filter((a) => a.status === "reservado" || a.status === "entregue");
+      const restanteAtivos = ativos.reduce((acc, a) => acc + (Number(a.restante_centavos) || 0), 0);
       document.getElementById("kpi-alugueis").textContent = ativos.length;
-      document.getElementById("lista-alugueis").innerHTML = (alugueis || []).map((a) => `
-        <tr>
-          <td class="p-3 font-medium">${a.cliente_nome || "-"}</td>
-          <td class="p-3">${a.traje || "-"}</td>
-          <td class="p-3">${a.data_evento || "-"}</td>
-          <td class="p-3">
-            <div>Total: <strong>${formatBRL(a.valor_centavos)}</strong></div>
-            <div class="text-xs text-stone-500">Restante: ${formatBRL(a.restante_centavos)}</div>
-          </td>
-          <td class="p-3">
-            <select onchange="atualizarStatusAluguel('${a.id}', this.value)" class="text-xs border border-stone-300 rounded px-2 py-1">
-              <option value="reservado" ${a.status === "reservado" ? "selected" : ""}>Reservado</option>
-              <option value="entregue" ${a.status === "entregue" ? "selected" : ""}>Entregue</option>
-              <option value="devolvido" ${a.status === "devolvido" ? "selected" : ""}>Devolvido</option>
-              <option value="cancelado" ${a.status === "cancelado" ? "selected" : ""}>Cancelado</option>
-            </select>
-          </td>
-          <td class="p-3 text-right">
-            ${isAdmin ? `<button onclick="deletarRegistro('rentals','${a.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>` : "-"}
-          </td>
-        </tr>
-      `).join("");
+      document.getElementById("kpi-restante-alugueis").textContent = `A receber em locações: ${formatBRL(restanteAtivos)}`;
+
+      renderProximosEventos(ativos);
+      renderAlugueis(isAdmin);
 
       if (!isAdmin) return;
 
-      // Pedidos de Prova
-      const { data: provas } = await sb.from("site_fitting_requests").select("*").order("created_at", { ascending: false });
-      document.getElementById("kpi-provas").textContent = (provas || []).filter((p) => p.status === "novo").length;
-      document.getElementById("lista-provas").innerHTML = (provas || []).map((p) => `
-        <tr>
-          <td class="p-3 font-medium">${p.nome || "-"}</td>
-          <td class="p-3">${p.whatsapp || "-"}</td>
-          <td class="p-3">${p.tipo_traje || "-"} (${p.tamanho || "-"})</td>
-          <td class="p-3">${p.data_evento || "-"}</td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded text-xs ${p.status === "novo" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}">${p.status}</span></td>
-          <td class="p-3 text-right">
-            ${p.status === "novo" ? `<button onclick="marcarAtendido('site_fitting_requests','${p.id}')" class="text-xs text-stone-900 underline cursor-pointer">Marcar atendido</button>` : "-"}
-          </td>
-        </tr>
-      `).join("");
+      // 3. Pedidos do Site
+      const { data: provas, error: provErr } = await sb.from("site_fitting_requests").select("*").order("created_at", { ascending: false });
+      if (provErr) showToast("Erro ao carregar provas: " + provErr.message, "erro");
+      const provasNovas = (provas || []).filter((p) => p.status === "novo").length;
 
-      // Cadastros do Site
-      const { data: cadSite } = await sb.from("site_registrations").select("*").order("created_at", { ascending: false });
-      document.getElementById("lista-cadastros-site").innerHTML = (cadSite || []).map((c) => `
-        <tr>
-          <td class="p-3 font-medium">${c.nome || "-"}</td>
-          <td class="p-3">${c.whatsapp || "-"}</td>
-          <td class="p-3">${c.cpf || "-"}</td>
-          <td class="p-3">${c.status}</td>
-          <td class="p-3 text-right">
-            ${c.status === "novo" ? `<button onclick="marcarAtendido('site_registrations','${c.id}')" class="text-xs text-stone-900 underline cursor-pointer">Marcar atendido</button>` : "-"}
-          </td>
-        </tr>
-      `).join("");
+      document.getElementById("lista-provas").innerHTML = (provas || []).length
+        ? provas.map((p) => `
+          <tr>
+            <td class="p-3 font-medium">${escapeHtml(p.nome || "-")}</td>
+            <td class="p-3">${escapeHtml(p.whatsapp || "-")}</td>
+            <td class="p-3">${escapeHtml(p.tipo_traje || "-")} (${escapeHtml(p.tamanho || "-")})</td>
+            <td class="p-3">${formatDateBR(p.data_evento)}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded text-xs ${p.status === "novo" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}">${escapeHtml(p.status)}</span></td>
+            <td class="p-3 text-right">
+              ${p.status === "novo" ? `<button onclick="marcarAtendido('site_fitting_requests','${p.id}')" class="text-xs text-stone-900 underline cursor-pointer">Marcar atendido</button>` : "-"}
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="6" class="p-4 text-center text-xs text-stone-400">Nenhum pedido de prova recebido.</td></tr>`;
 
-      // Tabela de Preços
-      const { data: precos } = await sb.from("price_items").select("*").order("nome");
-      document.getElementById("lista-precos").innerHTML = (precos || []).map((p) => `
-        <tr>
-          <td class="p-3 font-medium">${p.nome}</td>
-          <td class="p-3">${formatBRL(p.valor_centavos)}</td>
-          <td class="p-3 text-right">
-            <button onclick="deletarRegistro('price_items','${p.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>
-          </td>
-        </tr>
-      `).join("");
+      const { data: cadSite, error: cadErr } = await sb.from("site_registrations").select("*").order("created_at", { ascending: false });
+      if (cadErr) showToast("Erro ao carregar pré-cadastros: " + cadErr.message, "erro");
+      const cadNovos = (cadSite || []).filter((c) => c.status === "novo").length;
 
-      // Financeiro: A Receber
-      const { data: receber } = await sb.from("receivables").select("*").order("created_at", { ascending: false });
-      const totalPendente = (receber || []).filter((r) => r.status === "pendente").reduce((acc, r) => acc + r.valor_centavos, 0);
-      document.getElementById("kpi-receber").textContent = formatBRL(totalPendente);
-      document.getElementById("lista-receber").innerHTML = (receber || []).map((r) => `
-        <li class="py-2.5 flex items-center justify-between">
+      document.getElementById("kpi-provas").textContent = provasNovas;
+      document.getElementById("kpi-cadastros-novos").textContent = `${cadNovos} pré-cadastro(s) novo(s)`;
+
+      document.getElementById("lista-cadastros-site").innerHTML = (cadSite || []).length
+        ? cadSite.map((c) => `
+          <tr>
+            <td class="p-3 font-medium">${escapeHtml(c.nome || "-")}</td>
+            <td class="p-3">${escapeHtml(c.whatsapp || "-")}</td>
+            <td class="p-3">${escapeHtml(c.cpf || "-")} • ${escapeHtml(c.bairro || "-")}</td>
+            <td class="p-3">${escapeHtml(c.status)}</td>
+            <td class="p-3 text-right">
+              ${c.status === "novo" ? `<button onclick="marcarAtendido('site_registrations','${c.id}')" class="text-xs text-stone-900 underline cursor-pointer">Marcar atendido</button>` : "-"}
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="5" class="p-4 text-center text-xs text-stone-400">Nenhum pré-cadastro recebido.</td></tr>`;
+
+      // 4. Contratos
+      const { data: contratos, error: ctrErr } = await sb.from("contracts").select("*").order("created_at", { ascending: false });
+      if (ctrErr) showToast("Erro ao carregar contratos: " + ctrErr.message, "erro");
+      cacheContratos = contratos || [];
+      document.getElementById("lista-contratos").innerHTML = cacheContratos.length
+        ? cacheContratos.map((ct) => {
+            const nomeContratante = ct.contratante?.nome || ct.contratante?.nome_completo || "Contratante";
+            const assinou = (ct.assinatura_contratante ? "Cliente ✓" : "Cliente —") + " • " + (ct.assinatura_contratado ? "Loja ✓" : "Loja —");
+            return `
+              <tr>
+                <td class="p-3 font-medium">${escapeHtml(nomeContratante)}</td>
+                <td class="p-3 text-xs">Entrega: ${formatDateBR(ct.data_entrega)}<br><span class="text-stone-500">Devolução: ${formatDateBR(ct.data_devolucao)}</span></td>
+                <td class="p-3 text-xs">Total: <strong>${formatBRL(ct.total_centavos)}</strong><br><span class="text-stone-500">Restante: ${formatBRL(ct.restante_centavos)}</span></td>
+                <td class="p-3 text-xs">${escapeHtml(assinou)}</td>
+                <td class="p-3 text-right space-x-2 whitespace-nowrap">
+                  <button onclick="imprimirContrato('${ct.id}')" class="text-xs text-stone-900 underline cursor-pointer">Imprimir</button>
+                  <button onclick="deletarRegistro('contracts','${ct.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>
+                </td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="5" class="p-4 text-center text-xs text-stone-400">Nenhum contrato registrado.</td></tr>`;
+
+      // 5. Tabela de Preços
+      const { data: precos, error: prErr } = await sb.from("price_items").select("*").order("nome");
+      if (prErr) showToast("Erro ao carregar preços: " + prErr.message, "erro");
+      cachePrecos = precos || [];
+
+      const precoSelect = document.getElementById("aluguel-preco-select");
+      precoSelect.innerHTML = `<option value="">-- Preencher valor base --</option>` +
+        cachePrecos.map((p) => `<option value="${p.valor_centavos}" data-nome="${escapeHtml(p.nome)}">${escapeHtml(p.nome)} (${formatBRL(p.valor_centavos)})</option>`).join("");
+
+      document.getElementById("lista-precos").innerHTML = cachePrecos.length
+        ? cachePrecos.map((p) => `
+          <tr>
+            <td class="p-3 font-medium">${escapeHtml(p.nome)}</td>
+            <td class="p-3">${formatBRL(p.valor_centavos)}</td>
+            <td class="p-3 text-right">
+              <button onclick="deletarRegistro('price_items','${p.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="3" class="p-4 text-center text-xs text-stone-400">Nenhum item na tabela de preços.</td></tr>`;
+
+      // 6. Financeiro
+      const { data: receber, error: recErr } = await sb.from("receivables").select("*").order("created_at", { ascending: false });
+      if (recErr) showToast("Erro ao carregar contas a receber: " + recErr.message, "erro");
+      const totalPendenteReceber = (receber || []).filter((r) => r.status === "pendente").reduce((acc, r) => acc + (Number(r.valor_centavos) || 0), 0);
+      document.getElementById("kpi-receber").textContent = formatBRL(totalPendenteReceber);
+
+      document.getElementById("lista-receber").innerHTML = (receber || []).length
+        ? receber.map((r) => `
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-medium">${escapeHtml(r.descricao)} — <span class="text-emerald-700">${formatBRL(r.valor_centavos)}</span></p>
+              <p class="text-xs text-stone-500">Venc.: ${formatDateBR(r.vencimento)} • ${escapeHtml(r.status)}</p>
+            </div>
+            ${r.status === "pendente" ? `<button onclick="quitarConta('receivables','${r.id}','recebido')" class="text-xs px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 cursor-pointer">Receber</button>` : ""}
+          </li>
+        `).join("")
+        : `<li class="py-3 text-xs text-stone-400 text-center">Nenhum lançamento a receber.</li>`;
+
+      const { data: pagar, error: pagErr } = await sb.from("payables").select("*").order("created_at", { ascending: false });
+      if (pagErr) showToast("Erro ao carregar contas a pagar: " + pagErr.message, "erro");
+      const totalPendentePagar = (pagar || []).filter((p) => p.status === "pendente").reduce((acc, p) => acc + (Number(p.valor_centavos) || 0), 0);
+      document.getElementById("kpi-pagar").textContent = `A pagar: ${formatBRL(totalPendentePagar)}`;
+
+      document.getElementById("lista-pagar").innerHTML = (pagar || []).length
+        ? pagar.map((p) => `
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-medium">${escapeHtml(p.descricao)} — <span class="text-red-700">${formatBRL(p.valor_centavos)}</span></p>
+              <p class="text-xs text-stone-500">Venc.: ${formatDateBR(p.vencimento)} • ${escapeHtml(p.status)}</p>
+            </div>
+            ${p.status === "pendente" ? `<button onclick="quitarConta('payables','${p.id}','pago')" class="text-xs px-2.5 py-1 rounded bg-red-100 text-red-800 cursor-pointer">Pagar</button>` : ""}
+          </li>
+        `).join("")
+        : `<li class="py-3 text-xs text-stone-400 text-center">Nenhuma despesa lançada.</li>`;
+
+      // 7. Pagamentos Equipe
+      const { data: pagsFunc, error: funcErr } = await sb.from("employee_payments").select("*").order("created_at", { ascending: false });
+      if (funcErr) showToast("Erro ao carregar pagamentos da equipe: " + funcErr.message, "erro");
+      document.getElementById("lista-pagamentos-func").innerHTML = (pagsFunc || []).length
+        ? pagsFunc.map((f) => `
+          <tr>
+            <td class="p-3 font-medium">${escapeHtml(f.funcionario)}</td>
+            <td class="p-3">${formatBRL(f.valor_centavos)}</td>
+            <td class="p-3">${formatDateBR(f.data)}</td>
+            <td class="p-3">${escapeHtml(f.descricao || "-")}</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="4" class="p-4 text-center text-xs text-stone-400">Nenhum pagamento registrado.</td></tr>`;
+    }
+
+    function renderProximosEventos(ativos) {
+      const box = document.getElementById("proximos-eventos");
+      const comData = [...ativos]
+        .filter((a) => a.data_evento || a.data_devolucao)
+        .sort((a, b) => (a.data_evento || "9999-99-99").localeCompare(b.data_evento || "9999-99-99"))
+        .slice(0, 6);
+
+      if (!comData.length) {
+        box.innerHTML = `<p class="py-2 text-xs text-stone-400">Nenhum aluguel ativo com data de evento agendada.</p>`;
+        return;
+      }
+
+      box.innerHTML = comData.map((a) => `
+        <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="font-medium">${r.descricao} — <span class="text-emerald-700">${formatBRL(r.valor_centavos)}</span></p>
-            <p class="text-xs text-stone-500">Venc.: ${r.vencimento || "-"} • ${r.status}</p>
+            <span class="font-medium text-stone-900">${escapeHtml(a.cliente_nome || "Cliente")}</span>
+            <span class="text-stone-500"> — ${escapeHtml(a.traje || "Traje")}</span>
           </div>
-          ${r.status === "pendente" ? `<button onclick="quitarConta('receivables','${r.id}','recebido')" class="text-xs px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 cursor-pointer">Receber</button>` : ""}
-        </li>
-      `).join("");
-
-      // Financeiro: A Pagar
-      const { data: pagar } = await sb.from("payables").select("*").order("created_at", { ascending: false });
-      document.getElementById("lista-pagar").innerHTML = (pagar || []).map((p) => `
-        <li class="py-2.5 flex items-center justify-between">
-          <div>
-            <p class="font-medium">${p.descricao} — <span class="text-red-700">${formatBRL(p.valor_centavos)}</span></p>
-            <p class="text-xs text-stone-500">Venc.: ${p.vencimento || "-"} • ${p.status}</p>
+          <div class="text-xs text-stone-600">
+            Evento: <strong>${formatDateBR(a.data_evento)}</strong> • Devolução: <strong>${formatDateBR(a.data_devolucao)}</strong>
           </div>
-          ${p.status === "pendente" ? `<button onclick="quitarConta('payables','${p.id}','pago')" class="text-xs px-2.5 py-1 rounded bg-red-100 text-red-800 cursor-pointer">Pagar</button>` : ""}
-        </li>
-      `).join("");
-
-      // Pagamentos Equipe
-      const { data: pagsFunc } = await sb.from("employee_payments").select("*").order("created_at", { ascending: false });
-      document.getElementById("lista-pagamentos-func").innerHTML = (pagsFunc || []).map((f) => `
-        <tr>
-          <td class="p-3 font-medium">${f.funcionario}</td>
-          <td class="p-3">${formatBRL(f.valor_centavos)}</td>
-          <td class="p-3">${f.data || "-"}</td>
-          <td class="p-3">${f.descricao || "-"}</td>
-        </tr>
+        </div>
       `).join("");
     }
 
-    // FORMULÁRIOS
+    function renderAlugueis(isAdmin) {
+      const termo = document.getElementById("busca-aluguel").value.trim().toLowerCase();
+      const statusFiltro = document.getElementById("filtro-status-aluguel").value;
+
+      const filtrados = cacheAlugueis.filter((a) => {
+        const matchStatus = statusFiltro === "todos" || a.status === statusFiltro;
+        const matchTexto = !termo ||
+          (a.cliente_nome || "").toLowerCase().includes(termo) ||
+          (a.traje || "").toLowerCase().includes(termo) ||
+          (a.observacoes || "").toLowerCase().includes(termo);
+        return matchStatus && matchTexto;
+      });
+
+      document.getElementById("lista-alugueis").innerHTML = filtrados.length
+        ? filtrados.map((a) => `
+          <tr>
+            <td class="p-3 font-medium">${escapeHtml(a.cliente_nome || "-")}</td>
+            <td class="p-3">
+              <div>${escapeHtml(a.traje || "-")}</div>
+              ${a.observacoes ? `<div class="text-xs text-stone-500">${escapeHtml(a.observacoes)}</div>` : ""}
+            </td>
+            <td class="p-3 text-xs">
+              <div>Evento: ${formatDateBR(a.data_evento)}</div>
+              <div class="text-stone-500">Devol.: ${formatDateBR(a.data_devolucao)}</div>
+            </td>
+            <td class="p-3 text-xs">
+              <div>Total: <strong>${formatBRL(a.valor_centavos)}</strong></div>
+              <div class="text-stone-500">Sinal: ${formatBRL(a.sinal_centavos)} • Rest.: ${formatBRL(a.restante_centavos)}</div>
+            </td>
+            <td class="p-3">
+              <select onchange="atualizarStatusAluguel('${a.id}', this.value)" class="text-xs border border-stone-300 rounded px-2 py-1 bg-white">
+                <option value="reservado" ${a.status === "reservado" ? "selected" : ""}>Reservado</option>
+                <option value="entregue" ${a.status === "entregue" ? "selected" : ""}>Entregue</option>
+                <option value="devolvido" ${a.status === "devolvido" ? "selected" : ""}>Devolvido</option>
+                <option value="cancelado" ${a.status === "cancelado" ? "selected" : ""}>Cancelado</option>
+              </select>
+            </td>
+            <td class="p-3 text-right space-x-2 whitespace-nowrap">
+              <button onclick="editarAluguel('${a.id}')" class="text-xs text-stone-700 hover:underline cursor-pointer">Editar</button>
+              ${isAdmin ? `<button onclick="deletarRegistro('rentals','${a.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>` : ""}
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="6" class="p-4 text-center text-xs text-stone-400">Nenhum aluguel encontrado.</td></tr>`;
+    }
+
+    function renderClientes(isAdmin) {
+      const termo = document.getElementById("busca-cliente").value.trim().toLowerCase();
+      const filtrados = cacheClientes.filter((c) => !termo ||
+        (c.nome || "").toLowerCase().includes(termo) ||
+        (c.whatsapp || "").toLowerCase().includes(termo) ||
+        (c.cpf || "").toLowerCase().includes(termo) ||
+        (c.bairro || "").toLowerCase().includes(termo)
+      );
+
+      document.getElementById("lista-clientes").innerHTML = filtrados.length
+        ? filtrados.map((c) => `
+          <tr>
+            <td class="p-3 font-medium">
+              <div>${escapeHtml(c.nome)}</div>
+              ${c.observacoes ? `<div class="text-xs text-stone-500">${escapeHtml(c.observacoes)}</div>` : ""}
+            </td>
+            <td class="p-3">${escapeHtml(c.whatsapp || "-")}</td>
+            <td class="p-3">${escapeHtml(c.cpf || "-")}</td>
+            <td class="p-3">${escapeHtml(c.tamanho || "-")}</td>
+            <td class="p-3">${escapeHtml(c.bairro || "-")}</td>
+            <td class="p-3 text-right space-x-2 whitespace-nowrap">
+              <button onclick="editarCliente('${c.id}')" class="text-xs text-stone-700 hover:underline cursor-pointer">Editar</button>
+              ${isAdmin ? `<button onclick="deletarRegistro('clients','${c.id}')" class="text-xs text-red-600 hover:underline cursor-pointer">Excluir</button>` : ""}
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="6" class="p-4 text-center text-xs text-stone-400">Nenhum cliente encontrado.</td></tr>`;
+    }
+
+    document.getElementById("busca-aluguel").addEventListener("input", () => renderAlugueis(currentProfile?.role === "admin"));
+    document.getElementById("filtro-status-aluguel").addEventListener("change", () => renderAlugueis(currentProfile?.role === "admin"));
+    document.getElementById("busca-cliente").addEventListener("input", () => renderClientes(currentProfile?.role === "admin"));
+
+    // ATALHOS DO FORMULÁRIO DE ALUGUEL
+    document.getElementById("aluguel-cliente-select").addEventListener("change", (e) => {
+      const cli = cacheClientes.find((c) => c.id === e.target.value);
+      if (cli) document.getElementById("aluguel-cliente").value = cli.nome;
+    });
+
+    document.getElementById("aluguel-preco-select").addEventListener("change", (e) => {
+      const centavos = Number(e.target.value);
+      if (centavos > 0) {
+        document.getElementById("aluguel-valor").value = (centavos / 100).toFixed(2);
+      }
+      const opt = e.target.selectedOptions[0];
+      const nomeItem = opt?.dataset?.nome;
+      if (nomeItem && !document.getElementById("aluguel-traje").value.trim()) {
+        document.getElementById("aluguel-traje").value = nomeItem;
+      }
+    });
+
+    function resetFormAluguel() {
+      document.getElementById("form-aluguel").reset();
+      document.getElementById("aluguel-edit-id").value = "";
+      document.getElementById("titulo-form-aluguel").textContent = "Novo Aluguel";
+      document.getElementById("btn-salvar-aluguel").textContent = "Registrar Aluguel";
+      document.getElementById("btn-cancelar-edicao-aluguel").classList.add("hidden");
+    }
+
+    document.getElementById("btn-cancelar-edicao-aluguel").addEventListener("click", resetFormAluguel);
+
+    window.editarAluguel = (id) => {
+      const a = cacheAlugueis.find((item) => item.id === id);
+      if (!a) return;
+      document.getElementById("aluguel-edit-id").value = a.id;
+      document.getElementById("aluguel-cliente-select").value = a.client_id || "";
+      document.getElementById("aluguel-cliente").value = a.cliente_nome || "";
+      document.getElementById("aluguel-traje").value = a.traje || "";
+      document.getElementById("aluguel-pagamento").value = a.forma_pagamento || "PIX";
+      document.getElementById("aluguel-valor").value = ((Number(a.valor_centavos) || 0) / 100).toFixed(2);
+      document.getElementById("aluguel-sinal").value = ((Number(a.sinal_centavos) || 0) / 100).toFixed(2);
+      document.getElementById("aluguel-evento").value = a.data_evento || "";
+      document.getElementById("aluguel-entrega").value = a.data_entrega || "";
+      document.getElementById("aluguel-devolucao").value = a.data_devolucao || "";
+      document.getElementById("aluguel-obs").value = a.observacoes || "";
+
+      document.getElementById("titulo-form-aluguel").textContent = "Editar Aluguel";
+      document.getElementById("btn-salvar-aluguel").textContent = "Salvar Alterações";
+      document.getElementById("btn-cancelar-edicao-aluguel").classList.remove("hidden");
+      document.getElementById("form-aluguel").scrollIntoView({ behavior: "smooth" });
+    };
+
     document.getElementById("form-aluguel").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const editId = document.getElementById("aluguel-edit-id").value;
       const valor = toCentavos(document.getElementById("aluguel-valor").value);
       const sinal = toCentavos(document.getElementById("aluguel-sinal").value);
-      await sb.from("rentals").insert({
+      const clientId = document.getElementById("aluguel-cliente-select").value || null;
+
+      const payload = {
+        client_id: clientId,
         cliente_nome: document.getElementById("aluguel-cliente").value.trim(),
         traje: document.getElementById("aluguel-traje").value.trim(),
         forma_pagamento: document.getElementById("aluguel-pagamento").value,
@@ -555,89 +965,256 @@
         data_evento: document.getElementById("aluguel-evento").value || null,
         data_entrega: document.getElementById("aluguel-entrega").value || null,
         data_devolucao: document.getElementById("aluguel-devolucao").value || null,
-        status: "reservado"
-      });
-      e.target.reset();
+        observacoes: document.getElementById("aluguel-obs").value.trim() || null
+      };
+
+      const res = editId
+        ? await sb.from("rentals").update({ ...payload, updated_at: new Date().toISOString() }).eq("id", editId)
+        : await sb.from("rentals").insert({ ...payload, status: "reservado" });
+
+      if (res.error) return showToast("Erro ao salvar aluguel: " + res.error.message, "erro");
+
+      resetFormAluguel();
       await carregarDados(currentProfile.role === "admin");
+      showToast(editId ? "Aluguel atualizado!" : "Aluguel registrado!");
     });
+
+    function resetFormCliente() {
+      document.getElementById("form-cliente").reset();
+      document.getElementById("cli-edit-id").value = "";
+      document.getElementById("titulo-form-cliente").textContent = "Cadastrar Cliente";
+      document.getElementById("btn-salvar-cliente").textContent = "Salvar Cliente";
+      document.getElementById("btn-cancelar-edicao-cliente").classList.add("hidden");
+    }
+
+    document.getElementById("btn-cancelar-edicao-cliente").addEventListener("click", resetFormCliente);
+
+    window.editarCliente = (id) => {
+      const c = cacheClientes.find((item) => item.id === id);
+      if (!c) return;
+      document.getElementById("cli-edit-id").value = c.id;
+      document.getElementById("cli-nome").value = c.nome || "";
+      document.getElementById("cli-whatsapp").value = c.whatsapp || "";
+      document.getElementById("cli-cpf").value = c.cpf || "";
+      document.getElementById("cli-tamanho").value = c.tamanho || "";
+      document.getElementById("cli-bairro").value = c.bairro || "";
+      document.getElementById("cli-obs").value = c.observacoes || "";
+
+      document.getElementById("titulo-form-cliente").textContent = "Editar Cliente";
+      document.getElementById("btn-salvar-cliente").textContent = "Salvar Alterações";
+      document.getElementById("btn-cancelar-edicao-cliente").classList.remove("hidden");
+      document.getElementById("form-cliente").scrollIntoView({ behavior: "smooth" });
+    };
 
     document.getElementById("form-cliente").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await sb.from("clients").insert({
+      const editId = document.getElementById("cli-edit-id").value;
+      const payload = {
         nome: document.getElementById("cli-nome").value.trim(),
-        whatsapp: document.getElementById("cli-whatsapp").value.trim(),
-        cpf: document.getElementById("cli-cpf").value.trim(),
-        tamanho: document.getElementById("cli-tamanho").value.trim(),
-        bairro: document.getElementById("cli-bairro").value.trim()
-      });
-      e.target.reset();
+        whatsapp: document.getElementById("cli-whatsapp").value.trim() || null,
+        cpf: document.getElementById("cli-cpf").value.trim() || null,
+        tamanho: document.getElementById("cli-tamanho").value.trim() || null,
+        bairro: document.getElementById("cli-bairro").value.trim() || null,
+        observacoes: document.getElementById("cli-obs").value.trim() || null
+      };
+
+      const res = editId
+        ? await sb.from("clients").update({ ...payload, updated_at: new Date().toISOString() }).eq("id", editId)
+        : await sb.from("clients").insert(payload);
+
+      if (res.error) return showToast("Erro ao salvar cliente: " + res.error.message, "erro");
+
+      resetFormCliente();
       await carregarDados(currentProfile.role === "admin");
+      showToast(editId ? "Cliente atualizado!" : "Cliente cadastrado!");
     });
+
+    // CONTRATOS: CRIAR E IMPRIMIR
+    document.getElementById("form-contrato").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const total = toCentavos(document.getElementById("ctr-total").value);
+      const sinal = toCentavos(document.getElementById("ctr-sinal").value);
+      const itensTexto = document.getElementById("ctr-itens").value.trim();
+
+      const payload = {
+        contratante: {
+          nome: document.getElementById("ctr-nome").value.trim(),
+          whatsapp: document.getElementById("ctr-whatsapp").value.trim(),
+          documento_endereco: document.getElementById("ctr-doc").value.trim()
+        },
+        itens: [{ descricao: itensTexto }],
+        total_centavos: total,
+        sinal_centavos: sinal,
+        restante_centavos: Math.max(0, total - sinal),
+        forma_pagamento: document.getElementById("ctr-pagamento").value,
+        data_entrega: document.getElementById("ctr-entrega").value || null,
+        data_devolucao: document.getElementById("ctr-devolucao").value || null
+      };
+
+      const { data, error } = await sb.from("contracts").insert(payload).select().single();
+      if (error) return showToast("Erro ao salvar contrato: " + error.message, "erro");
+
+      e.target.reset();
+      await carregarDados(true);
+      showToast("Contrato salvo!");
+      if (data) abrirJanelaImpressaoContrato(data);
+    });
+
+    window.imprimirContrato = (id) => {
+      const ct = cacheContratos.find((item) => item.id === id);
+      if (!ct) return showToast("Contrato não encontrado.", "erro");
+      abrirJanelaImpressaoContrato(ct);
+    };
+
+    function abrirJanelaImpressaoContrato(ct) {
+      const win = window.open("", "_blank", "width=820,height=900");
+      if (!win) return showToast("Permita pop-ups para imprimir o contrato.", "erro");
+
+      const c = ct.contratante || {};
+      const itensLista = Array.isArray(ct.itens) && ct.itens.length
+        ? ct.itens.map((i) => typeof i === "string" ? i : (i.descricao || i.nome || JSON.stringify(i))).join("; ")
+        : "-";
+
+      win.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contrato — Boutique Doublê</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #1f1c18; margin: 32px; line-height: 1.45; font-size: 13px; }
+    h1 { text-align: center; margin: 0 0 4px; font-size: 20px; letter-spacing: 1px; }
+    .sub { text-align: center; color: #555; font-size: 12px; margin-bottom: 20px; }
+    .box { border: 1px solid #ccc; padding: 12px; border-radius: 6px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+    .clauses p { margin: 6px 0; text-align: justify; }
+    .signs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 44px; text-align: center; }
+    .line { border-top: 1px solid #333; padding-top: 6px; font-size: 12px; }
+    @media print { .no-print { display: none; } body { margin: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="margin-bottom:16px;text-align:right;">
+    <button onclick="window.print()" style="padding:8px 16px;cursor:pointer;">Imprimir / Salvar PDF</button>
+  </div>
+  <h1>DOUBLÊ — ALUGUEL DE TRAJES FINOS</h1>
+  <div class="sub">Tv. Padre Eutíquio, 1398 — Batista Campos, Belém - PA • WhatsApp: (91) 99147-1680 • @BOUTIQUEDOUBLE</div>
+
+  <div class="box grid">
+    <div><strong>Contratante:</strong> ${escapeHtml(c.nome || c.nome_completo || "-")}</div>
+    <div><strong>Telefone / WhatsApp:</strong> ${escapeHtml(c.whatsapp || "-")}</div>
+    <div style="grid-column: span 2;"><strong>CPF / RG / Endereço:</strong> ${escapeHtml(c.documento_endereco || c.cpf || "-")}</div>
+  </div>
+
+  <div class="box grid">
+    <div style="grid-column: span 2;"><strong>Peças / Acessórios:</strong> ${escapeHtml(itensLista)}</div>
+    <div><strong>Valor Total:</strong> ${escapeHtml(formatBRL(ct.total_centavos))}</div>
+    <div><strong>Sinal Pago:</strong> ${escapeHtml(formatBRL(ct.sinal_centavos))} • <strong>Restante:</strong> ${escapeHtml(formatBRL(ct.restante_centavos))}</div>
+    <div><strong>Pagamento:</strong> ${escapeHtml(ct.forma_pagamento || "-")}</div>
+    <div><strong>Entrega:</strong> ${escapeHtml(formatDateBR(ct.data_entrega))} • <strong>Devolução:</strong> ${escapeHtml(formatDateBR(ct.data_devolucao))}</div>
+  </div>
+
+  <div class="clauses">
+    <p><strong>Cláusula I:</strong> Este contrato tem como objeto o aluguel de trajes e acessórios finos.</p>
+    <p><strong>Cláusula II:</strong> O contratante responsabiliza-se a entregar o objeto deste contrato em perfeito estado de conservação como lhe foi entregue, sem manchas, perdas, rasgos ou furos.</p>
+    <p><strong>Cláusula III:</strong> Caso ocorra o descumprimento da Cláusula II, o contratante fica responsável pelo pagamento do valor venal da peça.</p>
+    <p><strong>Cláusula IV:</strong> A cada dia de atraso da data marcada para devolução do objeto deste contrato, fica o contratante obrigado a pagar 50% por dia de atraso.</p>
+    <p><strong>Cláusula V:</strong> O contratante, ao assinar o presente contrato, fica incumbido de depositar para o contratado a importância de 50% do valor total destinado ao aluguel do objeto deste contrato, ficando o referido sinal para efeito de reserva, lavagem, ajustes e demais serviços necessários para a plena utilização do contratante em dia e hora devidamente estipulados no presente contrato.</p>
+    <p><strong>Cláusula VI:</strong> A troca do objeto deste contrato só pode ser realizada por outro traje ou acessório, sendo-lhe restituído o percentual aplicável do depósito feito, ficando ciente de que pagará o valor total do novo traje ou acessório.</p>
+    <p><strong>Cláusula VII:</strong> Fica o contratante ciente de que no momento de receber o traje pagará os 50% restantes, efetuando assim a quitação do aluguel.</p>
+    <p><strong>Cláusula VIII:</strong> Não fazemos devolução de sinal conforme as condições de preparação dos trajes e acessórios; o contratante, estando ciente do dia e hora de recebimento do traje ou acessório, perderá o direito de troca por outro, como também o direito à devolução do sinal será tido como desistência, perdendo o direito sobre o aluguel.</p>
+    <p><strong>Cláusula IX:</strong> O traje ou acessório será entregue pelo contratado e devolvido pelo contratante nas datas estipuladas, em horário comercial (segunda a sexta-feira das 08:00 às 19:00 e aos sábados das 08:00 às 14:00; retirada de trajes: seg. a sex. das 16:00 às 19:00 e sáb. das 12:00 às 14:00). Estando o contratante de acordo com as cláusulas acima citadas, assina o presente contrato.</p>
+  </div>
+
+  <p style="margin-top:20px;">Belém, ${escapeHtml(new Date().toLocaleDateString("pt-BR"))}.</p>
+  <div class="signs">
+    <div class="line">Assinatura do Contratante</div>
+    <div class="line">Assinatura do Contratado (Doublê)</div>
+  </div>
+</body>
+</html>`);
+      win.document.close();
+    }
 
     document.getElementById("form-preco").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await sb.from("price_items").insert({
+      const { error } = await sb.from("price_items").insert({
         nome: document.getElementById("preco-nome").value.trim(),
         valor_centavos: toCentavos(document.getElementById("preco-valor").value)
       });
+      if (error) return showToast("Erro ao adicionar preço: " + error.message, "erro");
       e.target.reset();
       await carregarDados(true);
+      showToast("Preço adicionado!");
     });
 
     document.getElementById("form-receber").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await sb.from("receivables").insert({
+      const { error } = await sb.from("receivables").insert({
         descricao: document.getElementById("rec-desc").value.trim(),
         valor_centavos: toCentavos(document.getElementById("rec-valor").value),
         vencimento: document.getElementById("rec-venc").value || null
       });
+      if (error) return showToast("Erro ao lançar recebimento: " + error.message, "erro");
       e.target.reset();
       await carregarDados(true);
+      showToast("Recebimento lançado!");
     });
 
     document.getElementById("form-pagar").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await sb.from("payables").insert({
+      const { error } = await sb.from("payables").insert({
         descricao: document.getElementById("pag-desc").value.trim(),
         valor_centavos: toCentavos(document.getElementById("pag-valor").value),
         vencimento: document.getElementById("pag-venc").value || null
       });
+      if (error) return showToast("Erro ao lançar despesa: " + error.message, "erro");
       e.target.reset();
       await carregarDados(true);
+      showToast("Despesa lançada!");
     });
 
     document.getElementById("form-pagamento-func").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await sb.from("employee_payments").insert({
+      const { error } = await sb.from("employee_payments").insert({
         funcionario: document.getElementById("func-nome").value.trim(),
         valor_centavos: toCentavos(document.getElementById("func-valor").value),
         data: document.getElementById("func-data").value || null,
-        descricao: document.getElementById("func-desc").value.trim()
+        descricao: document.getElementById("func-desc").value.trim() || null
       });
+      if (error) return showToast("Erro ao salvar pagamento: " + error.message, "erro");
       e.target.reset();
       await carregarDados(true);
+      showToast("Pagamento salvo!");
     });
 
     // AÇÕES AUXILIARES
     window.atualizarStatusAluguel = async (id, status) => {
-      await sb.from("rentals").update({ status }).eq("id", id);
+      const { error } = await sb.from("rentals").update({ status, updated_at: new Date().toISOString() }).eq("id", id);
+      if (error) return showToast("Erro ao atualizar status: " + error.message, "erro");
       await carregarDados(currentProfile.role === "admin");
+      showToast("Status atualizado para " + status + ".");
     };
 
     window.marcarAtendido = async (tabela, id) => {
-      await sb.from(tabela).update({ status: "atendido" }).eq("id", id);
+      const { error } = await sb.from(tabela).update({ status: "atendido" }).eq("id", id);
+      if (error) return showToast("Erro ao atualizar pedido: " + error.message, "erro");
       await carregarDados(true);
+      showToast("Marcado como atendido!");
     };
 
     window.quitarConta = async (tabela, id, novoStatus) => {
-      await sb.from(tabela).update({ status: novoStatus }).eq("id", id);
+      const { error } = await sb.from(tabela).update({ status: novoStatus }).eq("id", id);
+      if (error) return showToast("Erro ao atualizar conta: " + error.message, "erro");
       await carregarDados(true);
+      showToast("Conta atualizada!");
     };
 
     window.deletarRegistro = async (tabela, id) => {
       if (!confirm("Deseja realmente excluir este registro?")) return;
-      await sb.from(tabela).delete().eq("id", id);
+      const { error } = await sb.from(tabela).delete().eq("id", id);
+      if (error) return showToast("Erro ao excluir: " + error.message, "erro");
       await carregarDados(true);
+      showToast("Registro excluído.");
     };
 
     iniciarSessao();
