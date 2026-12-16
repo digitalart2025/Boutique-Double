@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#171310">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:image:alt" content="Modelo em jardim com vestido de noiva branco ombro a ombro — Doublê Aluguel de Trajes Finos e Eventos">
-<link rel="preload" as="video" href="asset-002.mp4" type="video/mp4">
-<link rel="preload" as="image" href="asset-003.jpg">
+<link rel="preload" as="video" href="video-apresentacao-double-23s.mp4" type="video/mp4">
+<link rel="preload" as="image" href="video-apresentacao-double-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -192,20 +192,6 @@ section{padding:84px 0}
 .booking .checklist li b{color:#e8cf9f !important}
 .booking .checklist li::before{background:var(--gold);color:#171310}
 .eyebrow{font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:30px;color:var(--gold-dark);line-height:1.1}
-/* card de horário: mesma escala dos cards da página, alinhado à coluna do
-   agendamento; a imagem (1280×1600) entra na proporção nativa 4/5, preenchendo
-   o card inteiro sem distorção, sem corte e sem sobras */
-.hours-card{width:min(100%,360px);margin:28px 0 10px}
-.hours-card a{display:block;border:1px solid rgba(203,178,135,.55);border-radius:3px;overflow:hidden;line-height:0;background:#100d0a;box-shadow:12px 12px 0 rgba(203,178,135,.16);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
-.hours-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;display:block}
-.hours-card a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
-@media(hover:hover) and (pointer:fine){
-  .hours-card a:hover{transform:translateY(-3px);border-color:rgba(203,178,135,.85);box-shadow:14px 15px 0 rgba(203,178,135,.2)}
-}
-@media(prefers-reduced-motion:reduce){.hours-card a{transition:none}.hours-card a:hover{transform:none}}
-/* coluna única: o card centraliza na largura da seção, sem esticar */
-@media(max-width:900px){.hours-card{width:min(100%,340px);margin-left:auto;margin-right:auto}}
-@media(max-width:700px){.hours-card{width:min(100%,300px);margin-top:24px}.hours-card a{box-shadow:9px 9px 0 rgba(203,178,135,.16)}}
 .form{display:grid;gap:12px;align-content:start}
 .form .btn-submit{justify-self:center;padding:13px 24px;margin-top:4px;font-size:12.5px;line-height:1.2;white-space:nowrap;min-height:44px;max-width:100%}
 .form label{font-size:13px;font-weight:700;letter-spacing:.04em}
@@ -284,17 +270,22 @@ section{padding:84px 0}
 }
 
 /* FOOTER */
-footer{border-top:1px solid var(--gold);padding:44px 0 0;margin-top:0;background:#0d0b09;color:#e6dbc4}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-bottom:30px}
+footer{border-top:1px solid var(--gold);padding:34px 0 0;margin-top:0;background:#0d0b09;color:#e6dbc4}
+.foot-slim{display:flex;justify-content:center;align-items:center;text-align:center;gap:6px 24px;padding-bottom:24px}
+footer .logo{justify-content:center;margin:0 auto}
+footer .logo>span{text-align:left}
+.foot-links{grid-column:2;grid-row:2}
 footer .logo b{color:#f5efe3}
 footer .logo span{color:var(--gold-soft)}
-.foot-brand p{color:#c9b992;line-height:1.65;font-size:14.5px;margin:12px 0 0;max-width:300px}
-.foot h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin:6px 0 12px;font-weight:700}
-.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;color:#c9b992;font-size:14.5px;line-height:1.55}
-.foot ul a{text-decoration:none}
-.foot ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.foot-bottom{border-top:1px solid rgba(211,191,156,.3);padding:16px 0 calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));display:flex;justify-content:space-between;align-items:center;gap:6px 18px;flex-wrap:wrap;color:#b3a37f;font-size:13px}
-.foot-admin{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 4px;margin:-8px 0;color:#c9b992;text-decoration:none;font-weight:600}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 28px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;color:#e6dbc4;text-decoration:none;font-weight:600;font-size:14px}
+.foot-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot-bottom{border-top:1px solid rgba(211,191,156,.3);padding:14px 0 calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));color:#b3a37f;font-size:13px;text-align:center}
+.foot-admin{gap:6px;color:#c9b992}
+@media(max-width:700px){
+  .foot-slim{gap:8px 16px}
+  .foot-links{gap:0 24px}
+}
 .foot-admin svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .foot-admin:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .nav-links a.nav-admin{color:var(--muted);display:inline-flex;align-items:center;gap:5px}
@@ -325,7 +316,6 @@ footer .logo span{color:var(--gold-soft)}
   .grid{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
   .included,.booking,.cad-wrap,.flyers,.loc{grid-template-columns:1fr}
-  .foot{grid-template-columns:1fr 1fr}
   .flyer-photo img{height:auto}
   .logo b{font-size:22px}
   .logo span{font-size:10px}
@@ -346,8 +336,6 @@ footer .logo span{color:var(--gold-soft)}
   .faq summary{min-height:44px}
   .linkbtn{display:inline-flex;align-items:center;min-height:44px}
   .map-credit{padding:14px 12px}
-  .foot ul{gap:2px}
-  .foot ul a{display:inline-block;padding:11px 0}
   .modal-box img{height:340px}
 }
 @media(max-width:560px){
@@ -367,7 +355,6 @@ footer .logo span{color:var(--gold-soft)}
   .logo-mark{width:38px;height:38px;font-size:19px}
   .logo-img{width:38px;height:38px}
   .logo b{font-size:20px}
-  .foot{grid-template-columns:1fr}
   section{padding:56px 0}
   .hero h1{font-size:29px}
 }
@@ -857,9 +844,7 @@ section{padding:80px 0}
 .loc-info h3{font-size:20px;letter-spacing:.05em}
 .loc-ico{background:transparent;border:1px solid var(--gold-soft)}
 .loc-btns .btn{padding:12px 10px;font-size:11px}
-footer{background:var(--plum-dark);padding:56px 0 0}
-.foot{gap:36px}
-.foot h4{font-size:11px;letter-spacing:.2em}
+footer{background:var(--plum-dark)}
 .foot-bottom{color:#a08d68}
 
 /* modal do detalhe da foto */
@@ -869,6 +854,7 @@ footer{background:var(--plum-dark);padding:56px 0 0}
 .modal-body{padding:26px 30px 30px}
 .modal-body h3{font-size:34px;font-weight:600}
 .modal-body .close{padding:10px 16px;min-height:44px}
+
 
 /* tablet */
 @media(max-width:1024px){
@@ -962,7 +948,6 @@ footer{background:var(--plum-dark);padding:56px 0 0}
   .loc-info{padding:22px 18px}
   .loc-btns{gap:8px}
   .loc-btns .btn{padding:11px 6px;font-size:10.5px;letter-spacing:.06em}
-  .foot{gap:24px}
   .modal{padding:10px}
   .modal-box img{height:300px}
   .modal-body{padding:20px}
@@ -983,20 +968,29 @@ footer{background:var(--plum-dark);padding:56px 0 0}
   .btn:hover,.card:hover,.offer:hover{transform:none}
 }
 
-/* ===== ABERTURA COM VÍDEO — vídeo em tela inteira por 15 segundos;
-   ao terminar o tempo, transição profissional: o vídeo encolhe até o
-   seu lugar no topo da página enquanto o conteúdo entra em cascata ===== */
+/* ===== ABERTURA COM VÍDEO — vídeo em tela inteira por 10 segundos;
+   depois a página carrega com transição profissional: o vídeo encolhe
+   até o seu lugar no topo da página, sem parar, e continua passando
+   enquanto o conteúdo entra em cascata ===== */
 .intro-brand,.intro-actions,.intro-wait-msg{display:none}
 .hero-video{position:relative}
+/* botão de som do vídeo: a música começa no primeiro toque do cliente
+   (navegadores bloqueiam autoplay com som); o botão liga e desliga */
+.sound-btn{position:absolute;right:14px;bottom:14px;z-index:6;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(211,191,156,.85);background:rgba(16,13,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f7f0df;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.sound-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sound-btn .sound-waves{opacity:.35}
+.sound-btn[aria-pressed="true"] .sound-waves{opacity:1}
+html.intro-wait .sound-btn{bottom:auto;top:calc(128px + env(safe-area-inset-top,0px));right:16px}
+@media(max-width:560px){.sound-btn{padding:9px 13px;font-size:10px}html.intro-wait .sound-btn{top:calc(118px + env(safe-area-inset-top,0px))}}
 /* Mensagem sobre o vídeo de abertura, junto ao botão "Entrar na loja" */
 html.intro-wait .intro-wait-msg{display:block;position:absolute;left:50%;bottom:16px;z-index:2;width:max-content;max-width:calc(100% - 28px);margin:0;padding:9px 22px 11px;transform:translateX(-50%);background:rgba(16,13,10,.8);border:1px solid rgba(211,191,156,.85);border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f7f0df;font-family:"Cormorant Garamond",serif;font-size:clamp(17px,2.4vw,22px);font-style:italic;font-weight:600;line-height:1.25;letter-spacing:.02em;text-align:center;pointer-events:none;animation:introWaitMsgIn .6s ease both}
 html.intro-wait .intro-wait-msg strong{color:var(--gold-soft);font-weight:700}
 @keyframes introWaitMsgIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
-/* linha dourada de progresso dos 15 segundos, na base do vídeo */
+/* linha dourada de progresso dos 10 segundos de abertura, na base do vídeo */
 .intro-progress{display:none}
 html.intro-wait .intro-progress{display:block;position:absolute;left:0;right:0;bottom:0;height:3px;z-index:5;background:rgba(220,201,163,.18)}
 .intro-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-soft));transform:scaleX(0);transform-origin:left center}
-html.intro-wait .hero-video-wrap.progress-running .intro-progress span{animation:introProgress 15s linear forwards}
+html.intro-wait .hero-video-wrap.progress-running .intro-progress span{animation:introProgress var(--intro-dur,10s) linear forwards}
 @keyframes introProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .intro-play{display:none;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:rgba(12,9,6,.38);border:0;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#f7f0df;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .intro-play .intro-play-circle{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:1px solid rgba(220,201,163,.9);background:rgba(18,15,11,.72);font-size:26px;letter-spacing:0;padding-left:5px}
@@ -1008,8 +1002,9 @@ html.intro-wait .mobile-bar,html.intro-wait .wa-float,html.intro-wait .modal{dis
 html.intro-wait .hero{min-height:100svh;padding:0;background:#000}
 html.intro-wait .hero::before{display:none}
 /* abertura em tela inteira: o vídeo cobre toda a viewport durante os
-   15 segundos, com marca, mensagem e botões sobre ele; ao acabar o
-   tempo, ele encolhe com transição suave até o topo da página */
+   10 segundos de abertura, com marca, mensagem e botões sobre ele;
+   depois a página carrega e ele encolhe com transição suave até o
+   topo da página, continuando a passar sem interrupção */
 html.intro-wait .hero-video-wrap{position:fixed;inset:0;z-index:60;width:100%;max-width:none;height:100svh;margin:0;padding:0;background:#000}
 html.intro-wait .hero-video{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;background:#000}
 html.intro-wait .hero-video::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,6,.55),transparent 26%,transparent 58%,rgba(10,8,6,.72))}
@@ -1023,7 +1018,7 @@ html.intro-wait .intro-actions .intro-skip{background:rgba(16,13,10,.55);backdro
 html.intro-wait .intro-skip,html.intro-wait .intro-skip:hover:hover{background:rgba(220,201,163,.14);color:#f0e8d8}
 
 /* ===== TRANSIÇÃO DE SAÍDA DA ABERTURA =====
-   Ao terminar os 15 segundos (ou ao tocar em "Entrar na loja"), a marca,
+   Ao completar 10 segundos (ou ao tocar em "Entrar na loja"), a marca,
    a mensagem e os botões desvanecem primeiro; o vídeo em tela inteira
    encolhe suavemente até o seu lugar no topo da página (a posição e o
    tamanho são animados pelo script de abertura), ganhando cantos
@@ -1060,6 +1055,85 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
   html.intro-leaving .hero-video::after{animation:none}
 }
 
+/* ===== ENCERRAMENTO PREMIUM DO VÍDEO — destaque ao logo com luz dourada =====
+   Nos últimos 5 segundos do vídeo (e de cada volta dele), o logo BD surge
+   no centro e fica até o final, enquanto a imagem de fundo continua
+   visível, mas esfumaçada: desfoque forte, véu de fumaça quente por cima
+   e vinheta suave nas bordas, para o logo da loja se destacar. Halo
+   dourado pulsante, raios de luz, brilho no medalhão e faíscas completam. */
+.logo-finale{position:absolute;inset:0;z-index:2;display:grid;place-items:center;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s linear 1s,padding-bottom 1.15s ease,backdrop-filter 1.2s ease,-webkit-backdrop-filter 1.2s ease;background:radial-gradient(ellipse 92% 82% at 50% 46%,rgba(38,29,18,.34) 0%,rgba(22,16,10,.52) 58%,rgba(10,7,4,.72) 100%);backdrop-filter:blur(0px) brightness(1) saturate(1);-webkit-backdrop-filter:blur(0px) brightness(1) saturate(1)}
+.hero-video video{transition:filter 1.2s ease,transform 1.2s ease}
+.hero-video-wrap.finale-on .hero-video video{filter:blur(16px) brightness(.66) saturate(.78);transform:scale(1.08)}
+.logo-finale.show{opacity:1;visibility:visible;transition:opacity 1s ease,padding-bottom 1.15s ease,backdrop-filter 1.2s ease,-webkit-backdrop-filter 1.2s ease;backdrop-filter:blur(18px) brightness(.72) saturate(.82);-webkit-backdrop-filter:blur(18px) brightness(.72) saturate(.82)}
+/* véu de fumaça que deriva devagar sobre a imagem desfocada */
+.logo-finale::before{content:"";position:absolute;inset:-18%;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(ellipse 46% 34% at 28% 68%,rgba(245,236,218,.20),transparent 70%),radial-gradient(ellipse 52% 38% at 74% 30%,rgba(232,214,178,.16),transparent 70%),radial-gradient(ellipse 60% 42% at 52% 88%,rgba(210,190,155,.14),transparent 72%);filter:blur(26px)}
+.logo-finale.show::before{animation:lfSmoke 5s ease-in-out both}
+@keyframes lfSmoke{from{opacity:0;transform:translate3d(-2.5%,1.5%,0) scale(1.04)}35%{opacity:1}to{opacity:.92;transform:translate3d(2.5%,-1.5%,0) scale(1.1)}}
+.lf-rays{position:absolute;left:50%;top:44%;width:min(920px,170%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(236,214,166,.10) 0deg 4deg,transparent 4deg 13deg);-webkit-mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 42%,transparent 68%);mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 42%,transparent 68%);opacity:0}
+.logo-finale.show .lf-rays{animation:lfRaysIn 1.6s ease .15s both,lfRaysSpin 46s linear infinite}
+@keyframes lfRaysIn{from{opacity:0}to{opacity:1}}
+@keyframes lfRaysSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.lf-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+.lf-medal{position:relative;width:clamp(96px,17vw,196px);transition:width 1.15s cubic-bezier(.22,1,.36,1);aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid #d9bd85;box-shadow:0 0 0 5px rgba(16,12,7,.55),0 0 0 6px rgba(217,189,133,.65),0 0 42px 8px rgba(217,180,105,.55),0 0 110px 26px rgba(190,150,80,.34),0 22px 44px rgba(0,0,0,.6)}
+.lf-medal img{width:100%;height:100%;object-fit:cover}
+.lf-medal::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 26px rgba(0,0,0,.5),inset 0 2px 10px rgba(255,240,205,.35)}
+.lf-shine{position:absolute;top:-25%;bottom:-25%;left:0;width:46%;background:linear-gradient(100deg,transparent,rgba(255,246,220,.0) 18%,rgba(255,246,220,.75) 50%,rgba(255,246,220,0) 82%,transparent);transform:translateX(-160%) skewX(-18deg);pointer-events:none}
+.logo-finale.show .lf-medal{animation:lfMedalIn 1.5s cubic-bezier(.22,1,.36,1) both,lfGlow 2.6s ease-in-out 1.5s infinite alternate}
+.logo-finale.show .lf-shine{animation:lfShine 3.4s ease-in-out 1.1s infinite}
+@keyframes lfMedalIn{from{opacity:0;transform:scale(.8) translateY(14px);filter:brightness(.6)}55%{opacity:1;filter:brightness(1.22)}to{opacity:1;transform:scale(1) translateY(0);filter:brightness(1)}}
+@keyframes lfGlow{from{box-shadow:0 0 0 5px rgba(16,12,7,.55),0 0 0 6px rgba(217,189,133,.65),0 0 34px 6px rgba(217,180,105,.45),0 0 88px 20px rgba(190,150,80,.26),0 22px 44px rgba(0,0,0,.6)}to{box-shadow:0 0 0 5px rgba(16,12,7,.55),0 0 0 6px rgba(240,214,160,.95),0 0 56px 14px rgba(232,196,118,.72),0 0 140px 38px rgba(205,165,90,.42),0 22px 44px rgba(0,0,0,.6)}}
+@keyframes lfShine{0%{transform:translateX(-170%) skewX(-18deg)}38%,100%{transform:translateX(320%) skewX(-18deg)}}
+.lf-name{margin:18px 0 0;transition:font-size 1.15s cubic-bezier(.22,1,.36,1),margin-top 1.15s ease;font-family:"Great Vibes","Cormorant Garamond",cursive;font-weight:400;font-size:clamp(40px,6.8vw,78px);line-height:1.12;background:linear-gradient(100deg,#c49a5b 0%,#f0d9a8 28%,#fffbe9 50%,#f0d9a8 72%,#c49a5b 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 16px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(217,180,105,.35))}
+.logo-finale.show .lf-name{animation:lfRise 1s cubic-bezier(.22,1,.36,1) .3s both,lfShimmer 3.6s ease-in-out 1.4s infinite}
+@keyframes lfShimmer{0%,100%{background-position:115% 0}50%{background-position:-15% 0}}
+.lf-line{display:flex;align-items:center;gap:10px;margin-top:12px;width:min(420px,72vw)}
+.lf-line::before,.lf-line::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d9bd85)}
+.lf-line::after{background:linear-gradient(90deg,#d9bd85,transparent)}
+.lf-line i{width:7px;height:7px;flex:none;background:#e8cf9f;transform:rotate(45deg);box-shadow:0 0 12px 2px rgba(232,207,159,.8)}
+.logo-finale.show .lf-line{animation:lfLineIn 1s cubic-bezier(.22,1,.36,1) .6s both}
+@keyframes lfLineIn{from{opacity:0;transform:scaleX(.25)}to{opacity:1;transform:scaleX(1)}}
+.lf-sub{margin:13px 0 0;font-size:clamp(9.5px,1.35vw,12.5px);font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#ecdcba;text-shadow:0 2px 12px rgba(0,0,0,.8);padding-left:.34em}
+.logo-finale.show .lf-sub{animation:lfRise 1s cubic-bezier(.22,1,.36,1) .78s both}
+@keyframes lfRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.lf-sparkles{position:absolute;inset:0;z-index:1;pointer-events:none}
+.lf-sparkles i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff3d6;box-shadow:0 0 10px 3px rgba(240,214,150,.85);opacity:0}
+.lf-sparkles i:nth-child(1){left:24%;top:26%}.lf-sparkles i:nth-child(2){left:71%;top:22%;width:4px;height:4px}
+.lf-sparkles i:nth-child(3){left:80%;top:48%}.lf-sparkles i:nth-child(4){left:17%;top:55%;width:4px;height:4px}
+.lf-sparkles i:nth-child(5){left:33%;top:14%;width:3px;height:3px}.lf-sparkles i:nth-child(6){left:62%;top:70%}
+.lf-sparkles i:nth-child(7){left:38%;top:78%;width:4px;height:4px}.lf-sparkles i:nth-child(8){left:86%;top:72%;width:3px;height:3px}
+.lf-sparkles i:nth-child(9){left:11%;top:34%;width:3px;height:3px}.lf-sparkles i:nth-child(10){left:56%;top:12%;width:4px;height:4px}
+.logo-finale.show .lf-sparkles i{animation:lfTwinkle 2.2s ease-in-out infinite alternate}
+.logo-finale.show .lf-sparkles i:nth-child(2n){animation-duration:2.9s;animation-delay:.5s}
+.logo-finale.show .lf-sparkles i:nth-child(3n){animation-duration:1.8s;animation-delay:1s}
+.logo-finale.show .lf-sparkles i:nth-child(4n){animation-delay:.25s}
+@keyframes lfTwinkle{from{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(1.25)}to{opacity:.25;transform:scale(.7)}}
+/* na abertura em tela inteira o logo ganha ainda mais destaque: medalhão
+   bem maior, com respiro embaixo para o botão "Entrar na loja" */
+html.intro-wait .logo-finale{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html.intro-wait .lf-medal,html.intro-leaving .lf-medal{width:clamp(185px,40vmin,330px)}
+html.intro-wait .lf-name,html.intro-leaving .lf-name{font-size:clamp(56px,11vmin,104px);margin-top:22px}
+html.intro-wait .lf-sub,html.intro-leaving .lf-sub{font-size:clamp(11px,2.1vmin,14px)}
+/* aparelho deitado (tela baixa): logo proporcional, sem cobrir o botão */
+@media(max-height:500px){html.intro-wait .lf-medal,html.intro-leaving .lf-medal{width:min(34vmin,190px)}html.intro-wait .lf-name,html.intro-leaving .lf-name{font-size:min(9vmin,54px);margin-top:10px}}
+/* durante a transição de saída o logo mantém o tamanho grande; já na
+   página, ele aparece nos últimos 5 segundos de cada volta do vídeo,
+   sobre o fundo esfumaçado, e fica até o final; só sai quando a
+   volta recomeça */
+html.intro-leaving .logo-finale{transition:opacity .9s ease,visibility 0s linear .9s,padding-bottom 1.15s ease}
+/* durante o encerramento, a marca do topo e o aviso de espera saem de cena */
+html.intro-wait .intro-brand,html.intro-wait .intro-wait-msg{transition:opacity .7s ease}
+html.intro-wait .hero-video-wrap.finale-on .intro-brand,html.intro-wait .hero-video-wrap.finale-on .intro-wait-msg{opacity:0;animation:none}
+@media(max-width:560px){
+  .lf-name{margin-top:12px}.lf-line{margin-top:9px}.lf-sub{margin-top:10px;letter-spacing:.26em;padding-left:.26em}
+}
+@media(prefers-reduced-motion:reduce){
+  .logo-finale.show .lf-rays,.logo-finale.show .lf-medal,.logo-finale.show .lf-shine,
+  .logo-finale.show .lf-name,.logo-finale.show .lf-line,.logo-finale.show .lf-sub,
+  .logo-finale.show .lf-sparkles i,.logo-finale.show::before{animation:none}
+  .logo-finale.show::before{opacity:.9}
+  .lf-sparkles i{opacity:.7}
+}
+
 /* ===== AGENDAMENTO BÁSICO NO SITE + CADASTRO COMPLETO NA LOJA =====
    O site pede só o essencial para marcar a prova. Documentos, endereço,
    peças, valores e o contrato são preenchidos pela loja no painel/admin
@@ -1075,7 +1149,6 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
 .booking-journey .j-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;line-height:1;color:var(--gold-soft)}
 .booking-journey b{display:block;color:#f7f0df;font-size:15px;margin:0 0 3px}
 .booking-journey span{color:#cdbfa4;font-size:14px;line-height:1.6}
-.booking .hours-card{width:min(100%,300px);margin:4px 0 18px}
 .booking-tips{margin-top:6px}
 .book-card{background:#fffdf8;color:var(--ink);border:1px solid rgba(203,178,135,.65);border-radius:4px;padding:30px;box-shadow:14px 14px 0 rgba(203,178,135,.16);min-width:0}
 .book-card-head{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid #e7dcc4}
@@ -1084,7 +1157,10 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
 .book-card .form{gap:14px}
 .book-card .form label{color:var(--ink)}
 .book-card .form label .opt{color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:none}
-.book-card .form input,.book-card .form select,.book-card .form textarea{background:#fff;border-color:#d8cbb2;min-height:50px}
+.book-card .form input,.book-card .form select,.book-card .form textarea{display:block;min-width:0;background:#fff;border-color:#d8cbb2;min-height:50px}
+.book-card .form input,.book-card .form select{height:50px}
+.book-card .form label{min-width:0}
+.book-card .form-row{align-items:end}
 .book-card .form textarea{min-height:78px}
 .book-card .form .btn-submit{width:100%;justify-self:stretch;padding:15px 18px;font-size:12px;white-space:normal}
 .book-card .privacy-note{color:var(--muted)}
@@ -1093,7 +1169,6 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
 .book-card .book-next b{color:var(--ink)}
 @media(max-width:900px){
   .booking{grid-template-columns:1fr;gap:30px;padding:34px 26px}
-  .booking .hours-card{margin-left:auto;margin-right:auto}
 }
 @media(max-width:700px){
   .booking{padding:26px 16px;gap:26px}
@@ -1101,18 +1176,20 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
   .booking-journey .j-num{font-size:26px}
   .book-card{padding:22px 16px;box-shadow:8px 8px 0 rgba(203,178,135,.16)}
   .book-card-head h3{font-size:26px}
-  .booking .hours-card{width:min(100%,260px)}
 }
 </style>
 <script>
-/* Abertura: segura o restante da página até o vídeo de apresentação tocar
-   por 15 segundos. Só link direto para uma seção pula a abertura; o vídeo
-   abre automaticamente em qualquer aparelho (a transição de saída é que
-   respeita o movimento reduzido). Ao revelar, o vídeo em tela inteira
-   encolhe suavemente até o seu lugar no topo da página enquanto o
-   conteúdo entra em cascata. O temporizador de segurança garante a
-   exibição mesmo se algo falhar no caminho; ele é desligado quando o
-   vídeo começa a tocar e o temporizador dos 15 segundos assume. */
+/* Abertura: segura o restante da página por 10 segundos enquanto o
+   vídeo de apresentação passa em tela inteira, sem interação do
+   cliente. Depois disso a página carrega e o vídeo continua passando
+   no seu lugar no topo, sem parar nem recomeçar. Só link direto para
+   uma seção pula a abertura; o vídeo abre automaticamente em qualquer
+   aparelho (a transição de saída é que respeita o movimento
+   reduzido). Ao revelar, o vídeo em tela inteira encolhe suavemente
+   até o topo da página enquanto o conteúdo entra em cascata. O
+   temporizador de segurança garante a exibição mesmo se algo falhar
+   no caminho; ele é desligado quando o vídeo começa a tocar e o
+   prazo de 10 segundos assume a abertura da página. */
 (function(){
   var hash=window.location.hash;
   if(hash&&hash!=='#topo') return;
@@ -1184,7 +1261,7 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
     });
     setTimeout(finish,1300);
   };
-  window.__introSafety=setTimeout(window.__revealIntro,20000);
+  window.__introSafety=setTimeout(window.__revealIntro,12000);
 })();
 </script>
 </head>
@@ -1213,9 +1290,20 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
   <div class="hero-video-wrap">
     <p class="intro-brand" aria-hidden="true">Boutique Doublê</p>
     <div class="hero-video" id="apresentacao">
-      <video id="introVideo" src="asset-002.mp4" poster="asset-003.jpg" autoplay muted defaultmuted loop playsinline webkit-playsinline preload="auto" aria-label="Vídeo de apresentação da Doublê Aluguel de Trajes Finos e Eventos (Boutique Doublê): fachada e vitrine da loja, vestidos de festa, noivas, ternos, becas e clientes reais, com preços, endereço Tv. Padre Eutíquio, 1398, e WhatsApp (91) 99147-1680"></video>
+      <video id="introVideo" src="video-apresentacao-double-23s.mp4" poster="video-apresentacao-double-poster.jpg" autoplay muted defaultmuted loop playsinline webkit-playsinline preload="auto" aria-label="Vídeo de apresentação da Doublê Aluguel de Trajes Finos e Eventos (Boutique Doublê) com fotos reais da loja e música instrumental: vestido de cetim champanhe, arara de vestidos, vestido azul royal, noiva, smoking preto, vestido magenta, detalhe de renda e a fachada da loja, encerrando com o logo em destaque premium"></video>
+      <div class="logo-finale" id="logoFinale" aria-hidden="true">
+        <div class="lf-rays"></div>
+        <div class="lf-sparkles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lf-center">
+          <div class="lf-medal"><img src="asset-004.jpg" alt=""><span class="lf-shine"></span></div>
+          <p class="lf-name">Boutique Doublê</p>
+          <div class="lf-line"><i></i></div>
+          <p class="lf-sub">Aluguel de Trajes Finos e Eventos</p>
+        </div>
+      </div>
       <button class="intro-play" id="introPlay" type="button" aria-label="Assistir ao vídeo de apresentação da Boutique Doublê"><span class="intro-play-circle" aria-hidden="true">▶</span>Assistir apresentação</button>
-      <p class="intro-wait-msg" role="status">Após <strong>15 segundos</strong> você terá acesso à página</p>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Ativar o som do vídeo de apresentação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><span id="soundBtnLabel">Ativar som</span></button>
+      <p class="intro-wait-msg" role="status">A loja abre em <strong>10 segundos</strong></p>
       <div class="intro-progress" aria-hidden="true"><span></span></div>
     </div>
     <div class="intro-actions">
@@ -1224,11 +1312,14 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
     <script>
     /* Vídeo de apresentação: abre e toca automaticamente ao entrar na
        página (mudo e embutido, como os navegadores exigem para autoplay)
-       e, após 15 segundos do início do vídeo, a página entra com a
-       transição profissional (o vídeo encolhe até o topo da página).
-       Se o navegador bloquear o autoplay (modo de economia, webview),
-       aparece um botão grande de play e qualquer toque na tela tenta de
-       novo; se o vídeo nunca começar, a página abre mesmo assim. */
+       e passa em tela inteira por 10 segundos; depois disso o restante
+       do site carrega, com a transição profissional (o vídeo encolhe
+       até o topo da página) e o vídeo continua passando, sem parar nem
+       recomeçar, repetindo em loop já na página. Tocar em "Entrar na
+       loja" entra antes. Se o navegador bloquear o autoplay (modo de
+       economia, webview), aparece um botão grande de play e qualquer
+       toque na tela tenta de novo; se o vídeo nunca começar, a página
+       abre mesmo assim ao completar os 10 segundos. */
     (function(){
       var video=document.getElementById('introVideo');
       var wrap=video?video.closest('.hero-video-wrap'):null;
@@ -1236,40 +1327,132 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
       var introActive=document.documentElement.classList.contains('intro-wait');
       var start=window.__introStart||Date.now();
       var revealed=!introActive, playing=false, revealTimer=null, giveUpTimer=null;
+      var INTRO_MS=10000; /* 10 segundos de video em tela inteira */
+      /* encerramento: o logo, finalizador do video, so aparece nos ultimos 5 segundos do video,
+         com a imagem de fundo esfumacada atras dele, e fica em cena ate
+         o final do video; so sai quando a volta recomeca */
+      var finale=document.getElementById('logoFinale');
+      /* musica do video: os navegadores bloqueiam autoplay com som,
+         entao o video comeca mudo e a musica entra, com fade, no
+         primeiro toque ou clique do cliente; o botao "Ativar som"
+         liga e desliga quando ele quiser */
+      var soundBtn=document.getElementById('soundBtn');
+      var soundLabel=document.getElementById('soundBtnLabel');
+      var soundOn=false, soundChoice=false, volTimer=null;
+      function paintSoundBtn(){
+        if(!soundBtn) return;
+        soundBtn.setAttribute('aria-pressed',soundOn?'true':'false');
+        soundBtn.setAttribute('aria-label',soundOn?'Desativar o som do vídeo de apresentação':'Ativar o som do vídeo de apresentação');
+        if(soundLabel) soundLabel.textContent=soundOn?'Som ligado':'Ativar som';
+      }
+      function rampVolume(target){
+        if(volTimer) clearInterval(volTimer);
+        volTimer=setInterval(function(){
+          if(!video){ clearInterval(volTimer); volTimer=null; return; }
+          var v=video.volume, step=0.06;
+          if(Math.abs(v-target)<=step){ video.volume=target; clearInterval(volTimer); volTimer=null; }
+          else video.volume=v+(v<target?step:-step);
+        },60);
+      }
+      function enableSound(){
+        if(!video||soundOn) return;
+        soundOn=true; soundChoice=true;
+        video.muted=false; video.defaultMuted=false;
+        if(video.volume<=0.01) video.volume=0.01;
+        rampVolume(0.85);
+        paintSoundBtn();
+        if(video.paused) tryPlay();
+      }
+      function disableSound(){
+        if(!video) return;
+        soundOn=false; soundChoice=true;
+        if(volTimer){ clearInterval(volTimer); volTimer=null; }
+        video.muted=true; video.volume=0;
+        paintSoundBtn();
+      }
+      if(soundBtn) soundBtn.addEventListener('click',function(){
+        if(soundOn) disableSound(); else enableSound();
+      });
+      function showFinale(){ if(wrap) wrap.classList.add('finale-on'); if(finale) finale.classList.add('show'); }
+      function hideFinale(){ if(wrap) wrap.classList.remove('finale-on'); if(finale) finale.classList.remove('show'); }
+      function updateFinale(){
+        if(!video||!video.duration||!isFinite(video.duration)) return;
+        var remaining=video.duration-video.currentTime;
+        if(remaining<=5&&remaining>=0) showFinale();
+        else hideFinale();
+        if(soundOn&&!volTimer) video.volume=(remaining<=5&&remaining>=0)?0.55:0.85;
+      }
       function reveal(){
         if(revealed) return;
         revealed=true;
         if(revealTimer) clearTimeout(revealTimer);
         if(giveUpTimer) clearTimeout(giveUpTimer);
+        if(video) video.loop=true; /* na página, o vídeo continua e repete */
         if(window.__revealIntro) window.__revealIntro();
+        /* o vídeo não para nem recomeça ao abrir a página: ele segue
+           do ponto em que estava. Só se ele já tiver terminado (vídeo
+           mais curto que a abertura) é que recomeça já no topo */
+        if(video&&video.ended){
+          setTimeout(function(){
+            try{ video.currentTime=0; }catch(_){}
+            hideFinale(); playing=false; tryPlay();
+          },1500);
+        }
+      }
+      /* agenda a abertura da página para completar 10 segundos de
+         abertura; ao revelar, o vídeo continua passando na página */
+      function scheduleReveal(){
+        if(revealed||!introActive) return;
+        if(revealTimer) clearTimeout(revealTimer);
+        var remaining=Math.max(0,INTRO_MS-(Date.now()-start));
+        revealTimer=setTimeout(reveal,remaining);
       }
       function markBlocked(){
         if(!playing&&wrap) wrap.classList.add('video-blocked');
       }
       function tryPlay(){
         if(!video||playing) return;
-        video.muted=true; video.defaultMuted=true; video.volume=0;
+        if(!soundOn){ video.muted=true; video.defaultMuted=true; video.volume=0; }
         var p=null;
         try{ p=video.play(); }catch(_){ markBlocked(); return; }
         if(p&&p.catch) p.catch(function(){ markBlocked(); });
       }
       var skip=document.getElementById('introSkip');
-      if(skip) skip.addEventListener('click',reveal);
+      if(skip) skip.addEventListener('click',function(){ enableSound(); reveal(); });
       if(!video){ reveal(); return; }
+      if(introActive) video.loop=false;
+      video.addEventListener('ended',function(){ if(introActive) reveal(); });
       video.addEventListener('playing',function(){
         playing=true;
         if(wrap) wrap.classList.remove('video-blocked');
         if(revealed||revealTimer) return;
         if(giveUpTimer) clearTimeout(giveUpTimer);
-        if(wrap) wrap.classList.add('progress-running');
+        if(wrap){
+          wrap.style.setProperty('--intro-dur',
+            Math.max(0,(INTRO_MS-(Date.now()-start))/1000)+'s');
+          wrap.classList.add('progress-running');
+        }
         if(window.__introSafety){ clearTimeout(window.__introSafety); window.__introSafety=null; }
-        /* 15 segundos a partir do início real do vídeo */
-        revealTimer=setTimeout(reveal,15000);
+        /* sem interação, o vídeo passa 10 segundos em tela inteira e
+           depois o restante do site carrega, com o vídeo continuando
+           a passar no topo da página; o logo do encerramento entra
+           nos últimos 5 segundos de cada volta, sobre a imagem
+           esfumaçada, e permanece em destaque até o final do vídeo */
+        scheduleReveal();
       });
       video.addEventListener('pause',function(){ playing=false; });
+      /* vigia o relógio do vídeo: faltando 5 segundos para o final, o
+         logo aparece sobre o fundo esfumaçado e fica até o vídeo
+         terminar; quando a volta recomeça, ele sai e o ciclo se repete
+         a cada volta. A checagem frequente acerta o instante mesmo
+         entre um timeupdate e outro */
+      video.addEventListener('timeupdate',updateFinale);
+      video.addEventListener('seeked',updateFinale);
+      setInterval(updateFinale,120);
       video.addEventListener('error',function(){
+        hideFinale();
         markBlocked();
-        if(!revealed) giveUpTimer=setTimeout(reveal,Math.max(0,15000-(Date.now()-start)));
+        if(!revealed) giveUpTimer=setTimeout(reveal,Math.max(0,INTRO_MS-(Date.now()-start)));
       },true);
       if(playBtn) playBtn.addEventListener('click',function(){
         playing=false; tryPlay();
@@ -1278,12 +1461,19 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
       tryPlay();
       video.addEventListener('loadedmetadata',tryPlay);
       video.addEventListener('canplay',tryPlay);
-      document.addEventListener('pointerdown',function(){ tryPlay(); },{once:true});
-      document.addEventListener('touchstart',function(){ tryPlay(); },{once:true,passive:true});
+      function firstTouch(ev){
+        tryPlay();
+        if(soundChoice) return;
+        if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#soundBtn')) return;
+        enableSound();
+      }
+      document.addEventListener('pointerdown',firstTouch);
+      document.addEventListener('touchstart',firstTouch,{passive:true});
       /* se em 1,2s ainda não tocou, mostra o botão de play */
       setTimeout(function(){ if(!playing) markBlocked(); },1200);
-      /* nunca prender o visitante: se o vídeo não começar, abre em 18s */
-      if(introActive) giveUpTimer=setTimeout(function(){ if(!playing) reveal(); },Math.max(0,18000-(Date.now()-start)));
+      /* nunca prender o visitante: se o vídeo não começar, a página
+         abre mesmo assim ao completar os 10 segundos */
+      if(introActive) giveUpTimer=setTimeout(function(){ if(!playing) reveal(); },Math.max(0,INTRO_MS-(Date.now()-start)));
     })();
     </script>
   </div>
@@ -1425,7 +1615,6 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
         <li><span class="j-num">2</span><div><b>Prove na loja, sem pressa</b><span>Experimente os modelos separados para você, compare cores e tamanhos e marque os ajustes.</span></div></li>
         <li><span class="j-num">3</span><div><b>Confirmou? A loja completa o cadastro</b><span>Na confirmação do aluguel, a equipe preenche o cadastro completo no sistema da loja — documentos, endereço, peças, valores e datas — e gera o contrato pronto para assinar e imprimir.</span></div></li>
       </ol>
-      <div class="hours-card"><a href="https://www.instagram.com/boutiquedouble/p/DewVRUDuFPW/" target="_blank" rel="noopener noreferrer" aria-label="Quadro de horário de funcionamento da Doublê — segunda a sexta das 8h às 19h, sábado das 8h às 14h, domingo fechado. Ver no Instagram (abre em nova aba)"><img loading="lazy" decoding="async" width="1280" height="1600" src="asset-021.jpg" alt="Quadro de horário de funcionamento da Doublê: segunda a sexta das 8h às 19h, sábado das 8h às 14h, domingo fechado"></a></div>
       <p style="font-size:14px"><b>Dica:</b> para casamentos e formaturas, o ideal é reservar com antecedência — principalmente em meses de alta temporada de festas.</p>
       <ul class="checklist booking-tips">
         <li style="color:var(--muted)"><span><b style="color:var(--terra)">Leve o sapato do evento</b> na prova, para a barra ficar na altura exata.</span></li>
@@ -1520,9 +1709,11 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
 </div></section>
 </main>
 
-<footer><div class="wrap" style="text-align:center">
-  <div class="logo" style="justify-content:center"><img class="logo-img" src="asset-004.jpg" alt="Logo BD — Doublê Aluguel de Trajes Finos e Eventos"><span style="text-align:left"><b>Doublê</b><span>Aluguel de Trajes Finos e Eventos</span></span></div>
-  <div class="foot-bottom" style="justify-content:center;border-top:none;text-align:center"><span>© <span id="yearNow">2026</span> Doublê Aluguel de Trajes Finos e Eventos</span></div>
+<footer><div class="wrap">
+  <div class="foot-slim">
+    <div class="logo"><img class="logo-img" src="asset-004.jpg" alt="Logo BD — Doublê Aluguel de Trajes Finos e Eventos"><span><b>Doublê</b><span>Aluguel de Trajes Finos e Eventos</span></span></div>
+  </div>
+  <div class="foot-bottom"><span>© <span id="yearNow">2026</span> Doublê Aluguel de Trajes Finos e Eventos</span></div>
 </div></footer>
 
 <!-- BARRA FIXA NO CELULAR -->
@@ -1550,6 +1741,7 @@ html.intro-revealed .mobile-bar,html.intro-revealed .wa-float{animation:introRev
     </div>
   </div>
 </div>
+
 
 <script>
 var ITEMS=[
@@ -1834,36 +2026,13 @@ function flagInvalid(input,msg){
   var y=document.getElementById('yearNow');
   if(y)y.textContent=new Date().getFullYear();
 })();
-/* Envio ao Painel da Loja (banco de dados da loja) — em paralelo ao WhatsApp.
-   Se o salvamento falhar, nada trava: o resumo e o botão do WhatsApp seguem normais. */
-var panelLastSent={};
 function fieldStr(v){ return String(v==null?'':v).trim(); }
+/* Cópia pública (GitHub): o agendamento não salva no Painel da Loja;
+   quem leva o pedido para a loja é o botão do WhatsApp, com o resumo
+   já preenchido. A mensagem abaixo orienta o cliente a tocar nele. */
 function sendToPanel(key,action,args,statusId,okMsg){
   var el=document.getElementById(statusId);
-  var payload=JSON.stringify({action:action,args:args});
-  if(panelLastSent[key]===payload){
-    if(el){ el.textContent='✓ '+okMsg; el.className='save-status show ok'; }
-    return;
-  }
-  panelLastSent[key]=payload;
-  if(el){ el.textContent='Enviando seus dados para a loja…'; el.className='save-status show'; }
-  fetch('/spaces/v2/painel-da-loja-double-aluguel-de-trajes-finos/actions',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:payload
-  }).then(function(r){
-    return r.text().then(function(t){
-      var d=null;
-      try{ d=t?JSON.parse(t):null; }catch(_){}
-      if(!r.ok||(d&&(d.ok===false||d.error))) throw new Error('save failed');
-      return d;
-    });
-  }).then(function(){
-    if(el){ el.textContent='✓ '+okMsg; el.className='save-status show ok'; }
-  }).catch(function(){
-    delete panelLastSent[key];
-    if(el){ el.textContent='Não conseguimos registrar automaticamente agora. Toque no botão do WhatsApp abaixo para a loja receber seus dados.'; el.className='save-status show warn'; }
-  });
+  if(el){ el.textContent='Toque no botão do WhatsApp abaixo para a loja receber seus dados.'; el.className='save-status show warn'; }
 }
 /* Pedido de agendamento (dados básicos) */
 document.getElementById('bookForm').addEventListener('submit',function(e){
@@ -1918,9 +2087,9 @@ navToggle.addEventListener('click',function(){
   navToggle.setAttribute('aria-expanded',open?'true':'false');
 });
 navLinks.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a')) closeNav(); });
-/* Área restrita: abre direto o Painel da Loja em nova aba, caindo na
-   tela de PIN — sem tela intermediária de explicação. O vídeo de
-   apresentação é só da página principal: pausa ao sair para o painel. */
+/* Área restrita: abre direto o Painel da Loja (admin.html) em nova aba,
+   caindo na tela de PIN. O vídeo de apresentação é só da página
+   principal: pausa ao sair para o painel. */
 document.querySelectorAll('a.nav-admin,a.foot-admin').forEach(function(a){
   a.addEventListener('click',function(){
     var v=document.getElementById('introVideo');
